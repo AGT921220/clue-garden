@@ -1,0 +1,23 @@
+{
+    "defaultSeverity": "error",
+    "extends": [
+        "tslint:recommended",
+        "tslint-clean-code"
+    ],
+    "jsRules": {},
+    "rules": {
+        "max-func-args": 3,
+        "newspaper-order": true,
+        "no-commented-out-code": true,
+        "no-complex-conditionals": true,
+        "no-flag-args": true,
+        "no-for-each-push": true,
+        "no-map-without-usage": true,
+        "prefer-dry-conditionals": true,
+        "quotemark": [true, "single"],
+        "interface-name": [true, "never-prefix"],
+        "object-literal-sort-keys": false,
+        "arrow-parens": false
+    },
+    "rulesDirectory": []
+}

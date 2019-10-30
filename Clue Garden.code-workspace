@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"name": "core",
+			"path": "core"
+		},
+		{
+			"path": "mobile"
+		}
+	],
+	"settings": {
+		"files.exclude": {
+			"__tests__": true,
+			".gitignore": true,
+			"node_modules": true,
+			"yarn-error.log": true,
+			"yarn.lock": true
+		}
+	}
+}
