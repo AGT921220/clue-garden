@@ -6,6 +6,7 @@ import * as Font from 'expo-font'
 
 import AppLoadingIndicator from './components/AppLoadingIndicator';
 import AppErrorModal from './components/AppErrorModal';
+import Navigator from './components/Navigator'
 import store from './store';
 
 async function loadAssets() {
@@ -28,9 +29,7 @@ export default function App() {
     <Provider store={store}>
       <AppLoadingIndicator />
       <AppErrorModal />
-      <View style={styles.container}>
-        <Text>Open up App.js to start working on your app!</Text>
-      </View>
+      <Navigator />
     </Provider>
   ) : (
     <AppLoading
