@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View, Image } from 'react-native';
+import { Text, View, Image, StyleSheet } from 'react-native';
 import { createAppContainer } from 'react-navigation';
 import { createBottomTabNavigator } from 'react-navigation-tabs';
 
@@ -8,6 +8,8 @@ import aboutIcon from '../assets/icons/about-icon.png';
 import progressIcon from '../assets/icons/progress-icon.png';
 import faqsIcon from '../assets/icons/faqs-icon.png';
 import settingsIcon from '../assets/icons/settings-icon.png';
+
+import Home from '../pages/Home';
 
 const dummyScreen = (text) => () => {
   return (
@@ -19,33 +21,33 @@ const dummyScreen = (text) => () => {
 
 const TabNavigator = createBottomTabNavigator({
     Home: {
-      screen: dummyScreen('Home'),
+      screen: Home,
       navigationOptions: {
-        tabBarIcon: () => (<Image style={{width: 50, height: 50}} source={homeIcon}  />)
+        tabBarIcon: () => (<Image style={styles.icon} source={homeIcon}  />)
       }
     },
     About: {
       screen: dummyScreen('About'),
       navigationOptions: {
-        tabBarIcon: () => (<Image style={{width: 50, height: 50}} source={aboutIcon}  />)
+        tabBarIcon: () => (<Image style={styles.icon} source={aboutIcon}  />)
       }
     },
     Progress: {
       screen: dummyScreen('Progress'),
       navigationOptions: {
-        tabBarIcon: () => (<Image style={{width: 50, height: 50}} source={progressIcon}  />)
+        tabBarIcon: () => (<Image style={styles.centerIcon} source={progressIcon}  />)
       }
     },
     Faqs: {
       screen: dummyScreen('Faqs'),
       navigationOptions: {
-        tabBarIcon: () => (<Image style={{width: 50, height: 50}} source={faqsIcon}  />)
+        tabBarIcon: () => (<Image style={styles.icon} source={faqsIcon}  />)
       }
     },
     Settings: {
       screen: dummyScreen('Settings'),
       navigationOptions: {
-        tabBarIcon: () => (<Image style={{width: 50, height: 50}} source={settingsIcon}  />)
+        tabBarIcon: () => (<Image style={styles.icon} source={settingsIcon}  />)
       }
     },
   },
@@ -55,9 +57,21 @@ const TabNavigator = createBottomTabNavigator({
       borderTopColor: 'transparent',
       style: {
         borderTopWidth: 0,
+        backgroundColor: 'transparent',
         paddingBottom: 10
       }
     }
   });
+
+const styles = StyleSheet.create({
+  icon: {
+    height: 64,
+    width: 64
+  },
+  centerIcon: {
+    height: 74,
+    width: 74
+  }
+});
 
 export default createAppContainer(TabNavigator);

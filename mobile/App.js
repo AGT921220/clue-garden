@@ -1,17 +1,24 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Provider } from 'react-redux';
 import { AppLoading } from 'expo';
-import * as Font from 'expo-font'
+import * as Font from 'expo-font';
 
 import AppLoadingIndicator from './components/AppLoadingIndicator';
 import AppErrorModal from './components/AppErrorModal';
-import Navigator from './components/Navigator'
+import TopBar from './components/TopBar';
+import Navigator from './navigation/Navigator';
 import store from './store';
+import { Colors } from './constants';
 
 async function loadAssets() {
   await Font.loadAsync({
-    "Ionicons": require('./assets/fonts/Ionicons.ttf')
+    "Ionicons": require('./assets/fonts/Ionicons.ttf'),
+    "ConfigRounded-Light": require('./assets/fonts/ConfigRounded-Light.otf'),
+    "ConfigRounded-Regular": require('./assets/fonts/ConfigRounded-Regular.otf'),
+    "ConfigRounded-Bold": require('./assets/fonts/ConfigRounded-Bold.otf'),
+    "ConfigRounded-ExtraBold": require('./assets/fonts/ConfigRounded-ExtraBold.otf'),
+    "ConfigRounded-Black": require('./assets/fonts/ConfigRounded-Black.otf'),
   });
 }
 
@@ -27,9 +34,12 @@ export default function App() {
 
   return ready ? (
     <Provider store={store}>
-      <AppLoadingIndicator />
-      <AppErrorModal />
-      <Navigator />
+      <View style={styles.self}>
+        <AppLoadingIndicator />
+        <AppErrorModal />
+        <TopBar />
+        <Navigator />
+      </View>
     </Provider>
   ) : (
     <AppLoading
@@ -41,10 +51,8 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  container: {
+  self: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: Colors.BG_BEIGE,
   },
 });
