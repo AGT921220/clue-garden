@@ -1,6 +1,7 @@
 import React from 'react';
-import { Image, TouchableWithoutFeedback, StyleSheet } from 'react-native';
+import { Image, TouchableWithoutFeedback } from 'react-native';
 import PropTypes from 'prop-types';
+import { scale } from 'react-native-size-matters';
 
 import { tappedRegion } from './rotation';
 import roulette from '../../assets/roulette.png';
@@ -49,7 +50,7 @@ Roulette.propTypes = {
 };
 
 Roulette.defaultProps = {
-  width: 300,
+  width: scale(300),
   onPress: () => {},
 };
  

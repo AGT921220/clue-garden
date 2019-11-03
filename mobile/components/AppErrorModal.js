@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import { FancyAlert } from 'react-native-expo-fancy-alerts';
 import { Ionicons } from '@expo/vector-icons';
 import { errorSelectors, ErrorCreators } from '@clue-garden/core';
+import { translate as t } from '../intl';
 
 const AppErrorModal = ({ hasError, error, dispatch }) => {
   const onRequestClose = React.useCallback(
@@ -26,7 +27,7 @@ const AppErrorModal = ({ hasError, error, dispatch }) => {
         color: '#FFFFFF'
       }
     }}
-    message={error ? error.message : ''}
+    message={error ? t(error.message) : ''}
     icon={<Ionicons
       name={Platform.select({ ios: 'ios-close', android: 'md-close' })}
       size={36}
