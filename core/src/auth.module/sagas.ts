@@ -1,6 +1,6 @@
 import * as firebase from 'firebase';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, getContext, put, take } from 'redux-saga/effects';
+import { call, getContext, put, race, take } from 'redux-saga/effects';
 
 import { AppError, Creators as ErrorCreators } from '../error.module';
 import { Creators as LoadingCreators } from '../loading.module';
@@ -79,9 +79,41 @@ function* delegateToTabNavigatorOnLogin() {
   }
 }
 
+function* requestPasswordRecovery() {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  const { goBack, navigate } = yield getContext('navigation');
+
+  while (yield take(AuthTypes.REQUEST_RESET_PASS)) {
+    try {
+      yield call(navigate, 'ForgotPassword');
+
+      const { reset, cancel } = yield race({
+        reset: take(AuthTypes.PROVIDE_RESET_EMAIL),
+        cancel: take(AuthTypes.CANCEL_RESET),
+      });
+
+      if (cancel) {
+        yield call(goBack);
+        continue;
+      }
+
+      const { payload: { email, url } } = reset;
+
+      yield put(LoadingCreators.startLoading());
+      yield call(rsf.auth.sendPasswordResetEmail, email, { url });
+      yield put(LoadingCreators.finishLoading());
+
+      yield call(goBack);
+    } catch (err) {
+      yield put(ErrorCreators.error(new AppError('An error has occurred')));
+    }
+  }
+}
+
 export const sagas = [
   delegateToTabNavigatorOnLogin,
   loginWithEmailAndPassword,
   loginWithProvider(firebase.auth.FacebookAuthProvider, AuthTypes.REQUEST_AUTH_FACEBOOK),
   loginWithProvider(firebase.auth.GoogleAuthProvider, AuthTypes.REQUEST_AUTH_GOOGLE),
+  requestPasswordRecovery,
 ];

@@ -1,6 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
+import { scale } from 'react-native-size-matters';
 
 import { Colors } from '../constants';
 
@@ -22,12 +23,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 8,
+    paddingHorizontal: scale(8),
+    paddingVertical: scale(8),
   },
   primary: {
     backgroundColor: Colors.BTN_PRIMARY,
     minWidth: '50%',
+    paddingHorizontal: scale(16),
   },
   outline: {
     backgroundColor: 'transparent',

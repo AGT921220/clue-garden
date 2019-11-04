@@ -6,11 +6,19 @@ interface AuthPayload {
   password: string;
 }
 
+interface ResetPassPayload {
+  email: string;
+  url: string;
+}
+
 interface ActionTypes {
   REQUEST_AUTH_EMAIL_PASSWORD: string;
   REQUEST_AUTH_FACEBOOK: string;
   REQUEST_AUTH_GOOGLE: string;
   AUTH_SUCCESS: string;
+  REQUEST_RESET_PASS: string;
+  PROVIDE_RESET_EMAIL: string;
+  CANCEL_RESET: string;
 }
 
 interface ActionCreators {
@@ -18,6 +26,9 @@ interface ActionCreators {
   requestAuthFacebook: (payload: { token: string[] }) => AppAction<{ token: string[] }>;
   requestAuthGoogle: (payload: { token: string[] }) => AppAction<{ token: string[] }>;
   authSuccess: (payload: { uid: string }) => AppAction<{ uid: string }>;
+  requestResetPass: () => AppAction;
+  provideResetEmail: (payload: ResetPassPayload) => AppAction<ResetPassPayload>;
+  cancelReset: () => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -25,6 +36,9 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   requestAuthFacebook: ['payload'],
   requestAuthGoogle: ['payload'],
   authSuccess: ['payload'],
+  requestResetPass: [],
+  provideResetEmail: ['payload'],
+  cancelReset: [],
 });
 
 export interface AuthState {

@@ -50,6 +50,10 @@ const Login = ({ dispatch }) => {
       });
   }, [dispatch]);
 
+  const resetPassword = React.useCallback(() => {
+    dispatch(AuthCreators.requestResetPass());
+  }, [dispatch]);
+
   return (
     <ImageBackground
       source={background}
@@ -63,13 +67,13 @@ const Login = ({ dispatch }) => {
             resizeMode="contain"
           />
 
-          <LoginForm
-            onPressEmail={loginWithEmailPassword}
-            onPressFacebook={loginWithFacebook}
-            onPressForgotPassword={() => alert('Hey Dory')}
-            onPressGoogle={loginWithGoogle}
-          />
-        </KeyboardAvoidingView>
+        <LoginForm
+          onPressEmail={loginWithEmailPassword}
+          onPressFacebook={loginWithFacebook}
+          onPressForgotPassword={resetPassword}
+          onPressGoogle={loginWithGoogle}
+        />
+      </KeyboardAvoidingView>
 
         <View style={styles.row}>
           <Text style={styles.dontHaveAccount}>{t('don\'t have an account?')}</Text>

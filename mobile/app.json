@@ -29,6 +29,7 @@
     ],
     "ios": {
       "supportsTablet": true
-    }
+    },
+    "scheme": "cluegarden"
   }
 }

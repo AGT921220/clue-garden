@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Provider } from 'react-redux';
-import { AppLoading } from 'expo';
+import { AppLoading, Linking } from 'expo';
 import * as Font from 'expo-font';
 
 import AppLoadingIndicator from './components/AppLoadingIndicator';
@@ -40,6 +40,7 @@ export default function App() {
           ref={navigatorRef => {
             NavigationService.setTopLevelNavigator(navigatorRef);
           }}
+          uriPrefix={Linking.makeUrl('/')}
         />
       </View>
     </Provider>
