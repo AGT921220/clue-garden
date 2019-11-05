@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { Image, KeyboardAvoidingView, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Image, KeyboardAvoidingView, SafeAreaView, StyleSheet, Text, View, ImageBackground } from 'react-native';
 import { scale, moderateScale } from 'react-native-size-matters';
 import { AuthCreators, ErrorCreators, AppError } from '@clue-garden/core';
 import * as Facebook from 'expo-facebook';
@@ -11,6 +11,8 @@ import LoginForm from './login/LoginForm';
 import { environment as env } from '../environment';
 import { translate as t } from '../intl';
 import { Colors, Fonts } from '../constants';
+import background from '../assets/login-background.png'
+import loginLogo from '../assets/login-logo.png'
 
 const Login = ({ dispatch }) => {
   const loginWithEmailPassword = React.useCallback(val => {
@@ -49,29 +51,34 @@ const Login = ({ dispatch }) => {
   }, [dispatch]);
 
   return (
-    <SafeAreaView style={styles.self}>
-      <KeyboardAvoidingView behavior="position" contentContainerStyle={styles.topCol}>
-        <Image
-          style={styles.logo}
-          source={{ uri: 'https://via.placeholder.com/300.png/09f/fff?text=APP+LOGO+HERE' }}
-          resizeMode="contain"
-        />
+    <ImageBackground
+      source={background}
+      style={styles.background}
+    >
+      <SafeAreaView style={styles.self}>
+        <KeyboardAvoidingView behavior="position" contentContainerStyle={styles.topCol}>
+          <Image
+            style={styles.logo}
+            source={loginLogo}
+            resizeMode="contain"
+          />
 
-        <LoginForm
-          onPressEmail={loginWithEmailPassword}
-          onPressFacebook={loginWithFacebook}
-          onPressForgotPassword={() => alert('Hey Dory')}
-          onPressGoogle={loginWithGoogle}
-        />
-      </KeyboardAvoidingView>
+          <LoginForm
+            onPressEmail={loginWithEmailPassword}
+            onPressFacebook={loginWithFacebook}
+            onPressForgotPassword={() => alert('Hey Dory')}
+            onPressGoogle={loginWithGoogle}
+          />
+        </KeyboardAvoidingView>
 
-      <View style={styles.row}>
-        <Text style={styles.dontHaveAccount}>{t('don\'t have an account?')}</Text>
-        <Button type="flat" onPress={() => alert('Register')}>
-          <Text style={styles.register}>{t('Register Here')}</Text>
-        </Button>
-      </View>
-    </SafeAreaView>
+        <View style={styles.row}>
+          <Text style={styles.dontHaveAccount}>{t('don\'t have an account?')}</Text>
+          <Button type="flat" onPress={() => alert('Register')}>
+            <Text style={styles.register}>{t('Register Here')}</Text>
+          </Button>
+        </View>
+      </SafeAreaView>
+    </ImageBackground>
   );
 }
 
@@ -88,6 +95,9 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'flex-start',
     alignItems: 'stretch'
+  },
+  background: {
+    width: '100%', height: '100%'
   },
   logo: {
     height: scale(128),

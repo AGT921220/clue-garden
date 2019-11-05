@@ -1,7 +1,8 @@
 import { scale } from "react-native-size-matters";
 
 export const Colors = {
-  BG_BEIGE: '#FFFAEC',
+  WHITE: '#FFFFFF',
+  BG_BEIGE: '#FFF5DC',
   PRIMARY_TEXT: '#C6BF81',
   DARKER_TEXT: '#9E904E',
   DARK_GREEN_TEXT: '#4CB748',
