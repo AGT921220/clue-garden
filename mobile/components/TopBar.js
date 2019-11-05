@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, SafeAreaView, StyleSheet } from 'react-native';
+import { scale } from 'react-native-size-matters';
 
 import hamburger from '../assets/icons/hamburger.png';
 import appLogoH from '../assets/app_logo_h.png';
@@ -19,22 +20,24 @@ const styles = StyleSheet.create({
   self: {
     display: 'flex',
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: 20
+    paddingTop: scale(20),
   },
   hamburger: {
-    height: 20,
-    width: 20,
+    height: scale(20),
+    width: scale(20),
+    marginLeft: scale(24)
   },
   appLogo: {
-    height: 64,
+    height: scale(64),
     width: '50%',
-    marginTop: 52
+    marginTop: scale(52)
   },
   profile: {
-    height: 40,
-    width: 40,
+    height: scale(35),
+    width: scale(35),
+    marginRight: scale(16)
   },
 });
 

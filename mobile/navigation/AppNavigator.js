@@ -10,7 +10,7 @@ const AppNavigator = createStackNavigator({
   Login,
   TabNavigator,
 }, {
-  initialRouteName: 'Login',
+  initialRouteName: 'TabNavigator',
   borderTopColor: 'transparent',
   headerMode: 'none',
   cardStyle: {
