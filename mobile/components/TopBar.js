@@ -1,12 +1,16 @@
 import React from 'react';
 import { Image, SafeAreaView, StyleSheet } from 'react-native';
 
+import hamburger from '../assets/icons/hamburger.png';
 import appLogoH from '../assets/app_logo_h.png';
+import profile from '../assets/icons/profile.png';
 
 const TopBar = () => {
   return (
     <SafeAreaView style={styles.self}>
+      <Image style={styles.hamburger} source={hamburger} resizeMode="contain" />
       <Image style={styles.appLogo} source={appLogoH} resizeMode="contain" />
+      <Image style={styles.profile} source={profile} resizeMode="contain" />
     </SafeAreaView>
   );
 }
@@ -16,13 +20,22 @@ const styles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-around',
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingTop: 20
+  },
+  hamburger: {
+    height: 20,
+    width: 20,
   },
   appLogo: {
     height: 64,
     width: '50%',
-    marginTop: 32
-  }
+    marginTop: 52
+  },
+  profile: {
+    height: 40,
+    width: 40,
+  },
 });
 
 export default TopBar;

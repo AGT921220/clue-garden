@@ -57,7 +57,7 @@ const TabNavigator = createBottomTabNavigator({
     style: {
       borderTopWidth: 0,
       backgroundColor: 'transparent',
-      paddingBottom: 10
+      paddingBottom: 30
     }
   }
 });
