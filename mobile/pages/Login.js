@@ -11,8 +11,8 @@ import LoginForm from './login/LoginForm';
 import { environment as env } from '../environment';
 import { translate as t } from '../intl';
 import { Colors, Fonts } from '../constants';
-import background from '../assets/login-background.png'
-import loginLogo from '../assets/login-logo.png'
+import background from '../assets/login-background.png';
+import loginLogo from '../assets/login-logo.png';
 
 const Login = ({ dispatch }) => {
   const loginWithEmailPassword = React.useCallback(val => {
@@ -50,6 +50,10 @@ const Login = ({ dispatch }) => {
       });
   }, [dispatch]);
 
+  const resetPassword = React.useCallback(() => {
+    dispatch(AuthCreators.requestResetPass());
+  }, [dispatch]);
+
   return (
     <ImageBackground
       source={background}
@@ -63,13 +67,13 @@ const Login = ({ dispatch }) => {
             resizeMode="contain"
           />
 
-          <LoginForm
-            onPressEmail={loginWithEmailPassword}
-            onPressFacebook={loginWithFacebook}
-            onPressForgotPassword={() => alert('Hey Dory')}
-            onPressGoogle={loginWithGoogle}
-          />
-        </KeyboardAvoidingView>
+        <LoginForm
+          onPressEmail={loginWithEmailPassword}
+          onPressFacebook={loginWithFacebook}
+          onPressForgotPassword={resetPassword}
+          onPressGoogle={loginWithGoogle}
+        />
+      </KeyboardAvoidingView>
 
         <View style={styles.row}>
           <Text style={styles.dontHaveAccount}>{t('don\'t have an account?')}</Text>
@@ -97,7 +101,8 @@ const styles = StyleSheet.create({
     alignItems: 'stretch'
   },
   background: {
-    width: '100%', height: '100%'
+    width: '100%',
+    height: '100%'
   },
   logo: {
     height: scale(128),

@@ -6,7 +6,7 @@ import { scale } from 'react-native-size-matters';
 import { translate as t } from '../../intl';
 import Button from '../../components/Button';
 import ButtonRow from './login-form/ButtonRow';
-import Input from './login-form/Input';
+import Input from '../../components/Input';
 import { Colors, Fonts } from '../../constants';
 
 const LoginForm = ({ onPressEmail, onPressFacebook, onPressForgotPassword, onPressGoogle }) => {

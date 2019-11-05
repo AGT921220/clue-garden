@@ -21,30 +21,35 @@ const dummyScreen = (text) => () => {
 const TabNavigator = createBottomTabNavigator({
   Home: {
     screen: Home,
+    path: 'home',
     navigationOptions: {
       tabBarIcon: () => (<Image style={styles.icon} source={homeIcon}  />)
     }
   },
   About: {
     screen: dummyScreen('About'),
+    path: 'about',
     navigationOptions: {
       tabBarIcon: () => (<Image style={styles.icon} source={aboutIcon}  />)
     }
   },
   Progress: {
     screen: dummyScreen('Progress'),
+    path: 'progress',
     navigationOptions: {
       tabBarIcon: () => (<Image style={styles.centerIcon} source={progressIcon}  />)
     }
   },
   Faqs: {
     screen: dummyScreen('Faqs'),
+    path: 'faqs',
     navigationOptions: {
       tabBarIcon: () => (<Image style={styles.icon} source={faqsIcon}  />)
     }
   },
   Settings: {
     screen: dummyScreen('Settings'),
+    path: 'settings',
     navigationOptions: {
       tabBarIcon: () => (<Image style={styles.icon} source={settingsIcon}  />)
     }

@@ -3,7 +3,7 @@ import { TextInput, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 
-import { Colors, Dimen, Fonts } from '../../../constants';
+import { Colors, Dimen, Fonts } from '../constants';
 
 const Input = ({ style, secure, value, onChangeText, placeholder, keyboardType, autoCapitalize, autoCorrect }) => {
   return (

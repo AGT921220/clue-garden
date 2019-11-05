@@ -4,13 +4,21 @@ import { createStackNavigator } from 'react-navigation-stack';
 import { Colors } from '../constants';
 
 import Login from '../pages/Login';
+import ForgotPassword from '../pages/ForgotPassword';
 import TabNavigator from './TabNavigator';
 
 const AppNavigator = createStackNavigator({
-  Login,
+  Login: {
+    screen: Login,
+    path: 'login'
+  },
+  ForgotPassword: {
+    screen: ForgotPassword,
+    path: 'forgot-password'
+  },
   TabNavigator,
 }, {
-  initialRouteName: 'TabNavigator',
+  initialRouteName: 'Login',
   borderTopColor: 'transparent',
   headerMode: 'none',
   cardStyle: {

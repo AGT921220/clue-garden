@@ -1,14 +1,25 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Provider } from 'react-redux';
-import { AppLoading } from 'expo';
+import { AppLoading, Linking } from 'expo';
 import * as Font from 'expo-font';
+import { Asset } from 'expo-asset';
 
 import AppLoadingIndicator from './components/AppLoadingIndicator';
 import AppErrorModal from './components/AppErrorModal';
 import AppNavigator from './navigation/AppNavigator';
 import NavigationService from './navigation/NavigationService';
 import store from './store';
+
+function cacheImages(images) {
+  return images.map(image => {
+    if (typeof image === 'string') {
+      return Image.prefetch(image);
+    } else {
+      return Asset.fromModule(image).downloadAsync();
+    }
+  });
+}
 
 async function loadAssets() {
   await Font.loadAsync({
@@ -19,6 +30,12 @@ async function loadAssets() {
     "ConfigRounded-ExtraBold": require('./assets/fonts/ConfigRounded-ExtraBold.otf'),
     "ConfigRounded-Black": require('./assets/fonts/ConfigRounded-Black.otf'),
   });
+
+  await Promise.all(cacheImages([
+    require('./assets/login-background.png'),
+    require('./assets/login-logo.png'),
+    require('./assets/roulette.png'),
+  ]));
 }
 
 export default function App() {
@@ -40,6 +57,7 @@ export default function App() {
           ref={navigatorRef => {
             NavigationService.setTopLevelNavigator(navigatorRef);
           }}
+          uriPrefix={Linking.makeUrl('/')}
         />
       </View>
     </Provider>

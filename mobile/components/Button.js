@@ -1,13 +1,14 @@
 import React from 'react';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
+import { scale } from 'react-native-size-matters';
 
 import { Colors } from '../constants';
 
-const Button = ({ children, type, onPress }) => {
+const Button = ({ children, type, onPress, style }) => {
   return (
     <TouchableOpacity
-      style={[styles.self, styles[type]]}
+      style={[styles.self, styles[type], style]}
       onPress={onPress}
     >
       {children}
@@ -22,12 +23,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 8,
+    paddingHorizontal: scale(8),
+    paddingVertical: scale(8),
   },
   primary: {
     backgroundColor: Colors.BTN_PRIMARY,
     minWidth: '50%',
+    paddingHorizontal: scale(16),
   },
   outline: {
     backgroundColor: 'transparent',
@@ -39,6 +41,10 @@ const styles = StyleSheet.create({
     borderWidth: 0,
   }
 });
+
+Button.defaultProps = {
+  style: {},
+};
 
 Button.propTypes = {
   style: PropTypes.object,
