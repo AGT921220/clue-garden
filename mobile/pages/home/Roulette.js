@@ -38,7 +38,12 @@ const Roulette = ({ width, items, onPress }) => {
 
   return (
     <TouchableWithoutFeedback onPress={_onPress}>
-      <Image style={{ height: width, width }} onLayout={onLayout} source={roulette} />
+      <Image
+        style={{ height: width, width }}
+        onLayout={onLayout}
+        source={roulette}
+        resizeMode="contain"
+      />
     </TouchableWithoutFeedback>
   );
 }
