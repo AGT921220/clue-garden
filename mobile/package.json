@@ -10,6 +10,7 @@
   "dependencies": {
     "@clue-garden/core": "../core",
     "expo": "^35.0.0",
+    "expo-asset": "~7.0.0",
     "expo-facebook": "~7.0.0",
     "expo-google-app-auth": "^7.0.0",
     "firebase": "^7.2.3",

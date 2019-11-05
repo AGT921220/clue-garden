@@ -11,8 +11,8 @@ import LoginForm from './login/LoginForm';
 import { environment as env } from '../environment';
 import { translate as t } from '../intl';
 import { Colors, Fonts } from '../constants';
-import background from '../assets/login-background.png'
-import loginLogo from '../assets/login-logo.png'
+import background from '../assets/login-background.png';
+import loginLogo from '../assets/login-logo.png';
 
 const Login = ({ dispatch }) => {
   const loginWithEmailPassword = React.useCallback(val => {
@@ -101,7 +101,8 @@ const styles = StyleSheet.create({
     alignItems: 'stretch'
   },
   background: {
-    width: '100%', height: '100%'
+    width: '100%',
+    height: '100%'
   },
   logo: {
     height: scale(128),
