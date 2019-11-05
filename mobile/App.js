@@ -6,14 +6,13 @@ import * as Font from 'expo-font';
 
 import AppLoadingIndicator from './components/AppLoadingIndicator';
 import AppErrorModal from './components/AppErrorModal';
-import TopBar from './components/TopBar';
-import Navigator from './navigation/Navigator';
+import AppNavigator from './navigation/AppNavigator';
+import NavigationService from './navigation/NavigationService';
 import store from './store';
-import { Colors } from './constants';
 
 async function loadAssets() {
   await Font.loadAsync({
-    "Ionicons": require('./assets/fonts/Ionicons.ttf'),
+    "FontAwesome5Brands": require('./assets/fonts/FontAwesome5_Brands.ttf'),
     "ConfigRounded-Light": require('./assets/fonts/ConfigRounded-Light.otf'),
     "ConfigRounded-Regular": require('./assets/fonts/ConfigRounded-Regular.otf'),
     "ConfigRounded-Bold": require('./assets/fonts/ConfigRounded-Bold.otf'),
@@ -37,8 +36,11 @@ export default function App() {
       <View style={styles.self}>
         <AppLoadingIndicator />
         <AppErrorModal />
-        <TopBar />
-        <Navigator />
+        <AppNavigator
+          ref={navigatorRef => {
+            NavigationService.setTopLevelNavigator(navigatorRef);
+          }}
+        />
       </View>
     </Provider>
   ) : (
@@ -53,6 +55,5 @@ export default function App() {
 const styles = StyleSheet.create({
   self: {
     flex: 1,
-    backgroundColor: Colors.BG_BEIGE,
   },
 });
