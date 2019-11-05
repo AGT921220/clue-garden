@@ -51,13 +51,12 @@ const Login = ({ dispatch }) => {
   }, [dispatch]);
 
   return (
-    <SafeAreaView style={styles.self}>
-      <ImageBackground
-        source={background}
-        style={styles.background}
-      >
+    <ImageBackground
+      source={background}
+      style={styles.background}
+    >
+      <SafeAreaView style={styles.self}>
         <KeyboardAvoidingView behavior="position" contentContainerStyle={styles.topCol}>
-
           <Image
             style={styles.logo}
             source={loginLogo}
@@ -78,8 +77,8 @@ const Login = ({ dispatch }) => {
             <Text style={styles.register}>{t('Register Here')}</Text>
           </Button>
         </View>
-      </ImageBackground>
-    </SafeAreaView>
+      </SafeAreaView>
+    </ImageBackground>
   );
 }
 
