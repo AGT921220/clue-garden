@@ -55,11 +55,9 @@ const ForgotPassword = ({ dispatch }) => {
             keyboardType="email-address"
           />
 
-          <View style={styles.row}>
-            <Button type="primary" onPress={recover}>
-              <Text style={styles.btnText}>{t('send recovery email')}</Text>
-            </Button>
-          </View>
+          <Button type="primary" onPress={recover} style={{ marginHorizontal: scale(64) }}>
+            <Text style={styles.btnText}>{t('send recovery email')}</Text>
+          </Button>
         </KeyboardAvoidingView>
       </SafeAreaView>
     </ImageBackground>
@@ -95,13 +93,6 @@ const styles = StyleSheet.create({
     marginBottom: scale(64),
     alignSelf: 'center'
   },
-  row: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginHorizontal: scale(64),
-  },
   btnText: {
     color: Colors.BTN_PRIMARY_TEXT,
     fontFamily: Fonts.REGULAR,
@@ -110,5 +101,5 @@ const styles = StyleSheet.create({
 });
 
 const mapDispatchToProps = dispatch => ({ dispatch })
- 
+
 export default connect(null, mapDispatchToProps)(ForgotPassword);
