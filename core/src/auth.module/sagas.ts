@@ -7,6 +7,26 @@ import { AppError, Creators as ErrorCreators } from '../error.module';
 import { Creators as LoadingCreators } from '../loading.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 
+function* syncUser(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  const channel = yield call(rsf.auth.channel);
+
+  while (true) {
+    const { error, user }: { error: any, user: firebase.User } = yield take(channel);
+
+    if (error) {
+      continue;
+    }
+
+    if (user) {
+      yield put(AuthCreators.syncUser(user));
+      yield put(AuthCreators.authSuccess());
+    } else {
+      yield put(AuthCreators.logoutSuccess());
+    }
+  }
+}
+
 function* loginWithEmailAndPassword(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
 
@@ -16,15 +36,7 @@ function* loginWithEmailAndPassword(): SagaIterator {
     yield put(LoadingCreators.startLoading());
 
     try {
-      const credential = yield call(
-        rsf.auth.signInWithEmailAndPassword, email, password,
-      );
-
-      if (!credential.user) {
-        continue;
-      }
-
-      yield put(AuthCreators.authSuccess({ uid: credential.user.uid }));
+      yield call(rsf.auth.signInWithEmailAndPassword, email, password);
     } catch (err) {
       if (err.code === 'auth/account-exists-with-different-credential') {
         yield put(
@@ -50,13 +62,7 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
 
     try {
       const credential: firebase.auth.OAuthCredential = provider.credential(...token);
-      const userCredential: firebase.auth.UserCredential = yield call(rsf.auth.signInWithCredential, credential);
-
-      if (!userCredential.user) {
-        continue;
-      }
-
-      yield put(AuthCreators.authSuccess({ uid: userCredential.user.uid }));
+      yield call(rsf.auth.signInWithCredential, credential);
     } catch (err) {
       if (err.code === 'auth/account-exists-with-different-credential') {
         yield put(
@@ -72,7 +78,7 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
   }
 };
 
-function* delegateToTabNavigatorOnLogin(): SagaIterator {
+function* afterLogin(): SagaIterator {
   const { navigate } = yield getContext('navigation');
 
   while (yield take(AuthTypes.AUTH_SUCCESS)) {
@@ -80,10 +86,18 @@ function* delegateToTabNavigatorOnLogin(): SagaIterator {
   }
 }
 
-function* delegateToTabNavigatorOnLogout(): SagaIterator {
+function* logout(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (yield take(AuthTypes.REQUEST_LOGOUT)) {
+    yield call(rsf.auth.signOut);
+  }
+}
+
+function* afterLogout(): SagaIterator {
   const { navigate } = yield getContext('navigation');
 
-  while (yield take(AuthTypes.LOGOUT)) {
+  while (yield take(AuthTypes.LOGOUT_SUCCESS)) {
     yield call(navigate, 'Auth');
   }
 }
@@ -123,10 +137,12 @@ function* requestPasswordRecovery(): SagaIterator {
 }
 
 export const sagas = [
-  delegateToTabNavigatorOnLogin,
-  delegateToTabNavigatorOnLogout,
+  syncUser,
   loginWithEmailAndPassword,
   loginWithProvider(firebase.auth.FacebookAuthProvider, AuthTypes.REQUEST_AUTH_FACEBOOK),
   loginWithProvider(firebase.auth.GoogleAuthProvider, AuthTypes.REQUEST_AUTH_GOOGLE),
+  afterLogin,
+  logout,
+  afterLogout,
   requestPasswordRecovery,
 ];

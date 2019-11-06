@@ -1,13 +1,13 @@
+import { ActivityIndicator } from 'react-native';
 import { createAppContainer, createSwitchNavigator } from 'react-navigation';
 
-import AuthLoading from '../pages/AuthLoading';
 import TabNavigator from './TabNavigator';
 import AuthNavigator from './AuthNavigator';
 
 const AppNavigator = createSwitchNavigator({
-  AuthLoading: AuthLoading,
+  AuthLoading: ActivityIndicator,
+  Auth: AuthNavigator,
   App: TabNavigator,
-  Auth: AuthNavigator
 }, {
   initialRouteName: 'AuthLoading',
 });

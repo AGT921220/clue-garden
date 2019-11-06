@@ -61,6 +61,7 @@ export default function App() {
           <AppNavigator
             ref={navigatorRef => {
               NavigationService.setTopLevelNavigator(navigatorRef);
+              store.dispatch({ type: 'INIT' });
             }}
             uriPrefix={Linking.makeUrl('/')}
           />

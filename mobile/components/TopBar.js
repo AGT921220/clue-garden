@@ -9,11 +9,17 @@ import appLogoH from '../assets/app_logo_h.png';
 import profile from '../assets/icons/profile.png';
 
 const TopBar = ({ dispatch }) => {
+  const logout = React.useCallback(() => {
+    dispatch(AuthCreators.requestLogout());
+  }, [dispatch]);
+
   return (
     <SafeAreaView style={styles.self}>
       <Image style={styles.hamburger} source={hamburger} resizeMode="contain" />
       <Image style={styles.appLogo} source={appLogoH} resizeMode="contain" />
-      <TouchableOpacity onPress={() => dispatch(AuthCreators.logout())}><Image style={styles.profile} source={profile} resizeMode="contain" /></TouchableOpacity>
+      <TouchableOpacity onPress={logout}>
+        <Image style={styles.profile} source={profile} resizeMode="contain" />
+      </TouchableOpacity>
     </SafeAreaView>
   );
 }

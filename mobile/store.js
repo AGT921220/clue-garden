@@ -22,7 +22,7 @@ const sagaMiddleware = createSagaMiddleware({
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-  whitelist: ['auth'],
+  blacklist: ['auth']
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
