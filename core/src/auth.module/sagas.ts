@@ -90,7 +90,14 @@ function* logout(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
 
   while (yield take(AuthTypes.REQUEST_LOGOUT)) {
-    yield call(rsf.auth.signOut);
+    try {
+      yield put(LoadingCreators.startLoading());
+      yield call(rsf.auth.signOut);
+    } catch (err) {
+      yield put(ErrorCreators.error(new AppError('Oops... Something went wrong...')));
+    } finally {
+      yield put(LoadingCreators.finishLoading());
+    }
   }
 }
 
