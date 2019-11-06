@@ -76,7 +76,15 @@ function* delegateToTabNavigatorOnLogin(): SagaIterator {
   const { navigate } = yield getContext('navigation');
 
   while (yield take(AuthTypes.AUTH_SUCCESS)) {
-    yield call(navigate, 'TabNavigator');
+    yield call(navigate, 'App');
+  }
+}
+
+function* delegateToTabNavigatorOnLogout(): SagaIterator {
+  const { navigate } = yield getContext('navigation');
+
+  while (yield take(AuthTypes.LOGOUT)) {
+    yield call(navigate, 'Auth');
   }
 }
 
@@ -116,6 +124,7 @@ function* requestPasswordRecovery(): SagaIterator {
 
 export const sagas = [
   delegateToTabNavigatorOnLogin,
+  delegateToTabNavigatorOnLogout,
   loginWithEmailAndPassword,
   loginWithProvider(firebase.auth.FacebookAuthProvider, AuthTypes.REQUEST_AUTH_FACEBOOK),
   loginWithProvider(firebase.auth.GoogleAuthProvider, AuthTypes.REQUEST_AUTH_GOOGLE),

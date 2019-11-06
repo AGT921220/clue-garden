@@ -4,6 +4,8 @@ import createSagaMiddleware from 'redux-saga'
 import { composeWithDevTools } from 'redux-devtools-extension';
 import ReduxSagaFirebase from 'redux-saga-firebase';
 import * as firebase from 'firebase';
+import { persistStore, persistReducer } from 'redux-persist';
+import { AsyncStorage } from 'react-native'
 
 import { environment as env } from './environment';
 import NavigationService from './navigation/NavigationService';
@@ -16,10 +18,25 @@ const sagaMiddleware = createSagaMiddleware({
     navigation: NavigationService
   }
 });
-const store = createStore(
-  rootReducer,
-  composeWithDevTools(applyMiddleware(sagaMiddleware)),
-);
-sagaMiddleware.run(rootSaga);
 
-export default store;
+const persistConfig = {
+  key: 'root',
+  storage: AsyncStorage,
+  whitelist: ['auth'],
+};
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
+
+const configureStore = () => {
+  const store = createStore(
+    persistedReducer,
+    composeWithDevTools(applyMiddleware(sagaMiddleware)),
+  );
+  sagaMiddleware.run(rootSaga);
+
+  const persistor = persistStore(store);
+
+  return { store, persistor };
+}
+
+export default configureStore;

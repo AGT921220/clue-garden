@@ -1,17 +1,19 @@
 import React from 'react';
-import { Image, SafeAreaView, StyleSheet } from 'react-native';
+import { Image, SafeAreaView, StyleSheet, TouchableOpacity } from 'react-native';
 import { scale } from 'react-native-size-matters';
+import { connect } from 'react-redux';
+import { AuthCreators } from '@clue-garden/core';
 
 import hamburger from '../assets/icons/hamburger.png';
 import appLogoH from '../assets/app_logo_h.png';
 import profile from '../assets/icons/profile.png';
 
-const TopBar = () => {
+const TopBar = ({ dispatch }) => {
   return (
     <SafeAreaView style={styles.self}>
       <Image style={styles.hamburger} source={hamburger} resizeMode="contain" />
       <Image style={styles.appLogo} source={appLogoH} resizeMode="contain" />
-      <Image style={styles.profile} source={profile} resizeMode="contain" />
+      <TouchableOpacity onPress={() => dispatch(AuthCreators.logout())}><Image style={styles.profile} source={profile} resizeMode="contain" /></TouchableOpacity>
     </SafeAreaView>
   );
 }
@@ -41,4 +43,6 @@ const styles = StyleSheet.create({
   },
 });
 
-export default TopBar;
+const mapDispatchToProps = dispatch => ({ dispatch });
+
+export default connect(null, mapDispatchToProps)(TopBar);

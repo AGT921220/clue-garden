@@ -1,15 +1,16 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, StatusBar } from 'react-native';
 import { Provider } from 'react-redux';
 import { AppLoading, Linking } from 'expo';
 import * as Font from 'expo-font';
 import { Asset } from 'expo-asset';
+import { PersistGate } from 'redux-persist/integration/react'
 
 import AppLoadingIndicator from './components/AppLoadingIndicator';
 import AppErrorModal from './components/AppErrorModal';
 import AppNavigator from './navigation/AppNavigator';
 import NavigationService from './navigation/NavigationService';
-import store from './store';
+import configureStore from './store';
 
 function cacheImages(images) {
   return images.map(image => {
@@ -38,6 +39,8 @@ async function loadAssets() {
   ]));
 }
 
+const { store, persistor } = configureStore();
+
 export default function App() {
   const [ready, setReady] = React.useState(false);
 
@@ -50,16 +53,19 @@ export default function App() {
 
   return ready ? (
     <Provider store={store}>
-      <View style={styles.self}>
-        <AppLoadingIndicator />
-        <AppErrorModal />
-        <AppNavigator
-          ref={navigatorRef => {
-            NavigationService.setTopLevelNavigator(navigatorRef);
-          }}
-          uriPrefix={Linking.makeUrl('/')}
-        />
-      </View>
+      <PersistGate loading={<AppLoadingIndicator />} persistor={persistor}>
+        <View style={styles.self}>
+          <StatusBar barStyle="dark-content" />
+          <AppLoadingIndicator />
+          <AppErrorModal />
+          <AppNavigator
+            ref={navigatorRef => {
+              NavigationService.setTopLevelNavigator(navigatorRef);
+            }}
+            uriPrefix={Linking.makeUrl('/')}
+          />
+        </View>
+      </PersistGate>
     </Provider>
   ) : (
     <AppLoading

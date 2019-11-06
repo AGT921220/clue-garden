@@ -19,6 +19,7 @@ interface ActionTypes {
   REQUEST_RESET_PASS: string;
   PROVIDE_RESET_EMAIL: string;
   CANCEL_RESET: string;
+  LOGOUT: string;
 }
 
 interface ActionCreators {
@@ -29,6 +30,7 @@ interface ActionCreators {
   requestResetPass: () => AppAction;
   provideResetEmail: (payload: ResetPassPayload) => AppAction<ResetPassPayload>;
   cancelReset: () => AppAction;
+  logout: () => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -39,6 +41,7 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   requestResetPass: [],
   provideResetEmail: ['payload'],
   cancelReset: [],
+  logout: [],
 });
 
 export interface AuthState {
@@ -47,4 +50,5 @@ export interface AuthState {
 
 export const reducer = createReducer<AuthState, any>({}, {
   [Types.AUTH_SUCCESS]: (_, action: AppAction<{ uid: string }>) => ({ ...action.payload }),
+  [Types.LOGOUT]: () => ({}),
 });
