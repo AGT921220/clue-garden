@@ -1,31 +1,15 @@
-import { createAppContainer } from 'react-navigation';
-import { createStackNavigator } from 'react-navigation-stack';
+import { ActivityIndicator } from 'react-native';
+import { createAppContainer, createSwitchNavigator } from 'react-navigation';
 
-import { Colors } from '../constants';
-
-import Login from '../pages/Login';
-import ForgotPassword from '../pages/ForgotPassword';
 import TabNavigator from './TabNavigator';
+import AuthNavigator from './AuthNavigator';
 
-const AppNavigator = createStackNavigator({
-  Login: {
-    screen: Login,
-    path: 'login'
-  },
-  ForgotPassword: {
-    screen: ForgotPassword,
-    path: 'forgot-password'
-  },
-  TabNavigator,
+const AppNavigator = createSwitchNavigator({
+  AuthLoading: ActivityIndicator,
+  Auth: AuthNavigator,
+  App: TabNavigator,
 }, {
-  initialRouteName: 'Login',
-  borderTopColor: 'transparent',
-  headerMode: 'none',
-  cardStyle: {
-    borderTopWidth: 0,
-    backgroundColor: Colors.BG_BEIGE,
-    paddingBottom: 0,
-  }
+  initialRouteName: 'AuthLoading',
 });
 
 export default createAppContainer(AppNavigator);

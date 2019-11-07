@@ -7,12 +7,13 @@ import aboutIcon from '../assets/icons/about-icon.png';
 import progressIcon from '../assets/icons/progress-icon.png';
 import faqsIcon from '../assets/icons/faqs-icon.png';
 import settingsIcon from '../assets/icons/settings-icon.png';
+import { Colors } from '../constants';
 
 import Home from '../pages/Home';
 
 const dummyScreen = (text) => () => {
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: Colors.BG_BEIGE }}>
       <Text>{text}</Text>
     </View>
   );
@@ -56,12 +57,13 @@ const TabNavigator = createBottomTabNavigator({
   },
 },
 {
+  initialRouteName: 'Home',
   tabBarOptions: {
     showLabel: false,
     borderTopColor: 'transparent',
     style: {
       borderTopWidth: 0,
-      backgroundColor: 'transparent',
+      backgroundColor: Colors.BG_BEIGE,
       paddingBottom: 30
     }
   }

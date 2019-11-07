@@ -1,6 +1,6 @@
 import { combineReducers } from 'redux';
 import { SagaIterator } from 'redux-saga';
-import { all } from 'redux-saga/effects';
+import { all, take } from 'redux-saga/effects';
 
 import { reducer as auth, sagas as authSagas } from './auth.module';
 import { reducer as error } from './error.module';
@@ -20,6 +20,7 @@ export const rootReducer = combineReducers({
 });
 
 export function* rootSaga(): SagaIterator {
+  yield take('INIT');
   yield all([
     ...forkList(authSagas),
   ]);
