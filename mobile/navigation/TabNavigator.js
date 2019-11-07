@@ -1,15 +1,16 @@
 import React from 'react';
 import { Text, View, Image, StyleSheet } from 'react-native';
 import { createBottomTabNavigator } from 'react-navigation-tabs';
+import { scale } from 'react-native-size-matters';
 
 import homeIcon from '../assets/icons/home-icon.png';
 import aboutIcon from '../assets/icons/about-icon.png';
-import progressIcon from '../assets/icons/progress-icon.png';
 import faqsIcon from '../assets/icons/faqs-icon.png';
 import settingsIcon from '../assets/icons/settings-icon.png';
 import { Colors } from '../constants';
 
 import Home from '../pages/Home';
+import ProgressIcon from './tab-navigator/ProgressIcon';
 
 const dummyScreen = (text) => () => {
   return (
@@ -38,7 +39,14 @@ const TabNavigator = createBottomTabNavigator({
     screen: dummyScreen('Progress'),
     path: 'progress',
     navigationOptions: {
-      tabBarIcon: () => (<Image style={styles.centerIcon} source={progressIcon}  />)
+      tabBarIcon: () => 
+        <ProgressIcon
+          color={Colors.BTN_PRIMARY}
+          height={scale(76)}
+          progress={35}
+          strokeWidth={1}
+          width={scale(76)}
+        />
     }
   },
   Faqs: {
@@ -64,19 +72,19 @@ const TabNavigator = createBottomTabNavigator({
     style: {
       borderTopWidth: 0,
       backgroundColor: Colors.BG_BEIGE,
-      paddingBottom: 30
+      paddingBottom: scale(30)
     }
   }
 });
 
 const styles = StyleSheet.create({
   icon: {
-    height: 64,
-    width: 64
+    height: scale(64),
+    width: scale(64),
   },
   centerIcon: {
-    height: 74,
-    width: 74
+    height: scale(74),
+    width: scale(74),
   }
 });
 

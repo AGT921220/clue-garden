@@ -3,7 +3,7 @@ import { Image, TouchableWithoutFeedback } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 
-import { tappedRegion } from './rotation';
+import { tappedRegion } from './vectors';
 import roulette from '../../assets/roulette.png';
 
 const Roulette = ({ width, items, onPress }) => {

@@ -16,8 +16,8 @@ const isWithinBoundaries = ({ centralOffset, radius }, tapped) => {
 
 /**
  * 
- * @param {{ centralOffset: number, rotationOffset: number, sectionWidth: number }} config 
- * @param {{ x: number, y: number }} tapped 
+ * @param {{ centralOffset: number; rotationOffset: number; sectionWidth: number }} config 
+ * @param {{ x: number; y: number }} tapped 
  * @returns {number} idx of tapped region
  */
 export const tappedRegion = ({ rotationOffset, sectionWidth, ...config }, tapped) => {
