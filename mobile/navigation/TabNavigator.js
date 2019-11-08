@@ -10,6 +10,7 @@ import settingsIcon from '../assets/icons/settings-icon.png';
 import { Colors } from '../constants';
 
 import Home from '../pages/Home';
+import ProgressTracker from '../pages/ProgressTracker';
 import ProgressIcon from './tab-navigator/ProgressIcon';
 
 const dummyScreen = (text) => () => {
@@ -36,7 +37,7 @@ const TabNavigator = createBottomTabNavigator({
     }
   },
   Progress: {
-    screen: dummyScreen('Progress'),
+    screen: ProgressTracker,
     path: 'progress',
     navigationOptions: {
       tabBarIcon: () => 

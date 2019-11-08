@@ -12,6 +12,7 @@ export const Colors = {
   TEXT_INPUT_BG: '#DBE5A1',
   TEXT_INPUT_COLOR: '#FFFFFF',
   TEXT_INPUT_PLACEHOLDER_COLOR: '#FFFFFF',
+  TEXT_LIGHT: '#F1FCC3',
 };
 
 export const Fonts = {

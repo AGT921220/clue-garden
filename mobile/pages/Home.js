@@ -1,12 +1,12 @@
 import React from 'react';
 import { Dimensions, SafeAreaView, StyleSheet, Text } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { scale } from 'react-native-size-matters';
 
 import Roulette from './home/Roulette';
 import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
-import { scale } from 'react-native-size-matters';
 
 const Home = () => {
   return (
