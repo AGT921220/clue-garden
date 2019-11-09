@@ -2,7 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { Image, KeyboardAvoidingView, SafeAreaView, StyleSheet, Text, View, ImageBackground } from 'react-native';
 import { scale, moderateScale } from 'react-native-size-matters';
-import { AuthCreators, ErrorCreators, AppError } from '@clue-garden/core';
+import { AuthCreators, ErrorCreators, AppError, RoutingCreators } from '@clue-garden/core';
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
 
@@ -51,7 +51,7 @@ const Login = ({ dispatch }) => {
   }, [dispatch]);
 
   const resetPassword = React.useCallback(() => {
-    dispatch(AuthCreators.requestResetPass());
+    dispatch(RoutingCreators.navigate({ route: 'ForgotPassword' }));
   }, [dispatch]);
 
   return (

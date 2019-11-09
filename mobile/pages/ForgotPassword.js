@@ -2,7 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { Image, KeyboardAvoidingView, SafeAreaView, StyleSheet, Text, View, ImageBackground } from 'react-native';
 import { scale } from 'react-native-size-matters';
-import { AuthCreators } from '@clue-garden/core';
+import { AuthCreators, RoutingCreators } from '@clue-garden/core';
 import { Linking } from 'expo';
 
 import Button from '../components/Button';
@@ -17,11 +17,11 @@ const ForgotPassword = ({ dispatch }) => {
   const [email, setEmail] = React.useState('');
 
   const cancel = React.useCallback(() => {
-    dispatch(AuthCreators.cancelReset());
+    dispatch(RoutingCreators.goBack());
   }, [dispatch]);
 
   const recover = React.useCallback(() => {
-    dispatch(AuthCreators.provideResetEmail({ email, url: Linking.makeUrl('/login') }));
+    dispatch(AuthCreators.requestResetPass({ email, url: Linking.makeUrl('/login') }));
   }, [email, dispatch]);
 
   return (

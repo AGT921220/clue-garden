@@ -1,4 +1,6 @@
 import { createActions, createReducer } from 'reduxsauce';
+
+import { User } from '../models/User';
 import { AppAction } from '../typings';
 
 interface AuthPayload {
@@ -18,8 +20,6 @@ interface ActionTypes {
   AUTH_SUCCESS: string;
   SYNC_USER: string;
   REQUEST_RESET_PASS: string;
-  PROVIDE_RESET_EMAIL: string;
-  CANCEL_RESET: string;
   REQUEST_LOGOUT: string;
   LOGOUT_SUCCESS: string;
 }
@@ -29,10 +29,8 @@ interface ActionCreators {
   requestAuthFacebook: (payload: { token: string[] }) => AppAction<{ token: string[] }>;
   requestAuthGoogle: (payload: { token: string[] }) => AppAction<{ token: string[] }>;
   authSuccess: () => AppAction;
-  syncUser: (payload: { uid: string }) => AppAction<{ uid: string }>;
-  requestResetPass: () => AppAction;
-  provideResetEmail: (payload: ResetPassPayload) => AppAction<ResetPassPayload>;
-  cancelReset: () => AppAction;
+  syncUser: (payload: User) => AppAction<User>;
+  requestResetPass: (payload: ResetPassPayload) => AppAction<ResetPassPayload>;
   requestLogout: () => AppAction;
   logoutSuccess: () => AppAction;
 }
@@ -43,18 +41,17 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   requestAuthGoogle: ['payload'],
   authSuccess: [],
   syncUser: ['payload'],
-  requestResetPass: [],
-  provideResetEmail: ['payload'],
-  cancelReset: [],
+  requestResetPass: ['payload'],
   requestLogout: [],
   logoutSuccess: [],
 });
 
 export interface AuthState {
-  uid?: string;
+  user?: User;
+  loggedIn: boolean;
 }
 
-export const reducer = createReducer<AuthState, any>({}, {
-  [Types.SYNC_USER]: (_, action: AppAction<{ uid: string }>) => ({ ...action.payload }),
-  [Types.LOGOUT_SUCCESS]: () => ({}),
+export const reducer = createReducer<AuthState, any>({ loggedIn: false }, {
+  [Types.SYNC_USER]: (_, action: AppAction<User>) => ({ loggedIn: true, user: action.payload }),
+  [Types.LOGOUT_SUCCESS]: () => ({ loggedIn: false }),
 });

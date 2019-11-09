@@ -20,7 +20,7 @@
     "typescript": "^3.6.4"
   },
   "peerDependencies": {
-    "firebase": "^7.2.3",
+    "firebase": "^7.3.0",
     "redux": "^4.0.4",
     "redux-saga-firebase": "^0.15.0"
   }

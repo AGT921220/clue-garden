@@ -3,25 +3,35 @@ import { SagaIterator } from 'redux-saga';
 import { all, take } from 'redux-saga/effects';
 
 import { reducer as auth, sagas as authSagas } from './auth.module';
+import { reducer as challenges, sagas as challengeSagas } from './challenges.module';
 import { reducer as error } from './error.module';
 import { reducer as loading } from './loading.module';
+import { sagas as routingSagas } from './routing.module';
+import { reducer as topics } from './topics.module';
 import { forkList } from './utils';
 
 export { Creators as AuthCreators, selectors as authSelectors } from './auth.module';
+export { Creators as ChallengesCreators, selectors as challengesSelectors } from './challenges.module';
 export { AppError, Creators as ErrorCreators, selectors as errorSelectors } from './error.module';
 export { Creators as LoadingCreators, selectors as loadingSelectors } from './loading.module';
+export { Creators as RoutingCreators } from './routing.module';
+export { selectors as topicsSelectors } from './topics.module';
 
 export * from './typings';
 
 export const rootReducer = combineReducers({
   auth,
+  challenges,
   error,
   loading,
+  topics,
 });
 
 export function* rootSaga(): SagaIterator {
   yield take('INIT');
   yield all([
     ...forkList(authSagas),
+    ...forkList(challengeSagas),
+    ...forkList(routingSagas),
   ]);
 }

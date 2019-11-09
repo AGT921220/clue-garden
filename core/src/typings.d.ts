@@ -1,8 +1,10 @@
 import { Action } from 'redux';
 
 import { AuthState } from './auth.module';
+import { ChallengesState } from './challenges.module';
 import { AppError, ErrorState } from './error.module';
 import { LoadingState } from './loading.module';
+import { TopicsState } from './topics.module';
 
 export interface AppAction<TPayload = undefined> extends Action<string> {
   payload: TPayload;
@@ -13,7 +15,15 @@ export interface AppErrorAction extends Action<'ERROR'> {
 }
 
 export interface AppState {
-  auth: AuthState
+  auth: AuthState;
+  challenges: ChallengesState;
   error: ErrorState;
   loading: LoadingState;
+  topics: TopicsState;
+}
+
+export interface PropsWithNavigation {
+  navigation: {
+    getParam: (key: string) => string;
+  };
 }

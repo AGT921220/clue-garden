@@ -5,8 +5,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 
 import { Colors, Dimen, Fonts } from '../../constants';
+import { translate as t } from '../../intl';
 
-const ProgressBar = ({ style, done, total, title, color }) => {
+const ProgressBar = ({ style, done, total, name, color }) => {
   const progress = done / total;
 
   return (
@@ -23,7 +24,7 @@ const ProgressBar = ({ style, done, total, title, color }) => {
         flex: 1 - progress
       }}></View>
       <View style={styles.overlay}>
-        <Text style={styles.text}>{title}</Text>
+        <Text style={styles.text}>{t(name)}</Text>
         <Text style={styles.text}>{done}/{total}</Text>
       </View>
     </View>
@@ -69,7 +70,7 @@ ProgressBar.propTypes = {
   style: PropTypes.object,
   done: PropTypes.number.isRequired,
   total: PropTypes.number.isRequired,
-  title: PropTypes.string.isRequired,
+  name: PropTypes.string.isRequired,
   color: PropTypes.arrayOf(PropTypes.string).isRequired,
 };
 

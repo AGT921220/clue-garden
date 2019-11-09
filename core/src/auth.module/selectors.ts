@@ -1,15 +1,19 @@
 import { createSelector } from 'reselect';
 import { AppState } from '../typings';
 
-const selectAuthState = (state: AppState) => state.auth;
+export const selectAuthState = (state: AppState) => state.auth;
 
 export const selectors = {
   selectIsAuthenticated: createSelector(
     selectAuthState,
-    authState => !!authState.uid,
+    ({ loggedIn }) => loggedIn,
   ),
   selectActiveUser: createSelector(
     selectAuthState,
-    authState => authState.uid,
+    ({ user }) => user,
+  ),
+  selectActiveUserLevel: createSelector(
+    selectAuthState,
+    ({ loggedIn, user }) => loggedIn ? user!.level : 1,
   ),
 };

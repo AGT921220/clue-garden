@@ -1,10 +1,12 @@
 import * as firebase from 'firebase';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, getContext, put, race, take } from 'redux-saga/effects';
+import { call, getContext, put, take } from 'redux-saga/effects';
 
+import { Creators as ChallengesCreators } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
 import { Creators as LoadingCreators } from '../loading.module';
+import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 
 function* syncUser(): SagaIterator {
@@ -19,7 +21,7 @@ function* syncUser(): SagaIterator {
     }
 
     if (user) {
-      yield put(AuthCreators.syncUser(user));
+      yield put(AuthCreators.syncUser({ id: user.uid, level: 1, lastCompletedChallenges: {}, progress: {} } as any));
       yield put(AuthCreators.authSuccess());
     } else {
       yield put(AuthCreators.logoutSuccess());
@@ -79,10 +81,9 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
 };
 
 function* afterLogin(): SagaIterator {
-  const { navigate } = yield getContext('navigation');
-
   while (yield take(AuthTypes.AUTH_SUCCESS)) {
-    yield call(navigate, 'App');
+    yield put(ChallengesCreators.requestSyncChallenges());
+    yield put(RoutingCreators.navigate({ route: 'App' }));
   }
 }
 
@@ -102,43 +103,27 @@ function* logout(): SagaIterator {
 }
 
 function* afterLogout(): SagaIterator {
-  const { navigate } = yield getContext('navigation');
-
   while (yield take(AuthTypes.LOGOUT_SUCCESS)) {
-    yield call(navigate, 'Auth');
+    yield put(RoutingCreators.navigate({ route: 'Auth' }));
   }
 }
 
-function* requestPasswordRecovery(): SagaIterator {
+function* passwordRecovery(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
-  const { goBack, navigate } = yield getContext('navigation');
 
-  while (yield take(AuthTypes.REQUEST_RESET_PASS)) {
-    yield call(navigate, 'ForgotPassword');
+  while (true) {
+    const { payload: { email, url } } = yield take(AuthTypes.REQUEST_RESET_PASS);
 
-    while (true) {
-      const { reset, cancel } = yield race({
-        reset: take(AuthTypes.PROVIDE_RESET_EMAIL),
-        cancel: take(AuthTypes.CANCEL_RESET),
-      });
+    try {
+      yield put(LoadingCreators.startLoading());
+      yield call(rsf.auth.sendPasswordResetEmail, email, { url });
 
-      if (cancel) {
-        yield call(goBack);
-        break;
-      }
-
-      const { payload: { email, url } } = reset;
-
-      try {
-        yield put(LoadingCreators.startLoading());
-        yield call(rsf.auth.sendPasswordResetEmail, email, { url });
-
-        yield call(goBack);
-      } catch (err) {
-        yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
-      } finally {
-        yield put(LoadingCreators.finishLoading());
-      }
+      yield put(RoutingCreators.goBack());
+    } catch (err) {
+      console.log(err);
+      yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+    } finally {
+      yield put(LoadingCreators.finishLoading());
     }
   }
 }
@@ -151,5 +136,5 @@ export const sagas = [
   afterLogin,
   logout,
   afterLogout,
-  requestPasswordRecovery,
+  passwordRecovery,
 ];
