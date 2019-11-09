@@ -6,12 +6,18 @@
 		},
 		{
 			"path": "mobile"
+		},
+		{
+			"path": "functions"
 		}
 	],
 	"settings": {
 		"files.exclude": {
-			"__tests__": true,
+			".expo": true,
 			".gitignore": true,
+			"babel.config.js": true,
+			"environment.js.example": true,
+			"lib": true,
 			"node_modules": true,
 			"yarn-error.log": true,
 			"yarn.lock": true
