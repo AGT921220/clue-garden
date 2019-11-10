@@ -4,7 +4,7 @@ import { Path, Svg, Image } from 'react-native-svg';
 import PropTypes from 'prop-types';
 import { challengesSelectors } from '@clue-garden/core';
 
-import progressIcon from '../../assets/icons/progress-icon.png';
+import progressIcon from '../assets/icons/progress-icon.png';
 
 const ProgressBorder = ({ color, height, progress: { done, total }, strokeWidth, width }) => {
   return (

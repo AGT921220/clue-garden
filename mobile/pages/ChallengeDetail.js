@@ -13,6 +13,10 @@ import ChallengeDetailHeader from './challenge-detail/ChallengeDetailHeader';
 import { translate as t } from '../intl';
 
 const ChallengeDetail = ({ challenge, dispatch, progress: { done, total } }) => {
+  const goToChallenge = React.useCallback(() => {
+    dispatch(RoutingCreators.navigate({ route: 'Challenge' }));
+  }, [dispatch]);
+
   const goBack = React.useCallback(() => {
     dispatch(RoutingCreators.goBack());
   }, [dispatch]);
@@ -23,7 +27,7 @@ const ChallengeDetail = ({ challenge, dispatch, progress: { done, total } }) => 
       <ChallengeDetailHeader goBack={goBack} topic={challenge.topic} done={done} total={total} />
       <Carousel data={challenge.quotes} />
       <View style={styles.row}>
-        <Button type="primary" style={styles.btn} onPress={() => console.log('accept')}>
+        <Button type="primary" style={styles.btn} onPress={goToChallenge}>
           <Text style={styles.btnTextPrimary}>{t('accept challenge')}</Text>
         </Button>
         <Button type="outline" style={styles.btn} onPress={goBack}>

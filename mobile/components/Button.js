@@ -31,6 +31,11 @@ const styles = StyleSheet.create({
     minWidth: '50%',
     paddingHorizontal: scale(16),
   },
+  secondary: {
+    backgroundColor: Colors.WHITE,
+    minWidth: '50%',
+    paddingHorizontal: scale(16)
+  },
   outline: {
     backgroundColor: 'transparent',
     borderColor: Colors.BTN_PRIMARY,
@@ -48,7 +53,7 @@ Button.defaultProps = {
 
 Button.propTypes = {
   style: PropTypes.object,
-  type: PropTypes.oneOf(['primary', 'outline', 'flat']),
+  type: PropTypes.oneOf(['primary', 'secondary', 'outline', 'flat']),
   onPress: PropTypes.func.isRequired
 };
 

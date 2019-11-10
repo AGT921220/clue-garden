@@ -3,6 +3,8 @@ import { scale } from "react-native-size-matters";
 export const Colors = {
   WHITE: '#FFFFFF',
   BG_BEIGE: '#FFF5DC',
+  BG_BLUE: '#0079C0',
+  BG_LIGHT_BLUE: '#52C5EB',
   PRIMARY_TEXT: '#C6BF81',
   DARKER_TEXT: '#9E904E',
   DARK_GREEN_TEXT: '#4CB748',
@@ -13,6 +15,7 @@ export const Colors = {
   TEXT_INPUT_COLOR: '#FFFFFF',
   TEXT_INPUT_PLACEHOLDER_COLOR: '#FFFFFF',
   TEXT_LIGHT: '#F1FCC3',
+  TEXT_BLUE: '#0273BD',
 };
 
 export const Fonts = {
