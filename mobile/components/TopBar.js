@@ -3,13 +3,13 @@ import { Image, SafeAreaView, StyleSheet, TouchableOpacity } from 'react-native'
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 import { connect } from 'react-redux';
-import { AuthCreators } from '@clue-garden/core';
+import { AuthCreators, authSelectors } from '@clue-garden/core';
 
 import hamburger from '../assets/icons/hamburger.png';
 import appLogoH from '../assets/app_logo_h.png';
-import profile from '../assets/icons/profile.png';
+import UserIcon from './top-bar/UserIcon';
 
-const TopBar = ({ dispatch, hideLogo }) => {
+const TopBar = ({ dispatch, hideLogo, level }) => {
   const logout = React.useCallback(() => {
     dispatch(AuthCreators.requestLogout());
   }, [dispatch]);
@@ -19,7 +19,7 @@ const TopBar = ({ dispatch, hideLogo }) => {
       <Image style={styles.hamburger} source={hamburger} resizeMode="contain" />
       <Image style={[styles.appLogo, hideLogo ? { opacity: 0 } : {}]} source={appLogoH} resizeMode="contain" />
       <TouchableOpacity onPress={logout}>
-        <Image style={styles.profile} source={profile} resizeMode="contain" />
+        <UserIcon level={level} height={scale(35)} width={scale(35)} style={{ marginRight: scale(16) }} />
       </TouchableOpacity>
     </SafeAreaView>
   );
@@ -43,11 +43,6 @@ const styles = StyleSheet.create({
     width: '50%',
     marginTop: scale(52)
   },
-  profile: {
-    height: scale(35),
-    width: scale(35),
-    marginRight: scale(16)
-  },
 });
 
 TopBar.propTypes = {
@@ -58,6 +53,10 @@ TopBar.defaultProps = {
   hideLogo: false,
 };
 
+const mapStateToProps = state => ({
+  level: authSelectors.selectActiveUserLevel(state),
+});
+
 const mapDispatchToProps = dispatch => ({ dispatch });
 
-export default connect(null, mapDispatchToProps)(TopBar);
+export default connect(mapStateToProps, mapDispatchToProps)(TopBar);

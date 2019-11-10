@@ -21,7 +21,7 @@ export const selectors = {
     (state: AppState) => state.auth,
     selectNavigationParam('topic'),
     ({ challenges = [] }, { user }, topic) => ({
-      done: user!.progress[topic] || 0,
+      done: user ? user.progress[topic] || 0 : 0,
       total: challenges.filter(chl => chl.topic === topic).length,
     }),
   ),
@@ -35,7 +35,7 @@ export const selectors = {
     (state: AppState) => state.auth,
     ({ challenges = [] }, topics, { user }) => topics.map(topic => ({
       ...topic,
-      done: user!.progress[topic.name] || 0,
+      done: user ? user.progress[topic.name] || 0 : 0,
       total: challenges.filter(chl => chl.topic === topic.name).length,
     })),
   ),
@@ -43,7 +43,7 @@ export const selectors = {
     selectChallengesState,
     (state: AppState) => state.auth,
     ({ challenges = [] }, { user }) => ({
-      done: Object.keys(user!.progress).reduce((acum, cur) => acum + user!.progress[cur], 0),
+      done: user ? Object.keys(user.progress).reduce((acum, cur) => acum + user.progress[cur], 0) : 0,
       total: challenges.length,
     }),
   ),

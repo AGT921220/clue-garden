@@ -26,7 +26,7 @@ const ChallengeDetail = ({ challenge, dispatch, progress: { done, total } }) => 
         <Button type="primary" style={styles.btn} onPress={() => console.log('accept')}>
           <Text style={styles.btnTextPrimary}>{t('accept challenge')}</Text>
         </Button>
-        <Button type="outline" style={styles.btn} onPress={() => console.log('another')}>
+        <Button type="outline" style={styles.btn} onPress={goBack}>
           <Text style={styles.btnTextSecondary}>{t('choose another')}</Text>
         </Button>
       </View>

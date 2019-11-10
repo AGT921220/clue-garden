@@ -1,10 +1,12 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import { Path, Svg, Image } from 'react-native-svg';
 import PropTypes from 'prop-types';
+import { challengesSelectors } from '@clue-garden/core';
 
 import progressIcon from '../../assets/icons/progress-icon.png';
 
-const ProgressBorder = ({ color, height, progress, strokeWidth, width }) => {
+const ProgressBorder = ({ color, height, progress: { done, total }, strokeWidth, width }) => {
   return (
     <Svg
       height={height}
@@ -24,7 +26,7 @@ const ProgressBorder = ({ color, height, progress, strokeWidth, width }) => {
         fill="none"
         stroke={color}
         strokeWidth={strokeWidth}
-        strokeDasharray={[progress, 100]}
+        strokeDasharray={[done / total * 100, 100]}
       />
     </Svg>
   );
@@ -33,7 +35,6 @@ const ProgressBorder = ({ color, height, progress, strokeWidth, width }) => {
 ProgressBorder.propTypes = {
   color: PropTypes.string,
   height: PropTypes.number.isRequired,
-  progress: PropTypes.number.isRequired,
   strokeWidth: PropTypes.number.isRequired,
   width: PropTypes.number.isRequired,
 };
@@ -41,5 +42,9 @@ ProgressBorder.propTypes = {
 ProgressBorder.defaultProps = {
   color: '#000000',
 };
- 
-export default ProgressBorder;
+
+const mapStateToProps = state => ({
+  progress: challengesSelectors.selectProgress(state),
+});
+
+export default connect(mapStateToProps)(ProgressBorder);
