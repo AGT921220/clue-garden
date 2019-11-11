@@ -125,6 +125,7 @@ const styles = StyleSheet.create({
   },
   inputError: {
     marginTop: scale(-18),
+    marginBottom: scale(8),
     paddingLeft: scale(16),
     color: '#FF0000',
   },

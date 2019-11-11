@@ -26,8 +26,8 @@ const DateTimeInput = ({ style, placeholder, value, onChangeDate, maximumDate, o
 
   return (
     <>
-      <TouchableOpacity onPress={showDateTimePicker}>
-        <Text style={[styles.self, style]}>
+      <TouchableOpacity style={[styles.self, style]} onPress={showDateTimePicker}>
+        <Text style={styles.text}>
           {value ? moment(value).format('YYYY/MM/DD') : placeholder}
         </Text>
       </TouchableOpacity>
@@ -47,13 +47,15 @@ const styles = StyleSheet.create({
   self: {
     backgroundColor: Colors.TEXT_INPUT_BG,
     borderRadius: scale(32),
-    color: Colors.TEXT_INPUT_COLOR,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
     paddingHorizontal: scale(16),
     paddingVertical: scale(10),
     marginBottom: scale(8)
-  }
+  },
+  text: {
+    color: Colors.TEXT_INPUT_COLOR,
+    fontFamily: Fonts.REGULAR,
+    fontSize: Dimen.FONT_SIZE_DEFAULT,
+  },
 });
 
 DateTimeInput.propTypes = {

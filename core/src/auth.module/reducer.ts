@@ -43,7 +43,7 @@ interface ActionCreators {
   requestResetPass: (payload: ResetPassPayload) => AppAction<ResetPassPayload>;
   requestLogout: () => AppAction;
   logoutSuccess: () => AppAction;
-  requestSignup: (payload: SignupPayload) => AppAction;
+  requestSignup: (payload: SignupPayload) => AppAction<SignupPayload>;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
