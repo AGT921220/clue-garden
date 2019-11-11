@@ -4,6 +4,7 @@ import { createStackNavigator } from 'react-navigation-stack';
 import { Colors } from '../constants';
 
 import Login from '../pages/Login';
+import Signup from '../pages/Signup';
 import ForgotPassword from '../pages/ForgotPassword';
 
 const AuthNavigator = createStackNavigator({
@@ -14,6 +15,10 @@ const AuthNavigator = createStackNavigator({
   ForgotPassword: {
     screen: ForgotPassword,
     path: 'forgot-password'
+  },
+  Signup: {
+    screen: Signup,
+    path: 'login'
   },
 }, {
   initialRouteName: 'Login',

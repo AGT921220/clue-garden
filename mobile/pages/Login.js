@@ -54,6 +54,10 @@ const Login = ({ dispatch }) => {
     dispatch(RoutingCreators.navigate({ route: 'ForgotPassword' }));
   }, [dispatch]);
 
+  const signup = React.useCallback(() => {
+    dispatch(RoutingCreators.navigate({ route: 'Signup' }));
+  });
+
   return (
     <ImageBackground
       source={background}
@@ -77,7 +81,7 @@ const Login = ({ dispatch }) => {
 
         <View style={styles.row}>
           <Text style={styles.dontHaveAccount}>{t('don\'t have an account?')}</Text>
-          <Button type="flat" onPress={() => alert('Register')}>
+          <Button type="flat" onPress={signup}>
             <Text style={styles.register}>{t('Register Here')}</Text>
           </Button>
         </View>

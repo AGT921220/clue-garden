@@ -1,0 +1,97 @@
+import React from 'react'
+import { connect } from 'react-redux';
+import { KeyboardAvoidingView, SafeAreaView, StyleSheet, View, ImageBackground } from 'react-native';
+import { scale, moderateScale } from 'react-native-size-matters';
+import { AuthCreators, RoutingCreators } from '@clue-garden/core';
+
+import SignupForm from './signup/SignupForm';
+import background from '../assets/login-background.png';
+import { Colors, Fonts } from '../constants';
+import Icon from '../components/Icon';
+import Button from '../components/Button';
+
+const Signup = ({ dispatch }) => {
+  const goBack = React.useCallback(() => {
+    dispatch(RoutingCreators.goBack());
+  }, [dispatch]);
+
+  return (
+    <ImageBackground
+      source={background}
+      style={styles.background}
+    >
+      <SafeAreaView style={styles.self}>
+        <KeyboardAvoidingView behavior="position" contentContainerStyle={styles.topCol}>
+          <View style={styles.topBar}>
+            <Button type="flat" onPress={goBack}>
+              <Icon
+                name="times"
+                size={scale(32)}
+                color={Colors.BTN_PRIMARY}
+              />
+            </Button>
+          </View>
+          <SignupForm />
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </ImageBackground>
+  )
+}
+
+const styles = StyleSheet.create({
+  self: {
+    flex: 1,
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    alignItems: 'stretch',
+  },
+  topBar: {
+    height: scale(56),
+    width: '100%',
+    paddingHorizontal: scale(8),
+    paddingVertical: scale(4),
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  },
+  topCol: {
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+    alignItems: 'stretch'
+  },
+  background: {
+    width: '100%',
+    height: '100%'
+  },
+  logo: {
+    height: scale(128),
+    width: scale(128),
+    marginTop: scale(86),
+    marginBottom: scale(64),
+    alignSelf: 'center'
+  },
+  row: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: scale(36),
+  },
+  dontHaveAccount: {
+    color: Colors.LIGHT_GREEN_TEXT,
+    fontFamily: Fonts.REGULAR,
+    fontSize: moderateScale(14)
+  },
+  register: {
+    color: Colors.DARK_GREEN_TEXT,
+    fontFamily: Fonts.BOLD,
+    fontSize: moderateScale(14)
+  },
+});
+
+const mapDispatchToProps = dispatch => ({ dispatch })
+
+export default connect(null, mapDispatchToProps)(Signup);

@@ -128,7 +128,26 @@ function* passwordRecovery(): SagaIterator {
   }
 }
 
+function* requestSignup(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (true) {
+    const { payload: { email, password, passwordRepeat, ...payload}  } = yield take(AuthTypes.REQUEST_SIGNUP);
+    try {
+      yield put(LoadingCreators.startLoading());
+      const { user } = yield call(rsf.auth.createUserWithEmailAndPassword, email, password);
+      yield call(rsf.firestore.setDocument as any, `users/${user.uid}`, { ...payload, id: user.uid });
+      yield put(RoutingCreators.goBack());
+    } catch (err) {
+      yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+    } finally {
+      yield put(LoadingCreators.finishLoading());
+    }
+  }
+}
+
 export const sagas = [
+  requestSignup,
   syncUser,
   loginWithEmailAndPassword,
   loginWithProvider(firebase.auth.FacebookAuthProvider, AuthTypes.REQUEST_AUTH_FACEBOOK),
