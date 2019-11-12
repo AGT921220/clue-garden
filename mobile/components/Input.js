@@ -5,7 +5,7 @@ import { scale } from 'react-native-size-matters';
 
 import { Colors, Dimen, Fonts } from '../constants';
 
-const Input = ({ style, secure, value, onChangeText, placeholder, keyboardType, autoCapitalize, autoCorrect }) => {
+const Input = ({ style, secure, value, onChangeText, onBlur, placeholder, keyboardType, autoCapitalize, autoCorrect }) => {
   return (
     <TextInput
       secureTextEntry={secure}
@@ -14,6 +14,7 @@ const Input = ({ style, secure, value, onChangeText, placeholder, keyboardType, 
       placeholderTextColor={Colors.TEXT_INPUT_PLACEHOLDER_COLOR}
       value={value}
       onChangeText={onChangeText}
+      onBlur={onBlur}
       keyboardType={keyboardType}
       autoCapitalize={autoCapitalize ? 'sentences' : 'none'}
       autoCorrect={autoCorrect}
@@ -38,6 +39,7 @@ Input.propTypes = {
   secure: PropTypes.bool,
   onChangeText: PropTypes.func.isRequired,
   value: PropTypes.string.isRequired,
+  onBlur: PropTypes.func,
   placeholder: PropTypes.string,
   style: PropTypes.object,
   keyboardType: PropTypes.string,

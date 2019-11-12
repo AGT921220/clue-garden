@@ -8,6 +8,15 @@ interface AuthPayload {
   password: string;
 }
 
+interface SignupPayload {
+  email: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  birthdate: Date;
+  interest: string;
+}
+
 interface ResetPassPayload {
   email: string;
   url: string;
@@ -22,6 +31,7 @@ interface ActionTypes {
   REQUEST_RESET_PASS: string;
   REQUEST_LOGOUT: string;
   LOGOUT_SUCCESS: string;
+  REQUEST_SIGNUP: string;
 }
 
 interface ActionCreators {
@@ -33,6 +43,7 @@ interface ActionCreators {
   requestResetPass: (payload: ResetPassPayload) => AppAction<ResetPassPayload>;
   requestLogout: () => AppAction;
   logoutSuccess: () => AppAction;
+  requestSignup: (payload: SignupPayload) => AppAction<SignupPayload>;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -44,6 +55,7 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   requestResetPass: ['payload'],
   requestLogout: [],
   logoutSuccess: [],
+  requestSignup: ['payload'],
 });
 
 export interface AuthState {

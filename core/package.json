@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "@mrnkr/entity": "^1.0.0",
+    "firebase": "^7.3.0",
     "redux-saga": "^1.1.1",
+    "redux-saga-firebase": "^0.15.0",
     "reduxsauce": "https://github.com/mrnkr/reduxsauce.git#develop",
     "reselect": "^4.0.0"
   },
@@ -20,8 +22,6 @@
     "typescript": "^3.6.4"
   },
   "peerDependencies": {
-    "firebase": "^7.3.0",
-    "redux": "^4.0.4",
-    "redux-saga-firebase": "^0.15.0"
+    "redux": "^4.0.4"
   }
 }

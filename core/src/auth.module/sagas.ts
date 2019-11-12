@@ -1,11 +1,12 @@
 import * as firebase from 'firebase';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, getContext, put, take } from 'redux-saga/effects';
+import { call, delay, getContext, put, take } from 'redux-saga/effects';
 
 import { Creators as ChallengesCreators } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
 import { Creators as LoadingCreators } from '../loading.module';
+import { User } from '../models/User';
 import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 
@@ -14,14 +15,26 @@ function* syncUser(): SagaIterator {
   const channel = yield call(rsf.auth.channel);
 
   while (true) {
-    const { error, user }: { error: any, user: firebase.User } = yield take(channel);
+    const { error, user }: { error: any; user: firebase.User } = yield take(channel);
 
     if (error) {
       continue;
     }
 
     if (user) {
-      yield put(AuthCreators.syncUser({ id: user.uid, level: 1, lastCompletedChallenges: {}, progress: {} } as any));
+      let snap: firebase.firestore.DocumentSnapshot = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
+
+      while (!snap.exists) {
+        yield delay(300);
+        snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
+      }
+
+      yield put(AuthCreators.syncUser({
+        ...snap.data(),
+        id: user.uid,
+        displayName: user.displayName!,
+        email: user.email!,
+      } as User));
       yield put(AuthCreators.authSuccess());
     } else {
       yield put(AuthCreators.logoutSuccess());
@@ -64,26 +77,41 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
 
     try {
       const credential: firebase.auth.OAuthCredential = provider.credential(...token);
-      yield call(rsf.auth.signInWithCredential, credential);
-    } catch (err) {
-      if (err.code === 'auth/account-exists-with-different-credential') {
-        yield put(
-          ErrorCreators.error(
-            new AppError(
-              'The email associated with your account is already in use. Did you forget your password?')));
-      } else {
-        yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+      const { user, additionalUserInfo } = yield call(rsf.auth.signInWithCredential, credential);
+      const { isNewUser } = additionalUserInfo;
+
+      if (isNewUser) {
+        yield call(
+          rsf.firestore.setDocument,
+          `users/${user.uid}`,
+          {
+            level: 1,
+            lastCompletedChallenges: {},
+            progress: {},
+          },
+          {},
+        );
       }
-    } finally {
-      yield put(LoadingCreators.finishLoading());
+    } catch (err) {
+    if (err.code === 'auth/account-exists-with-different-credential') {
+      yield put(
+        ErrorCreators.error(
+          new AppError(
+            'The email associated with your account is already in use. Did you forget your password?')));
+    } else {
+      console.log(err);
+      yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     }
+  } finally {
+    yield put(LoadingCreators.finishLoading());
   }
+}
 };
 
 function* afterLogin(): SagaIterator {
   while (yield take(AuthTypes.AUTH_SUCCESS)) {
     yield put(ChallengesCreators.requestSyncChallenges());
-    yield put(RoutingCreators.navigate({ route: 'App' }));
+    yield put(RoutingCreators.navigate({ route: 'Home' }));
   }
 }
 
@@ -128,6 +156,36 @@ function* passwordRecovery(): SagaIterator {
   }
 }
 
+function* requestSignup(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (true) {
+    const { payload: { email, password, ...payload } } = yield take(AuthTypes.REQUEST_SIGNUP);
+    try {
+      yield put(LoadingCreators.startLoading());
+      const { user }: { user: firebase.User } = yield call(rsf.auth.createUserWithEmailAndPassword, email, password);
+      yield call([user, user.updateProfile], { displayName: payload.displayName });
+
+      yield call(
+        rsf.firestore.setDocument,
+        `users/${user.uid}`,
+        {
+          birthdate: payload.birthdate,
+          interest: payload.interest,
+          level: 1,
+          lastCompletedChallenges: {},
+          progress: {},
+        },
+        {},
+      );
+    } catch (err) {
+      yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+    } finally {
+      yield put(LoadingCreators.finishLoading());
+    }
+  }
+}
+
 export const sagas = [
   syncUser,
   loginWithEmailAndPassword,
@@ -137,4 +195,5 @@ export const sagas = [
   logout,
   afterLogout,
   passwordRecovery,
+  requestSignup,
 ];

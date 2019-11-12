@@ -26,7 +26,7 @@ const ProgressBorder = ({ color, height, progress: { done, total }, strokeWidth,
         fill="none"
         stroke={color}
         strokeWidth={strokeWidth}
-        strokeDasharray={[done / total * 100, 100]}
+        strokeDasharray={[total > 0 ? done / total * 100 : 0, 100]}
       />
     </Svg>
   );
