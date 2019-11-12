@@ -8,8 +8,6 @@ import { AppError, Creators as ErrorCreators } from '../error.module';
 import { Creators as LoadingCreators } from '../loading.module';
 import { User } from '../models/User';
 import { Creators as RoutingCreators } from '../routing.module';
-import { FacebookUser } from './FacebookUser';
-import { GoogleUser } from './GoogleUser';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 
 function* syncUser(): SagaIterator {
@@ -17,7 +15,7 @@ function* syncUser(): SagaIterator {
   const channel = yield call(rsf.auth.channel);
 
   while (true) {
-    const { error, user } = yield take(channel);
+    const { error, user }: { error: any; user: firebase.User } = yield take(channel);
 
     if (error) {
       continue;
@@ -31,7 +29,12 @@ function* syncUser(): SagaIterator {
         snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
       }
 
-      yield put(AuthCreators.syncUser({ ...(snap.data() as User), id: user.uid }));
+      yield put(AuthCreators.syncUser({
+        ...snap.data(),
+        id: user.uid,
+        displayName: user.displayName!,
+        email: user.email!,
+      } as User));
       yield put(AuthCreators.authSuccess());
     } else {
       yield put(AuthCreators.logoutSuccess());
@@ -75,21 +78,19 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
     try {
       const credential: firebase.auth.OAuthCredential = provider.credential(...token);
       const { user, additionalUserInfo } = yield call(rsf.auth.signInWithCredential, credential);
-      const { isNewUser, profile, providerId } = additionalUserInfo;
+      const { isNewUser } = additionalUserInfo;
 
       if (isNewUser) {
-        let userInfo: Partial<User> = {};
-
-        switch (providerId) {
-          case 'facebook.com':
-            userInfo = yield call(getFacebookUserInfo, profile);
-            break;
-          case 'google.com':
-            userInfo = yield call(getGoogleUserInfo, profile);
-            break;
-        }
-
-        yield call(rsf.firestore.setDocument, `users/${user.uid}`, userInfo, { merge: true });
+        yield call(
+          rsf.firestore.setDocument,
+          `users/${user.uid}`,
+          {
+            level: 1,
+            lastCompletedChallenges: {},
+            progress: {},
+          },
+          {},
+        );
       }
     } catch (err) {
     if (err.code === 'auth/account-exists-with-different-credential') {
@@ -106,28 +107,6 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
   }
 }
 };
-
-function* getGoogleUserInfo(profile: GoogleUser): SagaIterator {
-  return {
-    firstName: profile.given_name,
-    lastName: profile.family_name,
-    email: profile.email,
-    level: 1,
-    lastCompletedChallenges: {},
-    progress: {},
-  };
-}
-
-function* getFacebookUserInfo(profile: FacebookUser): SagaIterator {
-  return {
-    firstName: profile.first_name,
-    lastName: profile.last_name,
-    email: profile.email,
-    level: 1,
-    lastCompletedChallenges: {},
-    progress: {},
-  };
-}
 
 function* afterLogin(): SagaIterator {
   while (yield take(AuthTypes.AUTH_SUCCESS)) {
@@ -181,15 +160,22 @@ function* requestSignup(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
 
   while (true) {
-    const { payload: { email, password, passwordRepeat, ...payload } } = yield take(AuthTypes.REQUEST_SIGNUP);
+    const { payload: { email, password, ...payload } } = yield take(AuthTypes.REQUEST_SIGNUP);
     try {
       yield put(LoadingCreators.startLoading());
-      const { user } = yield call(rsf.auth.createUserWithEmailAndPassword, email, password);
+      const { user }: { user: firebase.User } = yield call(rsf.auth.createUserWithEmailAndPassword, email, password);
+      yield call([user, user.updateProfile], { displayName: payload.displayName });
 
       yield call(
         rsf.firestore.setDocument,
         `users/${user.uid}`,
-        { ...payload, email, level: 1, lastCompletedChallenges: {}, progress: {} },
+        {
+          birthdate: payload.birthdate,
+          interest: payload.interest,
+          level: 1,
+          lastCompletedChallenges: {},
+          progress: {},
+        },
         {},
       );
     } catch (err) {
@@ -201,7 +187,6 @@ function* requestSignup(): SagaIterator {
 }
 
 export const sagas = [
-  requestSignup,
   syncUser,
   loginWithEmailAndPassword,
   loginWithProvider(firebase.auth.FacebookAuthProvider, AuthTypes.REQUEST_AUTH_FACEBOOK),
@@ -210,4 +195,5 @@ export const sagas = [
   logout,
   afterLogout,
   passwordRecovery,
+  requestSignup,
 ];

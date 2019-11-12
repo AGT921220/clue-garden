@@ -30,23 +30,13 @@ const SignupForm = ({
 
   return (
     <View style={styles.self}>
-      <FieldWrapper style={styles.inputError} error={errors.firstName} touched={touched.firstName}>
+      <FieldWrapper style={styles.inputError} error={errors.displayName} touched={touched.displayName}>
         <Input
           style={styles.input}
-          value={values.firstName}
-          onChangeText={onChange('firstName')}
-          onBlur={onBlur('firstName')}
-          placeholder={t('first name')}
-        />
-      </FieldWrapper>
-
-      <FieldWrapper style={styles.inputError} error={errors.lastName} touched={touched.lastName}>
-        <Input
-          style={styles.input}
-          value={values.lastName}
-          onChangeText={onChange('lastName')}
-          onBlur={onBlur('lastName')}
-          placeholder={t('last name')}
+          value={values.displayName}
+          onChangeText={onChange('displayName')}
+          onBlur={onBlur('displayName')}
+          placeholder={t('name')}
         />
       </FieldWrapper>
 
@@ -138,24 +128,22 @@ const styles = StyleSheet.create({
 
 SignupForm.propTypes = {
   values: PropTypes.shape({
-    firstName: PropTypes.string,
-    lastName: PropTypes.string,
+    displayName: PropTypes.string,
     email: PropTypes.string,
+    birthdate: PropTypes.instanceOf(Date),
     interest: PropTypes.string,
     password: PropTypes.string,
     passwordRepeat: PropTypes.string,
   }),
   errors: PropTypes.shape({
-    firstName: PropTypes.string,
-    lastName: PropTypes.string,
+    displayName: PropTypes.string,
     email: PropTypes.string,
     interest: PropTypes.string,
     password: PropTypes.string,
     passwordRepeat: PropTypes.string,
   }),
   touched: PropTypes.shape({
-    firstName: PropTypes.bool,
-    lastName: PropTypes.bool,
+    displayName: PropTypes.bool,
     email: PropTypes.bool,
     interest: PropTypes.bool,
     password: PropTypes.bool,
