@@ -10,10 +10,10 @@ import { Colors } from '../constants';
 import ProgressTrackerHeader from './progress-tracker/ProgressTrackerHeader';
 import ProgressBar from './progress-tracker/ProgressBar';
 
-const ProgressTracker = ({ level, progress: { done, total }, progressPerTopic = [] }) => {
+const ProgressTracker = ({ navigation, level, progress: { done, total }, progressPerTopic = [] }) => {
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
-      <TopBar />
+      <TopBar navigation={navigation} />
       <FlatList
         contentContainerStyle={styles.self}
         data={progressPerTopic}
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     paddingBottom: scale(32)
   },
 });
- 
+
 const mapStateToProps = state => ({
   level: authSelectors.selectActiveUserLevel(state),
   progress: challengesSelectors.selectProgress(state),
