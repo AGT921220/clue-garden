@@ -1,28 +1,31 @@
 import React from 'react';
 import { Text, SafeAreaView, View, StyleSheet } from 'react-native';
+import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
+import { challengesSelectors, ChallengesCreators } from '@clue-garden/core';
 
 import Button from '../components/Button';
 import ProgressIcon from '../components/ProgressIcon';
 import { Colors, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
-const ChallengeAccepted = () => {
+const ChallengeAccepted = ({ challenge, dispatch }) => {
+  const complete = React.useCallback(() => {
+    dispatch(ChallengesCreators.requestFinishChallenge());
+  }, [dispatch]);
+
   return (
     <LinearGradient style={styles.background} colors={[Colors.BG_BLUE, Colors.BG_LIGHT_BLUE]}>
       <SafeAreaView style={styles.self}>
         <View style={styles.info}>
-          <Text style={styles.title}>{t('wisdom')}</Text>
-          <Text style={styles.description}>{t('drive without listening to music, the radio or being on the phone')}</Text>
+          <Text style={styles.title}>{t(challenge.topic)}</Text>
+          <Text style={styles.description}>{t(challenge.description)}</Text>
           
-          <View style={styles.row}>
-            <Text style={styles.tipPrompt}>{t('tip')}:</Text>
-            <Text style={styles.tip}>{t('try turning off your phone')}</Text>
-          </View>
+          <Text style={styles.tip}><Text style={styles.tipPrompt}>{t('tip')}: </Text>{t(challenge.tip)}</Text>
         </View>
 
-        <Button type="secondary" onPress={() => console.log('done')}>
+        <Button type="secondary" onPress={complete}>
           <Text style={styles.btnText}>{t('i\'ve completed this challenge')}</Text>
         </Button>
 
@@ -79,12 +82,12 @@ const styles = StyleSheet.create({
     color: Colors.WHITE,
     fontFamily: Fonts.BOLD,
     fontSize: scale(18),
-    marginRight: scale(4),
   },
   tip: {
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
     fontSize: scale(18),
+    textAlign: 'center',
   },
   btnText: {
     color: Colors.TEXT_BLUE,
@@ -93,4 +96,10 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ChallengeAccepted;
+const mapStateToProps = state => ({
+  challenge: challengesSelectors.selectActiveChallenge(state),
+});
+
+const mapDispatchToProps = dispatch => ({ dispatch });
+
+export default connect(mapStateToProps, mapDispatchToProps)(ChallengeAccepted);

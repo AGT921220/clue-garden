@@ -6,6 +6,9 @@ import { call, getContext, put, select, take } from 'redux-saga/effects';
 import { selectors as authSelectors } from '../auth.module';
 import { Creators as LoadingCreators } from '../loading.module';
 import { Challenge } from '../models/Challenge';
+import { User } from '../models/User';
+import { Creators as ProgressCreators } from '../progress.module';
+import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as ChallengesCreators, Types as ChallengesTypes } from './reducer';
 import { selectors as challengeSelectors } from './selectors';
 
@@ -50,6 +53,54 @@ function* isLevelMismatch(): SagaIterator {
   return currentLevel !== challengeLevel;
 }
 
+function* startChallenge(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (true) {
+    const { payload } = yield take(ChallengesTypes.REQUEST_START_CHALLENGE);
+
+    yield put(ChallengesCreators.startChallenge(payload));
+    yield put(RoutingCreators.navigate({ route: 'Challenge' }));
+
+    const user: User = yield select(authSelectors.selectActiveUser);
+    yield call(
+      rsf.firestore.updateDocument,
+      `users/${user.id}`,
+      { active: payload.id },
+    );
+  }
+}
+
+function* finishChallenge(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (yield take(ChallengesTypes.REQUEST_FINISH_CHALLENGE)) {
+    const activeChallenge: Challenge = yield select(challengeSelectors.selectActiveChallenge);
+
+    if (activeChallenge) {
+      const { id, topic } = activeChallenge;
+
+      yield put(ProgressCreators.updateProgress({ id, topic }));
+      yield put(ChallengesCreators.finishChallenge({ topic }));
+      yield put(RoutingCreators.navigate({ route: 'Home' }));
+
+      const user: User = yield select(authSelectors.selectActiveUser);
+
+      yield call(
+        rsf.firestore.updateDocument,
+        `users/${user.id}`,
+        {
+          active: firebase.firestore.FieldValue.delete(),
+          [`progress.${topic}.completedCount`]: firebase.firestore.FieldValue.increment(1),
+          [`progress.${topic}.lastCompletedChallengeId`]: id,
+        },
+      );
+    }
+  }
+}
+
 export const sagas = [
   syncChallenges,
+  startChallenge,
+  finishChallenge,
 ];

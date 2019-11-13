@@ -1,12 +1,14 @@
 import * as firebase from 'firebase';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, delay, getContext, put, take } from 'redux-saga/effects';
+import { call, delay, getContext, put, select, take } from 'redux-saga/effects';
 
-import { Creators as ChallengesCreators } from '../challenges.module';
+import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
 import { Creators as LoadingCreators } from '../loading.module';
+import { Challenge } from '../models/Challenge';
 import { User } from '../models/User';
+import { Creators as ProgressCreators } from '../progress.module';
 import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 
@@ -22,20 +24,34 @@ function* syncUser(): SagaIterator {
     }
 
     if (user) {
-      let snap: firebase.firestore.DocumentSnapshot = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
+      try {
+        yield put(LoadingCreators.startLoading());
+        let snap: firebase.firestore.DocumentSnapshot = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
 
-      while (!snap.exists) {
-        yield delay(300);
-        snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
+        while (!snap.exists) {
+          yield delay(100);
+          snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
+        }
+
+        const { activeChallenge, progress, ...userInfo } = snap.data()!;
+        yield put(AuthCreators.syncUser({
+          ...userInfo,
+          id: user.uid,
+          displayName: user.displayName!,
+          email: user.email!,
+        } as User));
+
+        if (activeChallenge) {
+          yield put(ChallengesCreators.requestStartChallenge({ id: activeChallenge }));
+        }
+
+        yield put(ProgressCreators.syncProgress(progress));
+        yield put(AuthCreators.authSuccess());
+      } catch {
+        yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+      } finally {
+        yield put(LoadingCreators.finishLoading());
       }
-
-      yield put(AuthCreators.syncUser({
-        ...snap.data(),
-        id: user.uid,
-        displayName: user.displayName!,
-        email: user.email!,
-      } as User));
-      yield put(AuthCreators.authSuccess());
     } else {
       yield put(AuthCreators.logoutSuccess());
     }
@@ -86,11 +102,12 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
           `users/${user.uid}`,
           {
             level: 1,
-            lastCompletedChallenges: {},
             progress: {},
           },
           {},
         );
+
+        yield put(AuthCreators.signupSuccess());
       }
     } catch (err) {
     if (err.code === 'auth/account-exists-with-different-credential') {
@@ -111,7 +128,13 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
 function* afterLogin(): SagaIterator {
   while (yield take(AuthTypes.AUTH_SUCCESS)) {
     yield put(ChallengesCreators.requestSyncChallenges());
-    yield put(RoutingCreators.navigate({ route: 'Home' }));
+
+    const activeChallenge: Challenge = yield select(challengesSelectors.selectActiveChallenge);
+    if (activeChallenge) {
+      yield put(RoutingCreators.navigate({ route: 'Challenge' }));
+    } else {
+      yield put(RoutingCreators.navigate({ route: 'App' }));
+    }
   }
 }
 
@@ -173,11 +196,12 @@ function* requestSignup(): SagaIterator {
           birthdate: payload.birthdate,
           interest: payload.interest,
           level: 1,
-          lastCompletedChallenges: {},
           progress: {},
         },
         {},
       );
+
+      yield put(AuthCreators.signupSuccess());
     } catch (err) {
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     } finally {

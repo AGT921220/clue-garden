@@ -1,11 +1,13 @@
 import { combineReducers } from 'redux';
 import { SagaIterator } from 'redux-saga';
 import { all, take } from 'redux-saga/effects';
+import { resettableReducer } from 'reduxsauce';
 
-import { reducer as auth, sagas as authSagas } from './auth.module';
+import { reducer as auth, sagas as authSagas, Types as AuthTypes } from './auth.module';
 import { reducer as challenges, sagas as challengeSagas } from './challenges.module';
 import { reducer as error } from './error.module';
 import { reducer as loading } from './loading.module';
+import { reducer as progress } from './progress.module';
 import { sagas as routingSagas } from './routing.module';
 import { reducer as topics } from './topics.module';
 import { forkList } from './utils';
@@ -14,16 +16,20 @@ export { Creators as AuthCreators, selectors as authSelectors } from './auth.mod
 export { Creators as ChallengesCreators, selectors as challengesSelectors } from './challenges.module';
 export { AppError, Creators as ErrorCreators, selectors as errorSelectors } from './error.module';
 export { Creators as LoadingCreators, selectors as loadingSelectors } from './loading.module';
+export { Creators as ProgressCreators, selectors as progressSelectors } from './progress.module';
 export { Creators as RoutingCreators } from './routing.module';
 export { selectors as topicsSelectors } from './topics.module';
 
 export * from './typings';
 
+const resettable = resettableReducer(AuthTypes.LOGOUT_SUCCESS);
+
 export const rootReducer = combineReducers({
   auth,
-  challenges,
+  challenges: resettable(challenges),
   error,
   loading,
+  progress: resettable(progress),
   topics,
 });
 

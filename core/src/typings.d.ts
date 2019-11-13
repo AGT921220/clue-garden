@@ -4,6 +4,7 @@ import { AuthState } from './auth.module';
 import { ChallengesState } from './challenges.module';
 import { AppError, ErrorState } from './error.module';
 import { LoadingState } from './loading.module';
+import { ProgressState } from './progress.module';
 import { TopicsState } from './topics.module';
 
 export interface AppAction<TPayload = undefined> extends Action<string> {
@@ -19,6 +20,7 @@ export interface AppState {
   challenges: ChallengesState;
   error: ErrorState;
   loading: LoadingState;
+  progress: ProgressState;
   topics: TopicsState;
 }
 

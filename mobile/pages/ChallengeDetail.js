@@ -2,7 +2,7 @@ import React from 'react';
 import { Dimensions, Text, View, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { connect } from 'react-redux';
-import { challengesSelectors, RoutingCreators } from '@clue-garden/core';
+import { challengesSelectors, ChallengesCreators, RoutingCreators, progressSelectors } from '@clue-garden/core';
 import { scale } from 'react-native-size-matters';
 
 import Carousel from './challenge-detail/Carousel';
@@ -14,7 +14,7 @@ import { translate as t } from '../intl';
 
 const ChallengeDetail = ({ challenge, dispatch, progress: { done, total } }) => {
   const goToChallenge = React.useCallback(() => {
-    dispatch(RoutingCreators.navigate({ route: 'Challenge' }));
+    dispatch(ChallengesCreators.requestStartChallenge({ id: challenge.id }));
   }, [dispatch]);
 
   const goBack = React.useCallback(() => {
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
 
 const mapStateToProps = (state, props) => ({
   challenge: challengesSelectors.makeSelectNextChallenge()(state, props),
-  progress: challengesSelectors.makeSelectProgressForTopic()(state, props),
+  progress: progressSelectors.makeSelectProgressForTopic()(state, props),
 });
 
 const mapDispatchToProps = dispatch => ({ dispatch });

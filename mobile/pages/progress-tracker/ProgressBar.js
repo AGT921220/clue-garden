@@ -8,7 +8,7 @@ import { Colors, Dimen, Fonts } from '../../constants';
 import { translate as t } from '../../intl';
 
 const ProgressBar = ({ style, done, total, name, color }) => {
-  const progress = done / total;
+  const progress = total > 0 ? done / total : 0;
 
   return (
     <View style={[styles.self, style]}>

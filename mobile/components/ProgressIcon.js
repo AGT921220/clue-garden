@@ -2,7 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { Path, Svg, Image } from 'react-native-svg';
 import PropTypes from 'prop-types';
-import { challengesSelectors } from '@clue-garden/core';
+import { progressSelectors } from '@clue-garden/core';
 
 import progressIcon from '../assets/icons/progress-icon.png';
 
@@ -44,7 +44,7 @@ ProgressBorder.defaultProps = {
 };
 
 const mapStateToProps = state => ({
-  progress: challengesSelectors.selectProgress(state),
+  progress: progressSelectors.selectProgress(state),
 });
 
 export default connect(mapStateToProps)(ProgressBorder);

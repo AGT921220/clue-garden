@@ -32,6 +32,7 @@ interface ActionTypes {
   REQUEST_LOGOUT: string;
   LOGOUT_SUCCESS: string;
   REQUEST_SIGNUP: string;
+  SIGNUP_SUCCESS: string;
 }
 
 interface ActionCreators {
@@ -44,6 +45,7 @@ interface ActionCreators {
   requestLogout: () => AppAction;
   logoutSuccess: () => AppAction;
   requestSignup: (payload: SignupPayload) => AppAction<SignupPayload>;
+  signupSuccess: () => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -56,6 +58,7 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   requestLogout: [],
   logoutSuccess: [],
   requestSignup: ['payload'],
+  signupSuccess: [],
 });
 
 export interface AuthState {
