@@ -11,6 +11,7 @@ import { Colors } from '../constants';
 
 import HomeNavigator from './HomeNavigator';
 import ProgressTracker from '../pages/ProgressTracker';
+import Faqs from '../pages/Faqs';
 import ProgressIcon from '../components/ProgressIcon';
 
 const dummyScreen = (text) => () => {
@@ -39,7 +40,7 @@ const TabNavigator = createBottomTabNavigator({
     screen: ProgressTracker,
     path: 'progress',
     navigationOptions: {
-      tabBarIcon: () => 
+      tabBarIcon: () =>
         <ProgressIcon
           color={Colors.BTN_PRIMARY}
           height={scale(76)}
@@ -49,7 +50,7 @@ const TabNavigator = createBottomTabNavigator({
     }
   },
   Faqs: {
-    screen: dummyScreen('Faqs'),
+    screen: Faqs,
     path: 'faqs',
     navigationOptions: {
       tabBarIcon: () => (<Image style={styles.icon} source={faqsIcon}  />)
