@@ -1,14 +1,14 @@
 import React from 'react'
 import { connect } from 'react-redux';
-import { KeyboardAvoidingView, SafeAreaView, StyleSheet, View, ImageBackground } from 'react-native';
+import { KeyboardAvoidingView, SafeAreaView, StyleSheet, View, ImageBackground, Image } from 'react-native';
 import { scale, moderateScale } from 'react-native-size-matters';
-import { AuthCreators, RoutingCreators } from '@clue-garden/core';
+import { RoutingCreators } from '@clue-garden/core';
 
 import SignupForm from './signup/SignupForm';
 import background from '../assets/login-background.png';
 import { Colors, Fonts } from '../constants';
-import Icon from '../components/Icon';
 import Button from '../components/Button';
+import exitIcon from '../assets/icons/drawer/times.png';
 
 const Signup = ({ dispatch }) => {
   const goBack = React.useCallback(() => {
@@ -24,11 +24,7 @@ const Signup = ({ dispatch }) => {
         <KeyboardAvoidingView behavior="position" contentContainerStyle={styles.topCol}>
           <View style={styles.topBar}>
             <Button type="flat" onPress={goBack}>
-              <Icon
-                name="times"
-                size={scale(32)}
-                color={Colors.BTN_PRIMARY}
-              />
+              <Image resizeMode="contain" style={styles.exit} source={exitIcon} />
             </Button>
           </View>
           <SignupForm />
@@ -61,6 +57,10 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'flex-start',
     alignItems: 'stretch'
+  },
+  exit: {
+    width: scale(20),
+    height: scale(20),
   },
   background: {
     width: '100%',

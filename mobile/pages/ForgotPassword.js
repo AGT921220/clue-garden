@@ -6,12 +6,12 @@ import { AuthCreators, RoutingCreators } from '@clue-garden/core';
 import { Linking } from 'expo';
 
 import Button from '../components/Button';
-import Icon from '../components/Icon';
 import Input from '../components/Input';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 import background from '../assets/login-background.png';
 import loginLogo from '../assets/login-logo.png';
+import exitIcon from '../assets/icons/drawer/times.png';
 
 const ForgotPassword = ({ dispatch }) => {
   const [email, setEmail] = React.useState('');
@@ -33,11 +33,7 @@ const ForgotPassword = ({ dispatch }) => {
         <KeyboardAvoidingView behavior="position">
           <View style={styles.topBar}>
             <Button type="flat" onPress={cancel}>
-              <Icon
-                name="times"
-                size={scale(32)}
-                color={Colors.BTN_PRIMARY}
-              />
+              <Image resizeMode="contain" style={styles.exit} source={exitIcon} />
             </Button>
           </View>
 
@@ -75,6 +71,10 @@ const styles = StyleSheet.create({
   background: {
     width: '100%',
     height: '100%'
+  },
+  exit: {
+    width: scale(20),
+    height: scale(20),
   },
   topBar: {
     height: scale(56),

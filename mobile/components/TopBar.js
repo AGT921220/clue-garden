@@ -1,24 +1,27 @@
 import React from 'react';
-import { Image, SafeAreaView, StyleSheet, TouchableOpacity } from 'react-native';
 import PropTypes from 'prop-types';
+import { Image, SafeAreaView, StyleSheet, TouchableOpacity } from 'react-native';
 import { scale } from 'react-native-size-matters';
 import { connect } from 'react-redux';
-import { AuthCreators, authSelectors } from '@clue-garden/core';
+import { authSelectors } from '@clue-garden/core';
+import { withNavigation } from 'react-navigation';
 
 import hamburger from '../assets/icons/hamburger.png';
 import appLogoH from '../assets/app_logo_h.png';
 import UserIcon from './top-bar/UserIcon';
 
-const TopBar = ({ dispatch, hideLogo, level }) => {
-  const logout = React.useCallback(() => {
-    dispatch(AuthCreators.requestLogout());
-  }, [dispatch]);
+const TopBar = ({ dispatch, hideLogo, level, navigation }) => {
+  const openHamburger = React.useCallback(() => {
+    navigation.openDrawer();
+  }, [navigation]);
 
   return (
     <SafeAreaView style={styles.self}>
-      <Image style={styles.hamburger} source={hamburger} resizeMode="contain" />
+      <TouchableOpacity onPress={openHamburger}>
+        <Image style={styles.hamburger} source={hamburger} resizeMode="contain" />
+      </TouchableOpacity>
       <Image style={[styles.appLogo, hideLogo ? { opacity: 0 } : {}]} source={appLogoH} resizeMode="contain" />
-      <TouchableOpacity onPress={logout}>
+      <TouchableOpacity>
         <UserIcon level={level} height={scale(35)} width={scale(35)} style={{ marginRight: scale(16) }} />
       </TouchableOpacity>
     </SafeAreaView>
@@ -31,7 +34,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: scale(20),
+    paddingTop: scale(10),
   },
   hamburger: {
     height: scale(20),
@@ -47,6 +50,8 @@ const styles = StyleSheet.create({
 
 TopBar.propTypes = {
   hideLogo: PropTypes.bool,
+  level: PropTypes.number,
+  navigation: PropTypes.object.isRequired,
 };
 
 TopBar.defaultProps = {
@@ -59,4 +64,4 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({ dispatch });
 
-export default connect(mapStateToProps, mapDispatchToProps)(TopBar);
+export default connect(mapStateToProps, mapDispatchToProps)(withNavigation(TopBar));
