@@ -8,9 +8,11 @@ import { withNavigation } from 'react-navigation';
 
 import hamburger from '../assets/icons/hamburger.png';
 import appLogoH from '../assets/app_logo_h.png';
+import appLogoInverted from '../assets/logo-inverted.png';
 import UserIcon from './top-bar/UserIcon';
+import { Colors } from '../constants';
 
-const TopBar = ({ dispatch, hideLogo, level, navigation }) => {
+const TopBar = ({ invertColors, hideLogo, level, navigation }) => {
   const openHamburger = React.useCallback(() => {
     navigation.openDrawer();
   }, [navigation]);
@@ -18,11 +20,28 @@ const TopBar = ({ dispatch, hideLogo, level, navigation }) => {
   return (
     <SafeAreaView style={styles.self}>
       <TouchableOpacity onPress={openHamburger}>
-        <Image style={styles.hamburger} source={hamburger} resizeMode="contain" />
+        <Image
+          style={[
+            styles.hamburger,
+            invertColors ? { tintColor: Colors.WHITE } : {}
+          ]}
+          source={hamburger}
+          resizeMode="contain"
+        />
       </TouchableOpacity>
-      <Image style={[styles.appLogo, hideLogo ? { opacity: 0 } : {}]} source={appLogoH} resizeMode="contain" />
+      <Image
+        style={[styles.appLogo, hideLogo ? { opacity: 0 } : {}]}
+        source={invertColors ? appLogoInverted : appLogoH}
+        resizeMode="contain"
+      />
       <TouchableOpacity>
-        <UserIcon level={level} height={scale(35)} width={scale(35)} style={{ marginRight: scale(16) }} />
+        <UserIcon
+          level={level}
+          height={scale(35)}
+          width={scale(35)}
+          style={{ marginRight: scale(16) }}
+          invertColors={invertColors}
+        />
       </TouchableOpacity>
     </SafeAreaView>
   );
@@ -49,12 +68,14 @@ const styles = StyleSheet.create({
 });
 
 TopBar.propTypes = {
+  invertColors: PropTypes.bool,
   hideLogo: PropTypes.bool,
   level: PropTypes.number,
   navigation: PropTypes.object.isRequired,
 };
 
 TopBar.defaultProps = {
+  invertColors: false,
   hideLogo: false,
 };
 
@@ -62,6 +83,4 @@ const mapStateToProps = state => ({
   level: authSelectors.selectActiveUserLevel(state),
 });
 
-const mapDispatchToProps = dispatch => ({ dispatch });
-
-export default connect(mapStateToProps, mapDispatchToProps)(withNavigation(TopBar));
+export default connect(mapStateToProps)(withNavigation(TopBar));

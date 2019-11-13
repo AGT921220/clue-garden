@@ -1,11 +1,12 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { StyleSheet, View, TouchableOpacity, Text, Dimensions, Image } from 'react-native';
+import { StyleSheet, View, TouchableOpacity, Text, Dimensions, Image, SafeAreaView } from 'react-native';
 import { scale } from 'react-native-size-matters';
 import { AuthCreators, RoutingCreators } from '@clue-garden/core';
 import { DrawerActions } from 'react-navigation-drawer';
 import { LinearGradient } from 'expo-linear-gradient';
 
+import Button from '../components/Button';
 import { translate as t } from '../intl';
 import { Colors, Dimen, Fonts } from '../constants';
 
@@ -34,31 +35,34 @@ const Drawer = ({ navigation, dispatch }) => {
   return (
     <View style={styles.wrapper}>
       <LinearGradient style={styles.container} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
-        <TouchableOpacity style={{ width: scale(32) }} onPress={closeDrawer}>
-          <Image resizeMode="contain" style={styles.exit} source={exitIcon} />
-        </TouchableOpacity>
-        <View style={styles.links}>
-          <TouchableOpacity style={styles.item} onPress={navigateTo('About')}>
-            <Image resizeMode="contain" style={styles.icon} source={aboutIcon} />
-            <Text style={styles.text}>{t('about')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.item} onPress={navigateTo('Home')}>
-            <Image resizeMode="contain" style={styles.icon} source={challengesIcon} />
-            <Text style={styles.text}>{t('challenges')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.item} onPress={navigateTo('Progress')}>
-            <Image resizeMode="contain" style={styles.icon} source={progressIcon} />
-            <Text style={styles.text}>{t('my progress')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.item} onPress={navigateTo('Faqs')}>
-            <Image resizeMode="contain" style={styles.icon} source={faqsIcon} />
-            <Text style={styles.text}>{t('faqs')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.item} onPress={navigateTo('Settings')}>
-            <Image resizeMode="contain" style={styles.icon} source={contactIcon} />
-            <Text style={styles.text}>{t('contact')}</Text>
-          </TouchableOpacity>
-        </View>
+        <SafeAreaView>
+          <Button type="flat" style={{ width: scale(32), marginTop: scale(34) }} onPress={closeDrawer}>
+            <Image resizeMode="contain" style={styles.exit} source={exitIcon} />
+          </Button>
+          <View style={styles.links}>
+            <TouchableOpacity style={styles.item} onPress={navigateTo('About')}>
+              <Image resizeMode="contain" style={styles.icon} source={aboutIcon} />
+              <Text style={styles.text}>{t('about')}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.item} onPress={navigateTo('Home')}>
+              <Image resizeMode="contain" style={styles.icon} source={challengesIcon} />
+              <Text style={styles.text}>{t('challenges')}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.item} onPress={navigateTo('Progress')}>
+              <Image resizeMode="contain" style={styles.icon} source={progressIcon} />
+              <Text style={styles.text}>{t('my progress')}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.item} onPress={navigateTo('Faqs')}>
+              <Image resizeMode="contain" style={styles.icon} source={faqsIcon} />
+              <Text style={styles.text}>{t('faqs')}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.item} onPress={navigateTo('Settings')}>
+              <Image resizeMode="contain" style={styles.icon} source={contactIcon} />
+              <Text style={styles.text}>{t('contact')}</Text>
+            </TouchableOpacity>
+          </View>
+        </SafeAreaView>
+
         <View style={styles.bottom}>
           <LinearGradient
             colors={[Colors.BTN_PRIMARY, Colors.LIGHT_GREEN_TEXT]}
@@ -94,17 +98,14 @@ const styles = StyleSheet.create({
   container: {
     transform: [{ scaleY: 0.55555 }],
     height: DEVICE_HEIGHT,
-    backgroundColor: Colors.BG_BEIGE,
     paddingTop: scale(40),
     paddingLeft: scale(20),
-    position: 'relative',
   },
   exit: {
     width: scale(20),
     height: scale(20),
   },
   links: {
-    flex: 1,
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'flex-start',
@@ -120,7 +121,7 @@ const styles = StyleSheet.create({
   icon: {
     width: scale(20),
     height: scale(20),
-    marginRight: scale(5),
+    marginRight: scale(16),
   },
   text: {
     fontSize: Dimen.FONT_SIZE_DEFAULT,

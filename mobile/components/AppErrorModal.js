@@ -4,6 +4,8 @@ import { connect } from 'react-redux';
 import { FancyAlert } from 'react-native-expo-fancy-alerts';
 import { Ionicons } from '@expo/vector-icons';
 import { errorSelectors, ErrorCreators } from '@clue-garden/core';
+
+import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
 const AppErrorModal = ({ hasError, error, dispatch }) => {
@@ -18,14 +20,17 @@ const AppErrorModal = ({ hasError, error, dispatch }) => {
     btnText="OK"
     customize={{
       accentColor: '#C3272B',
-      backgroundColor: '#1B1B1B',
-      btnTextStyle: {
-        color: '#FFFFFF',
-        marginLeft: 8
-      },
+      backgroundColor: '#EEEEEE',
       contentTextStyle: {
-        color: '#FFFFFF'
-      }
+        fontFamily: Fonts.REGULAR,
+        fontSize: Dimen.FONT_SIZE_DEFAULT,
+      },
+      btnTextStyle: {
+        color: Colors.WHITE,
+        fontFamily: Fonts.REGULAR,
+        fontSize: Dimen.FONT_SIZE_DEFAULT,
+        marginLeft: 8,
+      },
     }}
     message={error ? t(error.message) : ''}
     icon={<Ionicons

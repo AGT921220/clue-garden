@@ -71,13 +71,13 @@ const Login = ({ dispatch }) => {
             resizeMode="contain"
           />
 
-        <LoginForm
-          onPressEmail={loginWithEmailPassword}
-          onPressFacebook={loginWithFacebook}
-          onPressForgotPassword={resetPassword}
-          onPressGoogle={loginWithGoogle}
-        />
-      </KeyboardAvoidingView>
+          <LoginForm
+            onPressEmail={loginWithEmailPassword}
+            onPressFacebook={loginWithFacebook}
+            onPressForgotPassword={resetPassword}
+            onPressGoogle={loginWithGoogle}
+          />
+        </KeyboardAvoidingView>
 
         <View style={styles.row}>
           <Text style={styles.dontHaveAccount}>{t('don\'t have an account?')}</Text>

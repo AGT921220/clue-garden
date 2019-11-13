@@ -4,6 +4,7 @@ import ReduxSagaFirebase from 'redux-saga-firebase';
 import { call, getContext, put, select, take } from 'redux-saga/effects';
 
 import { selectors as authSelectors } from '../auth.module';
+import { Creators as FeedbackCreators } from '../feedback.module';
 import { Creators as LoadingCreators } from '../loading.module';
 import { Challenge } from '../models/Challenge';
 import { User } from '../models/User';
@@ -82,7 +83,8 @@ function* finishChallenge(): SagaIterator {
 
       yield put(ProgressCreators.updateProgress({ id, topic }));
       yield put(ChallengesCreators.finishChallenge({ topic }));
-      yield put(RoutingCreators.navigate({ route: 'Home' }));
+      yield put(FeedbackCreators.prepareFeedback({ id }));
+      yield put(RoutingCreators.navigate({ route: 'Feedback' }));
 
       const user: User = yield select(authSelectors.selectActiveUser);
 

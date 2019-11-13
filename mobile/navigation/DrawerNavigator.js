@@ -4,7 +4,7 @@ import { createDrawerNavigator } from 'react-navigation-drawer';
 import { Dimensions } from 'react-native';
 import { scale } from 'react-native-size-matters';
 
-import Drawer from '../pages/Drawer';
+import Drawer from '../components/Drawer';
 import TabNavigator from './TabNavigator';
 
 const DEVICE_WIDTH = Dimensions.get('window').width;

@@ -1,29 +1,34 @@
 import React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
-import { Svg, Image } from 'react-native-svg';
+import { Image, Text, View, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 
 import { Colors, Fonts } from '../../constants';
 import profile from '../../assets/icons/profile.png';
 
-const UserIcon = ({ height, width, level, style }) => {
+const UserIcon = ({ height, width, level, style, invertColors }) => {
   return (
-    <View>
-      <Svg
-        style={style}
-        height={height}
-        width={width}
-        viewBox="0 0 36 36"
+    <View style={style}>
+      <Image
+        style={[
+          { height, width },
+          invertColors ? { tintColor: Colors.WHITE } : {},
+        ]}
+        source={profile}
+        resizeMode="contain"
+      />
+      <Text
+        style={[
+          styles.level,
+          {
+            color: invertColors ?
+              Colors.WHITE :
+              Colors.LIGHT_GREEN_TEXT,
+          },
+        ]}
       >
-        <Image
-          width="100%"
-          height="100%"
-          preserveAspectRatio="xMidYMid meet"
-          href={profile}
-        />
-      </Svg>
-      <Text style={styles.level}>{level}</Text>
+        {level}
+      </Text>
     </View>
   );
 }
@@ -31,9 +36,8 @@ const UserIcon = ({ height, width, level, style }) => {
 const styles = StyleSheet.create({
   level: {
     position: 'absolute',
-    bottom: scale(1),
-    right: scale(23.5),
-    color: Colors.LIGHT_GREEN_TEXT,
+    bottom: scale(1.5),
+    right: scale(7.5),
     fontFamily: Fonts.BLACK,
     fontSize: scale(14)
   }
@@ -44,10 +48,12 @@ UserIcon.propTypes = {
   width: PropTypes.number.isRequired,
   level: PropTypes.number.isRequired,
   style: PropTypes.object,
+  invertColors: PropTypes.bool,
 };
 
 UserIcon.defaultProps = {
   style: {},
+  invertColors: false,
 };
  
 export default UserIcon;

@@ -36,6 +36,8 @@ async function loadAssets() {
     require('./assets/login-background.png'),
     require('./assets/login-logo.png'),
     require('./assets/roulette.png'),
+    require('./assets/feedback-background.png'),
+    require('./assets/text-input-bg.png'),
   ]));
 }
 
