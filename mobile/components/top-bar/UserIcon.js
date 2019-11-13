@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   level: {
     position: 'absolute',
     bottom: scale(1.5),
-    right: scale(7.5),
+    right: scale(6.5),
     fontFamily: Fonts.BLACK,
     fontSize: scale(14)
   }

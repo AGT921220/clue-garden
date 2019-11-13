@@ -3,12 +3,12 @@ import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
 import { call, getContext, put, select, take } from 'redux-saga/effects';
 
-import { selectors as authSelectors } from '../auth.module';
+import { Creators as AuthCreators, selectors as authSelectors } from '../auth.module';
 import { Creators as FeedbackCreators } from '../feedback.module';
 import { Creators as LoadingCreators } from '../loading.module';
 import { Challenge } from '../models/Challenge';
 import { User } from '../models/User';
-import { Creators as ProgressCreators } from '../progress.module';
+import { Creators as ProgressCreators, selectors as progressSelectors } from '../progress.module';
 import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as ChallengesCreators, Types as ChallengesTypes } from './reducer';
 import { selectors as challengeSelectors } from './selectors';
@@ -80,8 +80,14 @@ function* finishChallenge(): SagaIterator {
 
     if (activeChallenge) {
       const { id, topic } = activeChallenge;
+      const levelUp = yield call(shouldLevelUp);
 
-      yield put(ProgressCreators.updateProgress({ id, topic }));
+      if (levelUp) {
+        yield put(ProgressCreators.clearProgress());
+      } else {
+        yield put(ProgressCreators.updateProgress({ id, topic }));
+      }
+
       yield put(ChallengesCreators.finishChallenge({ topic }));
       yield put(FeedbackCreators.prepareFeedback({ id }));
       yield put(RoutingCreators.navigate({ route: 'Feedback' }));
@@ -91,7 +97,11 @@ function* finishChallenge(): SagaIterator {
       yield call(
         rsf.firestore.updateDocument,
         `users/${user.id}`,
-        {
+        levelUp ? {
+          active: firebase.firestore.FieldValue.delete(),
+          level: firebase.firestore.FieldValue.increment(1),
+          progress: {},
+        } : {
           active: firebase.firestore.FieldValue.delete(),
           [`progress.${topic}.completedCount`]: firebase.firestore.FieldValue.increment(1),
           [`progress.${topic}.lastCompletedChallengeId`]: id,
@@ -99,6 +109,19 @@ function* finishChallenge(): SagaIterator {
       );
     }
   }
+}
+
+function* shouldLevelUp(): SagaIterator {
+  const { done, total } = yield select(progressSelectors.selectProgress);
+
+  if (total - done === 1) {
+    const currentLevel = yield select(authSelectors.selectActiveUserLevel);
+    yield put(AuthCreators.syncUser({ level: currentLevel + 1 } as User));
+    yield put(ChallengesCreators.requestSyncChallenges());
+    return true;
+  }
+
+  return false;
 }
 
 export const sagas = [

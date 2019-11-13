@@ -67,6 +67,7 @@ export interface AuthState {
 }
 
 export const reducer = createReducer<AuthState, any>({ loggedIn: false }, {
-  [Types.SYNC_USER]: (_, action: AppAction<User>) => ({ loggedIn: true, user: action.payload }),
+  [Types.SYNC_USER]: ({ user = {} }, action: AppAction<User>) =>
+    ({ loggedIn: true, user: { ...user, ...action.payload } }),
   [Types.LOGOUT_SUCCESS]: () => ({ loggedIn: false }),
 });

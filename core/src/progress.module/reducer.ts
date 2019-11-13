@@ -12,6 +12,7 @@ interface UpdateProgressPayload {
 }
 
 interface ActionTypes {
+  CLEAR_PROGRESS: string;
   SYNC_PROGRESS: string;
   REQUEST_UPDATE_PROGRESS: string;
   UPDATE_PROGRESS: string;
@@ -19,6 +20,7 @@ interface ActionTypes {
 }
 
 interface ActionCreators {
+  clearProgress: () => AppAction;
   syncProgress: (payload: SyncProgressPayload) => AppAction<SyncProgressPayload>;
   requestUpdateProgress: () => AppAction;
   updateProgress: (payload: UpdateProgressPayload) => AppAction<UpdateProgressPayload>;
@@ -26,6 +28,7 @@ interface ActionCreators {
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
+  clearProgress: [],
   syncProgress: ['payload'],
   requestUpdateProgress: [],
   updateProgress: ['payload'],
@@ -37,6 +40,7 @@ export interface ProgressState {
 }
 
 export const reducer = createReducer<ProgressState, any>({}, {
+  [Types.CLEAR_PROGRESS]: () => ({}),
   [Types.SYNC_PROGRESS]: (state, action: AppAction<SyncProgressPayload>) =>
     ({ ...state, ...action.payload }),
   [Types.UPDATE_PROGRESS]: (state, action: AppAction<UpdateProgressPayload>) =>

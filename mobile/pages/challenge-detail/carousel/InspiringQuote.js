@@ -5,9 +5,10 @@ import { scale } from 'react-native-size-matters';
 
 import { Colors, Dimen, Fonts } from '../../../constants';
 import { translate as t } from '../../../intl';
+import science from '../../../assets/science.png';
 
 const logos = {
-  science: { url: 'https://via.placeholder.com/150?text=Science' },
+  science,
   spirituality: { url: 'https://via.placeholder.com/150?text=Spirituality' },
   society: { url: 'https://via.placeholder.com/150?text=Society' },
 };
@@ -15,7 +16,7 @@ const logos = {
 const InspiringQuote = ({ area, quote, author }) => {
   return (
     <View style={styles.self}>
-      <Image style={styles.logo} source={logos[area]} />
+      <Image style={styles.logo} source={logos[area]} resizeMode="contain" />
       <Text style={styles.title}>{t(area)}</Text>
 
       <Text style={styles.body}>{t(quote)}</Text>

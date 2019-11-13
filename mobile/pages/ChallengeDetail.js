@@ -8,11 +8,11 @@ import { scale } from 'react-native-size-matters';
 import Carousel from './challenge-detail/Carousel';
 import Button from '../components/Button';
 import TopBar from '../components/TopBar';
-import { Colors, Fonts } from '../constants';
+import { Colors, Dimen, Fonts } from '../constants';
 import ChallengeDetailHeader from './challenge-detail/ChallengeDetailHeader';
 import { translate as t } from '../intl';
 
-const ChallengeDetail = ({ challenge, dispatch, progress: { done, total } }) => {
+const ChallengeDetail = ({ challenge, dispatch, progress: { done, total }, navigation }) => {
   const goToChallenge = React.useCallback(() => {
     dispatch(ChallengesCreators.requestStartChallenge({ id: challenge.id }));
   }, [dispatch]);
@@ -24,16 +24,28 @@ const ChallengeDetail = ({ challenge, dispatch, progress: { done, total } }) => 
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar hideLogo />
-      <ChallengeDetailHeader goBack={goBack} topic={challenge.topic} done={done} total={total} />
-      <Carousel data={challenge.quotes} />
-      <View style={styles.row}>
-        <Button type="primary" style={styles.btn} onPress={goToChallenge}>
-          <Text style={styles.btnTextPrimary}>{t('accept challenge')}</Text>
-        </Button>
-        <Button type="outline" style={styles.btn} onPress={goBack}>
-          <Text style={styles.btnTextSecondary}>{t('choose another')}</Text>
-        </Button>
-      </View>
+      <ChallengeDetailHeader goBack={goBack} topic={navigation.getParam('topic')} done={done} total={total} />
+      {
+        challenge ?
+          <>
+            <Carousel data={challenge.quotes} />
+            <View style={styles.row}>
+              <Button type="primary" style={styles.btn} onPress={goToChallenge}>
+                <Text style={styles.btnTextPrimary}>{t('accept challenge')}</Text>
+              </Button>
+              <Button type="outline" style={styles.btn} onPress={goBack}>
+                <Text style={styles.btnTextSecondary}>{t('choose another')}</Text>
+              </Button>
+            </View>
+          </> :
+          <>
+            <Text style={styles.placeholder}>{t('you\'ve completed all challenges in this level for')} {t(navigation.getParam('topic'))}!</Text>
+
+            <Button type="primary" style={styles.placeholderBtn} onPress={goBack}>
+              <Text style={styles.btnTextPrimary}>{t('choose another')}</Text>
+            </Button>
+          </>
+      }
     </LinearGradient>
   );
 }
@@ -63,6 +75,21 @@ const styles = StyleSheet.create({
     color: Colors.BTN_PRIMARY,
     fontFamily: Fonts.REGULAR,
     fontSize: scale(16),
+  },
+  placeholder: {
+    color: Colors.PRIMARY_TEXT,
+    fontFamily: Fonts.REGULAR,
+    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    marginBottom: scale(16),
+    textAlign: 'center',
+    marginTop: scale(32),
+    marginHorizontal: scale(8),
+  },
+  placeholderBtn: {
+    alignSelf: 'center',
+    marginTop: scale(32),
+    minWidth: 0,
+    width: Dimensions.get('window').width / 2 - scale(20),
   },
 });
 
