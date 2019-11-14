@@ -3,9 +3,9 @@ import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
 import { call, getContext, put, select, take } from 'redux-saga/effects';
 
-import { Creators as AuthCreators, selectors as authSelectors } from '../auth.module';
+import { selectors as authSelectors } from '../auth.module';
 import { Creators as FeedbackCreators } from '../feedback.module';
-import { Creators as LoadingCreators } from '../loading.module';
+import { Creators as LevelCreators, selectors as levelSelectors } from '../level.module';
 import { Challenge } from '../models/Challenge';
 import { User } from '../models/User';
 import { Creators as ProgressCreators, selectors as progressSelectors } from '../progress.module';
@@ -26,8 +26,7 @@ function* syncChallenges(): SagaIterator {
 
     if (forceUpdate || levelMismatch) {
       try {
-        yield put(LoadingCreators.startLoading());
-        const currentLevel: number = yield select(authSelectors.selectActiveUserLevel);
+        const currentLevel: number = yield select(levelSelectors.selectCurrentLevel);
 
         const snap: firebase.firestore.QuerySnapshot = yield call(
           rsf.firestore.getCollection,
@@ -40,15 +39,13 @@ function* syncChallenges(): SagaIterator {
         }));
       } catch {
         // Do nothing for now.
-      } finally {
-        yield put(LoadingCreators.finishLoading());
       }
     }
   }
 }
 
 function* isLevelMismatch(): SagaIterator {
-  const currentLevel: number = yield select(authSelectors.selectActiveUserLevel);
+  const currentLevel: number = yield select(levelSelectors.selectCurrentLevel);
   const challengeLevel: number = yield select(challengeSelectors.selectLevel);
 
   return currentLevel !== challengeLevel;
@@ -80,7 +77,7 @@ function* finishChallenge(): SagaIterator {
 
     if (activeChallenge) {
       const { id, topic } = activeChallenge;
-      const levelUp = yield call(shouldLevelUp);
+      const levelUp: boolean = yield call(shouldLevelUp);
 
       if (levelUp) {
         yield put(ProgressCreators.clearProgress());
@@ -97,14 +94,19 @@ function* finishChallenge(): SagaIterator {
       yield call(
         rsf.firestore.updateDocument,
         `users/${user.id}`,
-        levelUp ? {
+        {
           active: firebase.firestore.FieldValue.delete(),
-          level: firebase.firestore.FieldValue.increment(1),
-          progress: {},
-        } : {
-          active: firebase.firestore.FieldValue.delete(),
-          [`progress.${topic}.completedCount`]: firebase.firestore.FieldValue.increment(1),
-          [`progress.${topic}.lastCompletedChallengeId`]: id,
+          ...(
+            levelUp ?
+              {
+                level: firebase.firestore.FieldValue.increment(1),
+                progress: {},
+              } :
+              {
+                [`progress.${topic}.completedCount`]: firebase.firestore.FieldValue.increment(1),
+                [`progress.${topic}.lastCompletedChallengeId`]: id,
+              }
+          ),
         },
       );
     }
@@ -115,8 +117,7 @@ function* shouldLevelUp(): SagaIterator {
   const { done, total } = yield select(progressSelectors.selectProgress);
 
   if (total - done === 1) {
-    const currentLevel = yield select(authSelectors.selectActiveUserLevel);
-    yield put(AuthCreators.syncUser({ level: currentLevel + 1 } as User));
+    yield put(LevelCreators.levelUp());
     yield put(ChallengesCreators.requestSyncChallenges());
     return true;
   }

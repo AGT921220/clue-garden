@@ -3,7 +3,7 @@ import { FlatList, StyleSheet } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
-import { authSelectors, progressSelectors } from '@clue-garden/core';
+import { levelSelectors, progressSelectors } from '@clue-garden/core';
 
 import TopBar from '../components/TopBar';
 import { Colors } from '../constants';
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
 });
 
 const mapStateToProps = state => ({
-  level: authSelectors.selectActiveUserLevel(state),
+  level: levelSelectors.selectCurrentLevel(state),
   progress: progressSelectors.selectProgress(state),
   progressPerTopic: progressSelectors.selectProgressPerTopic(state),
 })

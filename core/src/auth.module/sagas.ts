@@ -5,6 +5,7 @@ import { call, delay, getContext, put, select, take } from 'redux-saga/effects';
 
 import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
+import { Creators as LevelCreators } from '../level.module';
 import { Creators as LoadingCreators } from '../loading.module';
 import { Challenge } from '../models/Challenge';
 import { User } from '../models/User';
@@ -33,7 +34,7 @@ function* syncUser(): SagaIterator {
           snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
         }
 
-        const { activeChallenge, progress, ...userInfo } = snap.data()!;
+        const { activeChallenge, progress, level, ...userInfo } = snap.data()!;
         yield put(AuthCreators.syncUser({
           ...userInfo,
           id: user.uid,
@@ -45,6 +46,7 @@ function* syncUser(): SagaIterator {
           yield put(ChallengesCreators.requestStartChallenge({ id: activeChallenge }));
         }
 
+        yield put(LevelCreators.syncLevel({ level }));
         yield put(ProgressCreators.syncProgress(progress));
         yield put(AuthCreators.authSuccess());
       } catch {
@@ -110,19 +112,18 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
         yield put(AuthCreators.signupSuccess());
       }
     } catch (err) {
-    if (err.code === 'auth/account-exists-with-different-credential') {
-      yield put(
-        ErrorCreators.error(
-          new AppError(
-            'The email associated with your account is already in use. Did you forget your password?')));
-    } else {
-      console.log(err);
-      yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+      if (err.code === 'auth/account-exists-with-different-credential') {
+        yield put(
+          ErrorCreators.error(
+            new AppError(
+              'The email associated with your account is already in use. Did you forget your password?')));
+      } else {
+        yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+      }
+    } finally {
+      yield put(LoadingCreators.finishLoading());
     }
-  } finally {
-    yield put(LoadingCreators.finishLoading());
   }
-}
 };
 
 function* afterLogin(): SagaIterator {
@@ -145,7 +146,7 @@ function* logout(): SagaIterator {
     try {
       yield put(LoadingCreators.startLoading());
       yield call(rsf.auth.signOut);
-    } catch (err) {
+    } catch {
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong...')));
     } finally {
       yield put(LoadingCreators.finishLoading());
@@ -170,8 +171,7 @@ function* passwordRecovery(): SagaIterator {
       yield call(rsf.auth.sendPasswordResetEmail, email, { url });
 
       yield put(RoutingCreators.goBack());
-    } catch (err) {
-      console.log(err);
+    } catch {
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     } finally {
       yield put(LoadingCreators.finishLoading());
@@ -179,7 +179,7 @@ function* passwordRecovery(): SagaIterator {
   }
 }
 
-function* requestSignup(): SagaIterator {
+function* signup(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
 
   while (true) {
@@ -202,7 +202,7 @@ function* requestSignup(): SagaIterator {
       );
 
       yield put(AuthCreators.signupSuccess());
-    } catch (err) {
+    } catch {
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     } finally {
       yield put(LoadingCreators.finishLoading());
@@ -219,5 +219,5 @@ export const sagas = [
   logout,
   afterLogout,
   passwordRecovery,
-  requestSignup,
+  signup,
 ];

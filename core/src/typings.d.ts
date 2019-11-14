@@ -3,6 +3,7 @@ import { Action } from 'redux';
 import { AuthState } from './auth.module';
 import { ChallengesState } from './challenges.module';
 import { AppError, ErrorState } from './error.module';
+import { LevelState } from './level.module';
 import { LoadingState } from './loading.module';
 import { ProgressState } from './progress.module';
 import { TopicsState } from './topics.module';
@@ -19,6 +20,7 @@ export interface AppState {
   auth: AuthState;
   challenges: ChallengesState;
   error: ErrorState;
+  level: LevelState;
   loading: LoadingState;
   progress: ProgressState;
   topics: TopicsState;

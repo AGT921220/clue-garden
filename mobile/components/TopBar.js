@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Image, SafeAreaView, StyleSheet, TouchableOpacity } from 'react-native';
 import { scale } from 'react-native-size-matters';
 import { connect } from 'react-redux';
-import { authSelectors } from '@clue-garden/core';
+import { levelSelectors } from '@clue-garden/core';
 import { withNavigation } from 'react-navigation';
 
 import hamburger from '../assets/icons/hamburger.png';
@@ -80,7 +80,7 @@ TopBar.defaultProps = {
 };
 
 const mapStateToProps = state => ({
-  level: authSelectors.selectActiveUserLevel(state),
+  level: levelSelectors.selectCurrentLevel(state),
 });
 
 export default connect(mapStateToProps)(withNavigation(TopBar));
