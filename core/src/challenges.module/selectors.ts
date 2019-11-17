@@ -6,11 +6,11 @@ import { selectNavigationParam } from '../utils';
 export const selectors = {
   makeSelectNextChallenge: () => createSelector(
     (state: AppState) => state.challenges,
-    (state: AppState) => state.auth,
+    (state: AppState) => state.level,
     (state: AppState) => state.progress,
     selectNavigationParam('topic'),
-    ({ challenges = [] }, { user }, progress, topic) => challenges.find(c => c.topic === topic &&
-      c.level === user!.level &&
+    ({ challenges = [] }, level, progress, topic) => challenges.find(c => c.topic === topic &&
+      c.level === level &&
       c.previous === ((progress[topic] || { lastCompletedChallengeId: '' }).lastCompletedChallengeId),
     ),
   ),

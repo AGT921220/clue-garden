@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { StyleSheet, View, TouchableOpacity, Text, Dimensions, Image, SafeAreaView } from 'react-native';
+import { StyleSheet, View, TouchableOpacity, Text, Dimensions, Image, SafeAreaView, ScrollView } from 'react-native';
 import { scale } from 'react-native-size-matters';
 import { AuthCreators, RoutingCreators } from '@clue-garden/core';
 import { DrawerActions } from 'react-navigation-drawer';
@@ -34,49 +34,53 @@ const Drawer = ({ navigation, dispatch }) => {
 
   return (
     <View style={styles.wrapper}>
-      <LinearGradient style={styles.container} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
-        <SafeAreaView>
-          <Button type="flat" style={{ width: scale(32), marginTop: scale(34) }} onPress={closeDrawer}>
-            <Image resizeMode="contain" style={styles.exit} source={exitIcon} />
-          </Button>
-          <View style={styles.links}>
-            <TouchableOpacity style={styles.item} onPress={navigateTo('About')}>
-              <Image resizeMode="contain" style={styles.icon} source={aboutIcon} />
-              <Text style={styles.text}>{t('about')}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.item} onPress={navigateTo('Home')}>
-              <Image resizeMode="contain" style={styles.icon} source={challengesIcon} />
-              <Text style={styles.text}>{t('challenges')}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.item} onPress={navigateTo('Progress')}>
-              <Image resizeMode="contain" style={styles.icon} source={progressIcon} />
-              <Text style={styles.text}>{t('my progress')}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.item} onPress={navigateTo('Faqs')}>
-              <Image resizeMode="contain" style={styles.icon} source={faqsIcon} />
-              <Text style={styles.text}>{t('faqs')}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.item} onPress={navigateTo('Settings')}>
-              <Image resizeMode="contain" style={styles.icon} source={contactIcon} />
-              <Text style={styles.text}>{t('contact')}</Text>
-            </TouchableOpacity>
-          </View>
-        </SafeAreaView>
+      <View style={styles.container}>
+        <LinearGradient style={styles.content}  colors={[Colors.WHITE, Colors.BG_BEIGE]}>
+          <SafeAreaView>
+            <ScrollView style={styles.scroll}>
+              <Button type="flat" style={{ width: scale(32), marginTop: scale(34) }} onPress={closeDrawer}>
+                <Image resizeMode="contain" style={styles.exit} source={exitIcon} />
+              </Button>
+              <View style={styles.links}>
+                <TouchableOpacity style={styles.item} onPress={navigateTo('About')}>
+                  <Image resizeMode="contain" style={styles.icon} source={aboutIcon} />
+                  <Text style={styles.text}>{t('about')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.item} onPress={navigateTo('Home')}>
+                  <Image resizeMode="contain" style={styles.icon} source={challengesIcon} />
+                  <Text style={styles.text}>{t('challenges')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.item} onPress={navigateTo('Progress')}>
+                  <Image resizeMode="contain" style={styles.icon} source={progressIcon} />
+                  <Text style={styles.text}>{t('my progress')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.item} onPress={navigateTo('Faqs')}>
+                  <Image resizeMode="contain" style={styles.icon} source={faqsIcon} />
+                  <Text style={styles.text}>{t('faqs')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.item} onPress={navigateTo('Settings')}>
+                  <Image resizeMode="contain" style={styles.icon} source={contactIcon} />
+                  <Text style={styles.text}>{t('contact')}</Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+          </SafeAreaView>
 
-        <View style={styles.bottom}>
-          <LinearGradient
-            colors={[Colors.BTN_PRIMARY, Colors.LIGHT_GREEN_TEXT]}
-            start={[0, 1]}
-            end={[1, 0]}
-            style={styles.bottomGradient}
-          >
-            <TouchableOpacity style={styles.logoutContainer} onPress={logout}>
-              <Image resizeMode="contain" style={styles.icon} source={logoutIcon} />
-              <Text style={[styles.text, styles.logout]}>{t('log out')}</Text>
-            </TouchableOpacity>
-          </LinearGradient>
-        </View>
-      </LinearGradient>
+          <View style={styles.bottom}>
+            <LinearGradient
+              colors={[Colors.BTN_PRIMARY, Colors.LIGHT_GREEN_TEXT]}
+              start={[0, 1]}
+              end={[1, 0]}
+              style={styles.bottomGradient}
+            >
+              <TouchableOpacity style={styles.logoutContainer} onPress={logout}>
+                <Image resizeMode="contain" style={styles.icon} source={logoutIcon} />
+                <Text style={[styles.text, styles.logout]}>{t('log out')}</Text>
+              </TouchableOpacity>
+            </LinearGradient>
+          </View>
+        </LinearGradient>
+      </View>
     </View>
   );
 }
@@ -86,20 +90,30 @@ const DEVICE_WIDTH = Dimensions.get('window').width;
 
 const styles = StyleSheet.create({
   wrapper: {
-    flex: 1,
-    overflow: 'hidden',
-    borderTopRightRadius: DEVICE_HEIGHT,
-    borderBottomRightRadius: DEVICE_HEIGHT,
-    transform: [{ scaleY: 1.8 }],
-    display: 'flex',
+    height: DEVICE_HEIGHT,
     flexDirection: 'column',
+    alignItems: 'flex-start',
     justifyContent: 'center',
   },
   container: {
-    transform: [{ scaleY: 0.55555 }],
+    height: DEVICE_HEIGHT / 2,
+    width: '100%',
+    overflow: 'hidden',
+    borderTopRightRadius: DEVICE_HEIGHT / 4,
+    borderBottomRightRadius: DEVICE_HEIGHT / 4,
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    transform: [{ scaleY: 4 }],
+  },
+  content: {
     height: DEVICE_HEIGHT,
     paddingTop: scale(40),
     paddingLeft: scale(20),
+    transform: [{ scaleY: 0.25 }],
+  },
+  scroll: {
+    marginBottom: scale(100)
   },
   exit: {
     width: scale(20),
@@ -148,7 +162,6 @@ const styles = StyleSheet.create({
   logoutContainer: {
     transform: [{ scaleX: 0.5 }],
     height: scale(100),
-    width: DEVICE_WIDTH,
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',

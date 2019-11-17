@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions, Text, View, StyleSheet } from 'react-native';
+import { Dimensions, Text, ScrollView, View, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { connect } from 'react-redux';
 import { challengesSelectors, ChallengesCreators, RoutingCreators, progressSelectors } from '@clue-garden/core';
@@ -23,29 +23,31 @@ const ChallengeDetail = ({ challenge, dispatch, progress: { done, total }, navig
 
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
-      <TopBar hideLogo />
-      <ChallengeDetailHeader goBack={goBack} topic={navigation.getParam('topic')} done={done} total={total} />
-      {
-        challenge ?
-          <>
-            <Carousel data={challenge.quotes} />
-            <View style={styles.row}>
-              <Button type="primary" style={styles.btn} onPress={goToChallenge}>
-                <Text style={styles.btnTextPrimary}>{t('accept challenge')}</Text>
-              </Button>
-              <Button type="outline" style={styles.btn} onPress={goBack}>
-                <Text style={styles.btnTextSecondary}>{t('choose another')}</Text>
-              </Button>
-            </View>
-          </> :
-          <>
-            <Text style={styles.placeholder}>{t('you\'ve completed all challenges in this level for')} {t(navigation.getParam('topic'))}!</Text>
+      <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
+        <TopBar hideLogo />
+        <ChallengeDetailHeader goBack={goBack} topic={navigation.getParam('topic')} done={done} total={total} />
+        {
+          challenge ?
+            <>
+              <Carousel data={challenge.quotes} />
+              <View style={styles.row}>
+                <Button type="primary" style={styles.btn} onPress={goToChallenge}>
+                  <Text style={styles.btnTextPrimary}>{t('accept challenge')}</Text>
+                </Button>
+                <Button type="outline" style={styles.btn} onPress={goBack}>
+                  <Text style={styles.btnTextSecondary}>{t('choose another')}</Text>
+                </Button>
+              </View>
+            </> :
+            <>
+              <Text style={styles.placeholder}>{t('you\'ve completed all challenges in this level for')} {t(navigation.getParam('topic'))}!</Text>
 
-            <Button type="primary" style={styles.placeholderBtn} onPress={goBack}>
-              <Text style={styles.btnTextPrimary}>{t('choose another')}</Text>
-            </Button>
-          </>
-      }
+              <Button type="primary" style={styles.placeholderBtn} onPress={goBack}>
+                <Text style={styles.btnTextPrimary}>{t('choose another')}</Text>
+              </Button>
+            </>
+        }
+      </ScrollView>
     </LinearGradient>
   );
 }

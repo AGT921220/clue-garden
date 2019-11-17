@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   logo: {
     height: scale(128),
     width: scale(128),
-    marginTop: scale(86),
+    marginTop: scale(64),
     marginBottom: scale(64),
     alignSelf: 'center'
   },

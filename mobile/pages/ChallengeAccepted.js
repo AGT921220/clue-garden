@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, SafeAreaView, View, StyleSheet } from 'react-native';
+import { Text, SafeAreaView, ScrollView, View, StyleSheet } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
@@ -17,25 +17,27 @@ const ChallengeAccepted = ({ challenge, dispatch }) => {
 
   return (
     <LinearGradient style={styles.background} colors={[Colors.BG_BLUE, Colors.BG_LIGHT_BLUE]}>
-      <SafeAreaView style={styles.self}>
-        <View style={styles.info}>
-          <Text style={styles.title}>{t(challenge.topic)}</Text>
-          <Text style={styles.description}>{t(challenge.description)}</Text>
-          
-          <Text style={styles.tip}><Text style={styles.tipPrompt}>{t('tip')}: </Text>{t(challenge.tip)}</Text>
-        </View>
+      <ScrollView contentContainerStyle={{ flex: 1 }} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
+        <SafeAreaView style={styles.self}>
+          <View style={styles.info}>
+            <Text style={styles.title}>{t(challenge.topic)}</Text>
+            <Text style={styles.description}>{t(challenge.description)}</Text>
+            
+            <Text style={styles.tip}><Text style={styles.tipPrompt}>{t('tip')}: </Text>{t(challenge.tip)}</Text>
+          </View>
 
-        <Button type="secondary" onPress={complete}>
-          <Text style={styles.btnText}>{t('i\'ve completed this challenge')}</Text>
-        </Button>
+          <Button type="secondary" onPress={complete}>
+            <Text style={styles.btnText}>{t('i\'ve completed this challenge')}</Text>
+          </Button>
 
-        <ProgressIcon
-          color={Colors.BTN_PRIMARY}
-          height={scale(76)}
-          strokeWidth={1}
-          width={scale(76)}
-        />
-      </SafeAreaView>
+          <ProgressIcon
+            color={Colors.BTN_PRIMARY}
+            height={scale(76)}
+            strokeWidth={1}
+            width={scale(76)}
+          />
+        </SafeAreaView>
+      </ScrollView>
     </LinearGradient>
   );
 }

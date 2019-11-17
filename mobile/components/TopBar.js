@@ -19,7 +19,7 @@ const TopBar = ({ invertColors, hideLogo, level, navigation }) => {
 
   return (
     <SafeAreaView style={styles.self}>
-      <TouchableOpacity onPress={openHamburger}>
+      <TouchableOpacity style={{ padding: scale(8) }} onPress={openHamburger}>
         <Image
           style={[
             styles.hamburger,

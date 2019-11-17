@@ -6,7 +6,7 @@ import { scale } from 'react-native-size-matters';
 import { tappedRegion } from './vectors';
 import roulette from '../../assets/roulette.png';
 
-const Roulette = ({ width, items, onPress }) => {
+const Roulette = ({ width, items, onPress, style }) => {
   const [params, setParams] = React.useState();
 
   const onLayout = React.useCallback(e => {
@@ -37,7 +37,7 @@ const Roulette = ({ width, items, onPress }) => {
   }, [params, onPress]);
 
   return (
-    <TouchableWithoutFeedback onPress={_onPress}>
+    <TouchableWithoutFeedback style={style} onPress={_onPress}>
       <Image
         style={{ height: width, width }}
         onLayout={onLayout}
@@ -52,11 +52,13 @@ Roulette.propTypes = {
   width: PropTypes.number,
   items: PropTypes.array.isRequired,
   onPress: PropTypes.func,
+  style: PropTypes.object,
 };
 
 Roulette.defaultProps = {
   width: scale(300),
   onPress: () => {},
+  style: {},
 };
  
 export default Roulette;

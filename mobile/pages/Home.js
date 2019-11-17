@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions, SafeAreaView, StyleSheet, Text } from 'react-native';
+import { Dimensions, Platform, SafeAreaView, StyleSheet, Text } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
@@ -11,6 +11,9 @@ import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
 const Home = ({ dispatch, topics }) => {
+  const { height, width } = Dimensions.get('window');
+  const rouletteWidth = height < 600 ? height / 2 - scale(30) : width - scale(30);
+
   const goToChallenge = React.useCallback(topic => {
     dispatch(RoutingCreators.navigate({ route: 'ChallengeDetail', params: { topic } }));
   }, [dispatch]);
@@ -19,9 +22,20 @@ const Home = ({ dispatch, topics }) => {
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
       <SafeAreaView style={styles.self}>
-        <Text style={styles.welcome}>{t('choose a challenge')}</Text>
+        <Text
+          style={[
+            styles.welcome,
+            {
+              marginBottom: height < 600 ?
+                scale(8) :
+                scale(32),
+            }
+          ]}
+        >
+          {t('choose a challenge')}
+        </Text>
         <Roulette
-          width={Dimensions.get('screen').width - 30}
+          width={rouletteWidth}
           items={topics}
           onPress={goToChallenge}
         />
@@ -33,22 +47,19 @@ const Home = ({ dispatch, topics }) => {
 const styles = StyleSheet.create({
   background: {
     flex: 1,
-    width: '100%',
-    height: '100%'
   },
   self: {
     flex: 1,
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   welcome: {
     color: Colors.PRIMARY_TEXT,
     fontFamily: Fonts.REGULAR,
     fontSize: Dimen.FONT_SIZE_DEFAULT,
-    marginBottom: scale(32)
-  }
+  },
 });
 
 const mapStateToProps = state => ({

@@ -4,5 +4,4 @@ export interface User {
   email: string;
   birthdate?: firebase.firestore.Timestamp;
   interest?: string;
-  level: number;
 }
