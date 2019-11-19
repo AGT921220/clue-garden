@@ -1,9 +1,11 @@
+import Expo from 'expo-server-sdk';
 import * as admin from 'firebase-admin';
 import * as functions from 'firebase-functions';
 
 import { Challenge } from './types/Challenge';
 import { isLinkedProperly, isOverlapping } from './utils/challengeValidation';
 import { generateForTopic, topics } from './utils/fakeChallengeGenerator';
+import { getPushTokensForCurrentBatch } from './utils/getPushTokensForCurrentBatch';
 
 admin.initializeApp();
 
@@ -51,6 +53,23 @@ export const generateFakeChallenges = functions.https
       .collection('challenges')
       .doc(id)
       .set(chl)),
+    );
+
+    res.sendStatus(200);
+  });
+
+export const sendNotificationsBatch = functions.https
+  .onRequest(async (_, res) => {
+    const expo = new Expo();
+
+    const tokens = await getPushTokensForCurrentBatch();
+    const messageChunks = expo.chunkPushNotifications(tokens.map(to => ({
+      to,
+      body: 'Good morning! Ready to choose your challenge for today?',
+    })));
+
+    await Promise.all(
+      messageChunks.map(chunk => expo.sendPushNotificationsAsync(chunk)),
     );
 
     res.sendStatus(200);

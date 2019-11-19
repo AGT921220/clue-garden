@@ -5,6 +5,7 @@ import { ChallengesState } from './challenges.module';
 import { AppError, ErrorState } from './error.module';
 import { LevelState } from './level.module';
 import { LoadingState } from './loading.module';
+import { NotificationsState } from './notifications.module';
 import { ProgressState } from './progress.module';
 import { TopicsState } from './topics.module';
 
@@ -22,6 +23,7 @@ export interface AppState {
   error: ErrorState;
   level: LevelState;
   loading: LoadingState;
+  notifications: NotificationsState;
   progress: ProgressState;
   topics: TopicsState;
 }

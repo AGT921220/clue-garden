@@ -16,6 +16,9 @@
       "barStyle": "dark-content",
       "backgroundColor": "#FFFFFF"
     },
+    "notification": {
+      "iosDisplayInForeground": true
+    },
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "cover",

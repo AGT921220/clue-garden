@@ -9,6 +9,7 @@ import { Creators as LevelCreators } from '../level.module';
 import { Creators as LoadingCreators } from '../loading.module';
 import { Challenge } from '../models/Challenge';
 import { User } from '../models/User';
+import { Creators as NotificationsCreators, Types as NotificationsTypes } from '../notifications.module';
 import { Creators as ProgressCreators } from '../progress.module';
 import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
@@ -27,14 +28,17 @@ function* syncUser(): SagaIterator {
     if (user) {
       try {
         yield put(LoadingCreators.startLoading());
-        let snap: firebase.firestore.DocumentSnapshot = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
+        let snap: firebase.firestore.DocumentSnapshot = yield call(
+          rsf.firestore.getDocument,
+          `users/${user.uid}`,
+        );
 
         while (!snap.exists) {
           yield delay(100);
           snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
         }
 
-        const { activeChallenge, progress, level, ...userInfo } = snap.data()!;
+        const { activeChallenge, progress, level, token, ...userInfo } = snap.data()!;
         yield put(AuthCreators.syncUser({
           ...userInfo,
           id: user.uid,
@@ -128,6 +132,7 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
 
 function* afterLogin(): SagaIterator {
   while (yield take(AuthTypes.AUTH_SUCCESS)) {
+    yield put(NotificationsCreators.requestPermission());
     yield put(ChallengesCreators.requestSyncChallenges());
 
     const activeChallenge: Challenge = yield select(challengesSelectors.selectActiveChallenge);
@@ -145,6 +150,8 @@ function* logout(): SagaIterator {
   while (yield take(AuthTypes.REQUEST_LOGOUT)) {
     try {
       yield put(LoadingCreators.startLoading());
+      yield put(NotificationsCreators.revokePermission());
+      yield take(NotificationsTypes.UNBLOCK_PERMISSIONS);
       yield call(rsf.auth.signOut);
     } catch {
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong...')));
