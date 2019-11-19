@@ -5,6 +5,7 @@ import { resettableReducer } from 'reduxsauce';
 
 import { reducer as auth, sagas as authSagas, Types as AuthTypes } from './auth.module';
 import { reducer as challenges, sagas as challengeSagas } from './challenges.module';
+import { sagas as contactSagas } from './contact.module';
 import { reducer as error } from './error.module';
 import { sagas as feedbackSagas } from './feedback.module';
 import { reducer as level } from './level.module';
@@ -17,6 +18,7 @@ import { forkList } from './utils';
 
 export { Creators as AuthCreators, selectors as authSelectors } from './auth.module';
 export { Creators as ChallengesCreators, selectors as challengesSelectors } from './challenges.module';
+export { Creators as ContactCreators } from './contact.module';
 export { AppError, Creators as ErrorCreators, selectors as errorSelectors } from './error.module';
 export { Creators as FeedbackCreators } from './feedback.module';
 export { selectors as levelSelectors } from './level.module';
@@ -45,6 +47,7 @@ export function* rootSaga(): SagaIterator {
   yield all([
     ...forkList(authSagas),
     ...forkList(challengeSagas),
+    ...forkList(contactSagas),
     ...forkList(feedbackSagas),
     ...forkList(notificationsSagas),
     ...forkList(routingSagas),

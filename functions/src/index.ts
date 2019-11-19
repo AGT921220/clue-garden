@@ -1,10 +1,12 @@
 import Expo from 'expo-server-sdk';
 import * as admin from 'firebase-admin';
 import * as functions from 'firebase-functions';
+import { createTransport } from 'nodemailer';
 
+import { environment as env } from './environment';
 import { Challenge } from './types/Challenge';
+import { ContactPayload } from './types/ContactPayload';
 import { isLinkedProperly, isOverlapping } from './utils/challengeValidation';
-import { generateForTopic, topics } from './utils/fakeChallengeGenerator';
 import { getPushTokensForCurrentBatch } from './utils/getPushTokensForCurrentBatch';
 
 admin.initializeApp();
@@ -43,21 +45,6 @@ export const validateChallenge = functions.firestore
     }
   });
 
-export const generateFakeChallenges = functions.https
-  .onRequest(async (_, res) => {
-    const challenges = topics
-      .map(topic => generateForTopic(topic))
-      .reduce((acum, cur) => [...acum, ...cur], []);
-
-    await Promise.all(challenges.map(({ id, ...chl }) => admin.firestore()
-      .collection('challenges')
-      .doc(id)
-      .set(chl)),
-    );
-
-    res.sendStatus(200);
-  });
-
 export const sendNotificationsBatch = functions.https
   .onRequest(async (_, res) => {
     const expo = new Expo();
@@ -73,4 +60,31 @@ export const sendNotificationsBatch = functions.https
     );
 
     res.sendStatus(200);
+  });
+
+export const contact = functions.https
+  .onCall(async (data, ctx) => {
+    if (!ctx.auth) {
+      throw new functions.https.HttpsError(
+        'unauthenticated',
+        'You must be authenticated to send us an email',
+      );
+    }
+
+    if (!ContactPayload.is(data)) {
+      throw new functions.https.HttpsError(
+        'failed-precondition',
+        'The shape of the data is wrong',
+      );
+    }
+
+    const transporter = createTransport({
+      ...env.mailConfig,
+    }, {
+      from: data.sender,
+      to: 'contact@cluegarden.com',
+    });
+    await transporter.sendMail({ text: data.body });
+
+    return 'OK';
   });

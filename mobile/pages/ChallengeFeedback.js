@@ -1,32 +1,23 @@
-import React, { Fragment } from 'react';
-import { Image, ImageBackground, Text, TextInput, Keyboard, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, View, StyleSheet } from 'react-native';
+import React from 'react';
+import { Image, ImageBackground, Text, Keyboard, SafeAreaView, ScrollView, View, StyleSheet } from 'react-native';
 import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
 import { AppError, ErrorCreators, FeedbackCreators, RoutingCreators } from '@clue-garden/core';
 
 import background from '../assets/feedback-background.png';
-import textInputBackground from '../assets/text-input-bg.png';
 import plusTen from '../assets/plus-ten.png';
-import InputAccessoryView from './challenge-feedback/InputAccessoryView';
+import InputAccessoryView from '../components/InputAccessoryView';
 import Button from '../components/Button';
+import { KeyboardAvoidingViewAndroid, KeyboardAvoidingViewIos } from '../components/PlatformSpecificKeyboardAvoidingViews';
 import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
+import LongTextInput from '../components/LongTextInput';
 
 const ChallengeFeedback = ({ dispatch }) => {
   const inputAccessoryViewId = 'f019f5e4-91c9-4cf8-a87e-bfb4ae9365e0';
   const [feedback, setFeedback] = React.useState('');
   const [sent, setSent] = React.useState(false);
-
-  const KeyboardAvoidingViewIos = Platform.select({
-    ios: KeyboardAvoidingView,
-    android: Fragment,
-  });
-
-  const KeyboardAvoidingViewAndroid = Platform.select({
-    ios: Fragment,
-    android: KeyboardAvoidingView,
-  });
 
   const sendFeedback = React.useCallback(() => {
     if (feedback.length) {
@@ -83,20 +74,12 @@ const ChallengeFeedback = ({ dispatch }) => {
                 height: scale(180),
               }}
             >
-              <ImageBackground
-                style={styles.textInputContainer}
-                source={textInputBackground}
-                resizeMode="contain"
-              >
-                <TextInput
-                  style={styles.textInput}
-                  value={feedback}
-                  onChangeText={setFeedback}
-                  multiline
-                  editable={!sent}
-                  inputAccessoryViewID={inputAccessoryViewId}
-                />
-              </ImageBackground>
+              <LongTextInput
+                value={feedback}
+                onChangeText={setFeedback}
+                editable={!sent}
+                inputAccessoryViewId={inputAccessoryViewId}
+              />
             </KeyboardAvoidingViewAndroid>
 
             {
@@ -171,25 +154,6 @@ const styles = StyleSheet.create({
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
     fontSize: Dimen.FONT_SIZE_DEFAULT,
-  },
-  textInputContainer: {
-    marginHorizontal: scale(16),
-    marginTop: scale(8),
-    marginBottom: scale(32),
-    paddingHorizontal: scale(16),
-    paddingVertical: scale(32),
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'flex-start',
-    alignItems: 'stretch',
-    alignSelf: 'stretch',
-    height: scale(180),
-  },
-  textInput: {
-    color: Colors.WHITE,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
-    flex: 1,
   },
   btnText: {
     color: Colors.DARK_GREEN_TEXT,

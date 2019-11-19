@@ -2,7 +2,7 @@ import React from 'react';
 import { Button, InputAccessoryView as IAV, Platform, View, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
 
-import { translate as t } from '../../intl';
+import { translate as t } from '../intl';
 
 const InputAccessoryView = ({ nativeId, onPressDone }) => {
   return Platform.select({

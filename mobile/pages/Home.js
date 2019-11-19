@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions, Platform, SafeAreaView, StyleSheet, Text } from 'react-native';
+import { Dimensions, SafeAreaView, StyleSheet, Text } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';

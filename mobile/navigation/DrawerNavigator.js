@@ -6,12 +6,16 @@ import { scale } from 'react-native-size-matters';
 
 import Drawer from '../components/Drawer';
 import TabNavigator from './TabNavigator';
+import ContactForm from '../pages/ContactForm';
 
 const DEVICE_WIDTH = Dimensions.get('window').width;
 
 export default createDrawerNavigator({
   Home: {
     screen: TabNavigator,
+  },
+  Contact: {
+    screen: ContactForm,
   },
 }, {
   drawerWidth: DEVICE_WIDTH - scale(100),
