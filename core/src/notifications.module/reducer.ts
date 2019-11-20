@@ -9,14 +9,14 @@ interface ActionTypes {
 }
 
 interface ActionCreators {
-  requestPermission: () => AppAction;
-  grantPermission: (payload: { token: string }) => AppAction;
+  requestPermission: (payload: { hour: number }) => AppAction<{ hour: number }>;
+  grantPermission: (payload: { token: string; hour: number }) => AppAction<{ token: string; hour: number }>;
   revokePermission: () => AppAction;
   unblockPermissions: () => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
-  requestPermission: [],
+  requestPermission: ['payload'],
   grantPermission: ['payload'],
   revokePermission: [],
   unblockPermissions: [],

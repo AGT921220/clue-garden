@@ -6,24 +6,20 @@ import { call, getContext, put, select, take } from 'redux-saga/effects';
 import { selectors as authSelectors } from '../auth.module';
 import { User } from '../models/User';
 import { Creators as NotificationsCreators, Types as NotificationsTypes } from './reducer';
-import { selectors as notificationsSelectors } from './selectors';
 
 function* setupNotifications(): SagaIterator {
   const { registerForPushNotifications } = yield getContext('notifications');
 
-  while (yield take(NotificationsTypes.REQUEST_PERMISSION)) {
-    const isAuthenticated = yield select(authSelectors.selectIsAuthenticated);
-    const notificationsActive = yield select(notificationsSelectors.selectNotificationsActive);
+  while (true) {
+    const { payload: { hour } } = yield take(NotificationsTypes.REQUEST_PERMISSION);
 
-    if (!notificationsActive || !isAuthenticated) {
-      const token = yield call(registerForPushNotifications);
+    const token = yield call(registerForPushNotifications);
 
-      if (!token) {
-        yield put(NotificationsCreators.revokePermission());
-      }
-
-      yield put(NotificationsCreators.grantPermission({ token }));
+    if (token) {
+      yield put(NotificationsCreators.grantPermission({ token, hour }));
     }
+
+    yield put(NotificationsCreators.unblockPermissions());
   }
 }
 
@@ -31,9 +27,9 @@ function* grantNotifications(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
 
   while (true) {
-    const { payload: { token } } = yield take(NotificationsTypes.GRANT_PERMISSION);
+    const { payload: { token, hour } } = yield take(NotificationsTypes.GRANT_PERMISSION);
     const currentUser: User = yield select(authSelectors.selectActiveUser);
-    const batch = yield call(calculateDailyNotificationBatch);
+    const batch = yield call(calculateDailyNotificationBatch, hour);
 
     yield call(
       rsf.firestore.updateDocument,
@@ -45,9 +41,9 @@ function* grantNotifications(): SagaIterator {
   }
 }
 
-function* calculateDailyNotificationBatch(): SagaIterator {
+function* calculateDailyNotificationBatch(hour: number): SagaIterator {
   const diffWithUTC = new Date().getTimezoneOffset();
-  const offset = 9 + diffWithUTC / 60;
+  const offset = hour + diffWithUTC / 60;
   return offset > 0 ? offset : 23 - offset;
 }
 
