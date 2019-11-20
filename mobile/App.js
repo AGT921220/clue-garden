@@ -24,6 +24,7 @@ function cacheImages(images) {
 
 async function loadAssets() {
   await Font.loadAsync({
+    "FontAwesome5": require('./assets/fonts/FontAwesome5_Regular.ttf'),
     "FontAwesome5Brands": require('./assets/fonts/FontAwesome5_Brands.ttf'),
     "ConfigRounded-Light": require('./assets/fonts/ConfigRounded-Light.otf'),
     "ConfigRounded-Regular": require('./assets/fonts/ConfigRounded-Regular.otf'),

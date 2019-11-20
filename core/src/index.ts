@@ -13,6 +13,7 @@ import { reducer as loading } from './loading.module';
 import { reducer as notifications, sagas as notificationsSagas } from './notifications.module';
 import { reducer as progress } from './progress.module';
 import { sagas as routingSagas } from './routing.module';
+import { reducer as settings, sagas as settingsSagas } from './settings.module';
 import { reducer as topics } from './topics.module';
 import { forkList } from './utils';
 
@@ -25,6 +26,7 @@ export { selectors as levelSelectors } from './level.module';
 export { Creators as LoadingCreators, selectors as loadingSelectors } from './loading.module';
 export { Creators as ProgressCreators, selectors as progressSelectors } from './progress.module';
 export { Creators as RoutingCreators } from './routing.module';
+export { Creators as SettingsCreators, selectors as settingsSelectors } from './settings.module';
 export { selectors as topicsSelectors } from './topics.module';
 
 export * from './typings';
@@ -39,6 +41,7 @@ export const rootReducer = combineReducers({
   loading,
   notifications: resettable(notifications),
   progress: resettable(progress),
+  settings: resettable(settings),
   topics,
 });
 
@@ -51,5 +54,6 @@ export function* rootSaga(): SagaIterator {
     ...forkList(feedbackSagas),
     ...forkList(notificationsSagas),
     ...forkList(routingSagas),
+    ...forkList(settingsSagas),
   ]);
 }

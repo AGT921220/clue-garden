@@ -109,6 +109,7 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
           {
             level: 1,
             progress: {},
+            settings: { notifications: false },
           },
           {},
         );
@@ -132,7 +133,6 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
 
 function* afterLogin(): SagaIterator {
   while (yield take(AuthTypes.AUTH_SUCCESS)) {
-    yield put(NotificationsCreators.requestPermission());
     yield put(ChallengesCreators.requestSyncChallenges());
 
     const activeChallenge: Challenge = yield select(challengesSelectors.selectActiveChallenge);
@@ -204,6 +204,7 @@ function* signup(): SagaIterator {
           interest: payload.interest,
           level: 1,
           progress: {},
+          settings: { notifications: false },
         },
         {},
       );

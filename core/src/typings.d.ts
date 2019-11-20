@@ -7,6 +7,7 @@ import { LevelState } from './level.module';
 import { LoadingState } from './loading.module';
 import { NotificationsState } from './notifications.module';
 import { ProgressState } from './progress.module';
+import { SettingsState } from './settings.module';
 import { TopicsState } from './topics.module';
 
 export interface AppAction<TPayload = undefined> extends Action<string> {
@@ -25,6 +26,7 @@ export interface AppState {
   loading: LoadingState;
   notifications: NotificationsState;
   progress: ProgressState;
+  settings: SettingsState;
   topics: TopicsState;
 }
 

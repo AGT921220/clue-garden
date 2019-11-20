@@ -13,6 +13,7 @@ import HomeNavigator from './HomeNavigator';
 import ProgressTracker from '../pages/ProgressTracker';
 import Faqs from '../pages/Faqs';
 import ProgressIcon from '../components/ProgressIcon';
+import Settings from '../pages/Settings';
 
 const dummyScreen = (text) => () => {
   return (
@@ -57,7 +58,7 @@ const TabNavigator = createBottomTabNavigator({
     }
   },
   Settings: {
-    screen: dummyScreen('Settings'),
+    screen: Settings,
     path: 'settings',
     navigationOptions: {
       tabBarIcon: () => (<Image style={styles.icon} source={settingsIcon}  />)
