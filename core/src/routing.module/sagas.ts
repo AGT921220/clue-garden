@@ -12,6 +12,15 @@ function* onNavigate(): SagaIterator {
   }
 }
 
+function* onResetStack(): SagaIterator {
+  const { resetStack } = yield getContext('navigation');
+
+  while (true) {
+    const { payload } = yield take(Types.RESET_STACK);
+    yield call(resetStack, payload.route, payload.params);
+  }
+}
+
 function* onGoBack(): SagaIterator {
   const { goBack } = yield getContext('navigation');
 
@@ -22,5 +31,6 @@ function* onGoBack(): SagaIterator {
 
 export const sagas = [
   onNavigate,
+  onResetStack,
   onGoBack,
 ];

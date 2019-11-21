@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { FlatList, StyleSheet } from 'react-native';
+import { scale } from 'react-native-size-matters';
 
 import AccordionContent from './accordion/AccordionContent';
 
@@ -25,6 +26,7 @@ const Accordion = ({ data, header }) => {
       renderItem={({ item, index }) =>
         <AccordionContent item={item} expanded={index === selected} onPress={toggleExpand(index)} />}
       ListHeaderComponent={header}
+      contentContainerStyle={{ paddingBottom: scale(100) }}
     />
   );
 }

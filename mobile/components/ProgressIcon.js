@@ -6,9 +6,10 @@ import { progressSelectors } from '@clue-garden/core';
 
 import progressIcon from '../assets/icons/progress-icon.png';
 
-const ProgressBorder = ({ color, height, progress: { done, total }, strokeWidth, width }) => {
+const ProgressIcon = ({ style, color, height, progress: { done, total }, strokeWidth, width }) => {
   return (
     <Svg
+      style={style}
       height={height}
       width={width}
       viewBox="0 0 36 36"
@@ -32,14 +33,14 @@ const ProgressBorder = ({ color, height, progress: { done, total }, strokeWidth,
   );
 }
 
-ProgressBorder.propTypes = {
+ProgressIcon.propTypes = {
   color: PropTypes.string,
   height: PropTypes.number.isRequired,
   strokeWidth: PropTypes.number.isRequired,
   width: PropTypes.number.isRequired,
 };
 
-ProgressBorder.defaultProps = {
+ProgressIcon.defaultProps = {
   color: '#000000',
 };
 
@@ -47,4 +48,4 @@ const mapStateToProps = state => ({
   progress: progressSelectors.selectProgress(state),
 });
 
-export default connect(mapStateToProps)(ProgressBorder);
+export default connect(mapStateToProps)(ProgressIcon);

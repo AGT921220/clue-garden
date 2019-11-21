@@ -12,14 +12,21 @@ import appLogoInverted from '../assets/logo-inverted.png';
 import UserIcon from './top-bar/UserIcon';
 import { Colors } from '../constants';
 
-const TopBar = ({ invertColors, hideLogo, level, navigation }) => {
+const TopBar = ({ invertColors, hideLogo, level, navigation, onlyLogo }) => {
   const openHamburger = React.useCallback(() => {
     navigation.openDrawer();
   }, [navigation]);
 
   return (
     <SafeAreaView style={styles.self}>
-      <TouchableOpacity style={{ padding: scale(8) }} onPress={openHamburger}>
+      <TouchableOpacity
+        style={[
+          { padding: scale(8) },
+          hideLogo ? { paddingTop: scale(52)} : null,
+          onlyLogo ? { opacity: 0 } : null
+        ]}
+        onPress={openHamburger}
+      >
         <Image
           style={[
             styles.hamburger,
@@ -30,16 +37,16 @@ const TopBar = ({ invertColors, hideLogo, level, navigation }) => {
         />
       </TouchableOpacity>
       <Image
-        style={[styles.appLogo, hideLogo ? { opacity: 0 } : {}]}
+        style={[styles.appLogo, hideLogo ? { opacity: 0, height: 0 } : {}]}
         source={invertColors ? appLogoInverted : appLogoH}
         resizeMode="contain"
       />
-      <TouchableOpacity>
+      <TouchableOpacity style={onlyLogo ? { opacity: 0 } : null}>
         <UserIcon
           level={level}
           height={scale(35)}
           width={scale(35)}
-          style={{ marginRight: scale(16) }}
+          style={[{ marginRight: scale(16) }, hideLogo ? { paddingTop: scale(40)} : null]}
           invertColors={invertColors}
         />
       </TouchableOpacity>

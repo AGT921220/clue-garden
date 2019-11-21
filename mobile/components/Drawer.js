@@ -2,7 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { StyleSheet, View, TouchableOpacity, Text, Dimensions, Image, SafeAreaView, ScrollView } from 'react-native';
 import { scale } from 'react-native-size-matters';
-import { AuthCreators, RoutingCreators } from '@clue-garden/core';
+import { AuthCreators, RoutingCreators, challengesSelectors } from '@clue-garden/core';
 import { DrawerActions } from 'react-navigation-drawer';
 import { LinearGradient } from 'expo-linear-gradient';
 
@@ -18,7 +18,7 @@ import faqsIcon from '../assets/icons/drawer/faqs-icon.png';
 import contactIcon from '../assets/icons/drawer/contact-icon.png';
 import logoutIcon from '../assets/icons/drawer/logout-icon.png';
 
-const Drawer = ({ navigation, dispatch }) => {
+const Drawer = ({ navigation, dispatch, activeChallenge }) => {
   const closeDrawer = React.useCallback(() => {
     navigation.dispatch(DrawerActions.closeDrawer());
   }, [navigation]);
@@ -172,4 +172,8 @@ const styles = StyleSheet.create({
   }
 });
 
-export default connect(null, dispatch => ({ dispatch }))(Drawer);
+const mapStateToProps = state => ({
+  activeChallenge: challengesSelectors.selectActiveChallenge(state),
+});
+
+export default connect(mapStateToProps, dispatch => ({ dispatch }))(Drawer);

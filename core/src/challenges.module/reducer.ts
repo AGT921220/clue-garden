@@ -15,6 +15,8 @@ interface ActionTypes {
   START_CHALLENGE: string;
   REQUEST_FINISH_CHALLENGE: string;
   FINISH_CHALLENGE: string;
+  REQUEST_CANCEL_CHALLENGE: string;
+  CANCEL_CHALLENGE: string;
 }
 
 interface ActionCreators {
@@ -24,6 +26,8 @@ interface ActionCreators {
   startChallenge: (payload: { id: string }) => AppAction<{ id: string }>;
   requestFinishChallenge: () => AppAction;
   finishChallenge: (payload: { topic: string }) => AppAction<{ topic: string }>;
+  requestCancelChallenge: () => AppAction;
+  cancelChallenge: () => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -33,6 +37,8 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   startChallenge: ['payload'],
   requestFinishChallenge: [],
   finishChallenge: ['payload'],
+  requestCancelChallenge: [],
+  cancelChallenge: [],
 });
 
 export interface ChallengesState {
@@ -47,4 +53,6 @@ export const reducer = createReducer<ChallengesState, any>({}, {
     ({ ...state, active: action.payload.id }),
   [Types.FINISH_CHALLENGE]: ({ active, ...state }) =>
     ({ ...state }),
+  [Types.CANCEL_CHALLENGE]: ({ active, ...state }) =>
+  ({ ...state }),
 });

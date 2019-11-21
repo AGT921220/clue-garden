@@ -23,8 +23,8 @@ const ChallengeDetail = ({ challenge, dispatch, progress: { done, total }, navig
 
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
-      <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
-        <TopBar hideLogo />
+      <TopBar hideLogo />
+      <ScrollView contentContainerStyle={styles.scroll}>
         <ChallengeDetailHeader goBack={goBack} topic={navigation.getParam('topic')} done={done} total={total} />
         {
           challenge ?
@@ -63,6 +63,7 @@ const styles = StyleSheet.create({
     alignItems: 'stretch',
     paddingHorizontal: scale(16),
     paddingVertical: scale(32),
+    marginBottom: scale(100)
   },
   btn: {
     minWidth: 0,
@@ -101,5 +102,5 @@ const mapStateToProps = (state, props) => ({
 });
 
 const mapDispatchToProps = dispatch => ({ dispatch });
- 
+
 export default connect(mapStateToProps, mapDispatchToProps)(ChallengeDetail);

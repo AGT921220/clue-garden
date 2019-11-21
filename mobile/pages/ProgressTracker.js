@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'stretch',
     paddingHorizontal: scale(32),
-    paddingBottom: scale(32)
+    paddingBottom: scale(100)
   },
 });
 

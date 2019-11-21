@@ -75,5 +75,5 @@ AccordionContent.propTypes = {
 AccordionContent.defaultProps = {
   onPress: () => {},
 };
- 
+
 export default AccordionContent;
