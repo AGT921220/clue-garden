@@ -20,7 +20,7 @@ const Settings = ({ settings, dispatch }) => {
       <TopBar />
       <ScrollView contentContainerStyle={styles.self}>
         <Text style={styles.title}>{t('settings')}</Text>
-        
+
         <View style={styles.row}>
           <Text style={styles.option}>{t('notify me to pick my daily challenge')}</Text>
           <Switch value={settings.notifications} onValueChange={updateSetting('notifications')} />
@@ -44,11 +44,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   self: {
-    flex: 1,
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'flex-start',
-    alignItems: 'stretch',
+    alignItems: 'flex-start',
+    paddingHorizontal: scale(24)
   },
   title: {
     alignSelf: 'stretch',
@@ -63,13 +63,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: scale(32),
-    paddingVertical: scale(16),
+    width: '100%',
+    marginVertical: scale(16),
   },
   option: {
     color: Colors.PRIMARY_TEXT,
     fontFamily: Fonts.REGULAR,
     fontSize: Dimen.FONT_SIZE_DEFAULT,
+    width: '75%'
   },
 });
 

@@ -44,7 +44,7 @@ const ChallengeFeedback = ({ dispatch }) => {
     <ImageBackground style={styles.background} source={background} resizeMode="cover">
       <KeyboardAvoidingViewIos behavior="position">
         <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
-          <TopBar invertColors />
+          <TopBar invertColors onlyLogo />
           <SafeAreaView style={styles.self}>
             <Image
               style={styles.plusTen}
@@ -97,9 +97,8 @@ const ChallengeFeedback = ({ dispatch }) => {
                   </Button>
 
                   <View style={styles.row}>
-                    <Text style={styles.altBtnText}>{t('or')}</Text>
                     <Button type="flat" style={{ paddingHorizontal: 0, marginLeft: scale(4) }} onPress={skip}>
-                      <Text style={styles.altBtnText}>{t('skip')}</Text>
+                      <Text style={styles.altBtnText}>{t('or skip')}</Text>
                     </Button>
                   </View>
                 </>

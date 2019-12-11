@@ -5,6 +5,7 @@ import { Colors } from '../constants';
 
 import Home from '../pages/Home';
 import ChallengeDetail from '../pages/ChallengeDetail';
+import ChallengeAccepted from '../pages/ChallengeAccepted';
 
 const HomeNavigator = createStackNavigator({
   Home: {
@@ -14,6 +15,13 @@ const HomeNavigator = createStackNavigator({
   ChallengeDetail: {
     screen: ChallengeDetail,
     path: 'challenge-detail/:topic'
+  },
+  Challenge: {
+    screen: ChallengeAccepted,
+    path: 'challenge-accepted',
+    navigationOptions: {
+      gesturesEnabled: false,
+    }
   },
 }, {
   initialRouteName: 'Home',

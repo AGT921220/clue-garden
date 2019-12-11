@@ -58,13 +58,31 @@ function* startChallenge(): SagaIterator {
     const { payload } = yield take(ChallengesTypes.REQUEST_START_CHALLENGE);
 
     yield put(ChallengesCreators.startChallenge(payload));
-    yield put(RoutingCreators.navigate({ route: 'Challenge' }));
+    yield put(RoutingCreators.resetStack({ route: 'Challenge' }));
 
     const user: User = yield select(authSelectors.selectActiveUser);
     yield call(
       rsf.firestore.updateDocument,
       `users/${user.id}`,
       { active: payload.id },
+    );
+  }
+}
+
+function* cancelChallenge(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (true) {
+    yield take(ChallengesTypes.REQUEST_CANCEL_CHALLENGE);
+
+    yield put(ChallengesCreators.cancelChallenge());
+    yield put(RoutingCreators.resetStack({ route: 'Home' }));
+
+    const user: User = yield select(authSelectors.selectActiveUser);
+    yield call(
+      rsf.firestore.updateDocument,
+      `users/${user.id}`,
+      { active: firebase.firestore.FieldValue.delete() },
     );
   }
 }
@@ -129,4 +147,5 @@ export const sagas = [
   syncChallenges,
   startChallenge,
   finishChallenge,
+  cancelChallenge,
 ];

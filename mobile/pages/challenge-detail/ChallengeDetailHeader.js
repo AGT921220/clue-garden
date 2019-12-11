@@ -36,7 +36,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-end',
-    marginTop: -scale(32),
     marginHorizontal: scale(32),
   },
   row: {
@@ -83,5 +82,5 @@ ChallengeDetailHeader.propTypes = {
   done: PropTypes.number.isRequired,
   total: PropTypes.number.isRequired,
 };
- 
+
 export default ChallengeDetailHeader;

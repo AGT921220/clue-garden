@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, View, Image, StyleSheet } from 'react-native';
-import { createBottomTabNavigator } from 'react-navigation-tabs';
+import { createMaterialBottomTabNavigator } from 'react-navigation-material-bottom-tabs';
+
 import { scale } from 'react-native-size-matters';
 
 import homeIcon from '../assets/icons/home-icon.png';
@@ -24,11 +25,20 @@ const dummyScreen = (text) => () => {
   );
 }
 
-const TabNavigator = createBottomTabNavigator({
+const TabNavigator = createMaterialBottomTabNavigator({
   Home: {
     screen: HomeNavigator,
-    navigationOptions: {
-      tabBarIcon: () => (<Image style={styles.icon} source={homeIcon}  />)
+    navigationOptions: ({ navigation }) => {
+      let tabBarColor = Colors.BG_BEIGE;
+      const lastRoute = navigation.state.routes[navigation.state.routes.length - 1];
+      if (lastRoute.routeName === 'Challenge') {
+        tabBarColor = Colors.BG_LIGHT_BLUE
+      }
+
+      return({
+        tabBarIcon: () => (<Image style={styles.icon} source={homeIcon} />),
+        tabBarColor,
+      })
     }
   },
   About: {
@@ -44,11 +54,12 @@ const TabNavigator = createBottomTabNavigator({
     navigationOptions: {
       tabBarIcon: () =>
         <ProgressIcon
+          style={styles.centerIcon}
           color={Colors.BTN_PRIMARY}
-          height={scale(76)}
+          height={scale(68)}
           strokeWidth={1}
-          width={scale(76)}
-        />
+          width={scale(68)}
+        />,
     }
   },
   Faqs: {
@@ -68,25 +79,27 @@ const TabNavigator = createBottomTabNavigator({
 },
 {
   initialRouteName: 'Home',
-  tabBarOptions: {
-    showLabel: false,
-    borderTopColor: 'transparent',
-    style: {
-      borderTopWidth: 0,
-      backgroundColor: Colors.BG_BEIGE,
-      paddingBottom: scale(30)
-    }
+  activeColor: 'transparent',
+  barStyle: {
+    borderTopWidth: 0,
+    borderTopColor: 'red',
+    backgroundColor: Colors.BG_BEIGE,
+    overflow: "visible",
+    transform: [{ scaleY: 2 }],
+    shadowColor: 'none',
   }
 });
 
 const styles = StyleSheet.create({
   icon: {
-    height: scale(64),
-    width: scale(64),
+    marginTop: scale(-20),
+    height: scale(58),
+    width: scale(58),
+    transform: [{ scaleY: 0.5 }],
   },
   centerIcon: {
-    height: scale(74),
-    width: scale(74),
+    transform: [{ scaleY: 0.5 }],
+    marginTop: scale(-26),
   }
 });
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet, Animated } from 'react-native';
 import PropTypes from 'prop-types';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
@@ -9,17 +9,36 @@ import { translate as t } from '../../intl';
 
 const ProgressBar = ({ style, done, total, name, color }) => {
   const progress = total > 0 ? done / total : 0;
+  const [scaleAnim] = React.useState(new Animated.Value(0));
+
+  React.useEffect(() => {
+    Animated.timing(
+      scaleAnim,
+      {
+        toValue: progress,
+        duration: 1000,
+      }
+    ).start();
+  }, [progress]);
 
   return (
     <View style={[styles.self, style]}>
-      <LinearGradient
+      <Animated.View
         style={[{
-          flex: progress
+          flex: scaleAnim,
         }, styles.progressIndicator]}
-        colors={color}
-        start={[0, 1]}
-        end={[1, 0]}
-      ></LinearGradient>
+      >
+        <LinearGradient
+          style={[{
+            width: '100%',
+            height: '100%',
+            borderRadius: scale(21),
+          }]}
+          colors={color}
+          start={[0, 1]}
+          end={[1, 0]}
+        ></LinearGradient>
+      </Animated.View>
       <View style={{
         flex: 1 - progress
       }}></View>
@@ -77,5 +96,5 @@ ProgressBar.propTypes = {
 ProgressBar.defaultProps = {
   style: {},
 };
- 
+
 export default ProgressBar;

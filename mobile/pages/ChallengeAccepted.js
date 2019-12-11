@@ -1,64 +1,64 @@
 import React from 'react';
-import { Text, SafeAreaView, ScrollView, View, StyleSheet } from 'react-native';
+import { Text, ScrollView, View, StyleSheet, Dimensions } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
-import { challengesSelectors, ChallengesCreators } from '@clue-garden/core';
+import { challengesSelectors, ChallengesCreators, RoutingCreators } from '@clue-garden/core';
 
 import Button from '../components/Button';
-import ProgressIcon from '../components/ProgressIcon';
-import { Colors, Fonts } from '../constants';
+import { Colors, Fonts, Dimen } from '../constants';
 import { translate as t } from '../intl';
+import TopBar from '../components/TopBar';
 
-const ChallengeAccepted = ({ challenge, dispatch }) => {
+const ChallengeAccepted = ({ challenge, dispatch, navigation }) => {
   const complete = React.useCallback(() => {
     dispatch(ChallengesCreators.requestFinishChallenge());
   }, [dispatch]);
 
+  const cancel = React.useCallback(() => {
+    dispatch(ChallengesCreators.requestCancelChallenge());
+  }, [dispatch]);
+
   return (
-    <LinearGradient style={styles.background} colors={[Colors.BG_BLUE, Colors.BG_LIGHT_BLUE]}>
-      <ScrollView contentContainerStyle={{ flex: 1 }} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
-        <SafeAreaView style={styles.self}>
-          <View style={styles.info}>
-            <Text style={styles.title}>{t(challenge.topic)}</Text>
-            <Text style={styles.description}>{t(challenge.description)}</Text>
-            
-            <Text style={styles.tip}><Text style={styles.tipPrompt}>{t('tip')}: </Text>{t(challenge.tip)}</Text>
-          </View>
+    <LinearGradient colors={[Colors.BG_BLUE, Colors.BG_LIGHT_BLUE]}>
+      <TopBar invertColors />
+      <ScrollView contentContainerStyle={styles.self} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
+        <View style={styles.info}>
+          <Text style={styles.title}>{t(challenge.topic)}</Text>
+          <Text style={styles.description}>{t(challenge.description)}</Text>
 
-          <Button type="secondary" onPress={complete}>
-            <Text style={styles.btnText}>{t('i\'ve completed this challenge')}</Text>
+          <Text style={styles.tip}><Text style={styles.tipPrompt}>{t('tip')}: </Text>{t(challenge.tip)}</Text>
+        </View>
+
+        <Button style={styles.complete} type="secondary" onPress={complete}>
+          <Text style={styles.btnText}>{t('i\'ve completed this challenge')}</Text>
+        </Button>
+
+        <View style={styles.row}>
+          <Button type="flat" style={{ paddingHorizontal: 0, marginLeft: scale(4) }} onPress={cancel}>
+            <Text style={styles.altBtnText}>{t('or cancel')}</Text>
           </Button>
-
-          <ProgressIcon
-            color={Colors.BTN_PRIMARY}
-            height={scale(76)}
-            strokeWidth={1}
-            width={scale(76)}
-          />
-        </SafeAreaView>
+        </View>
       </ScrollView>
     </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  background: {
-    flex: 1,
-  },
   self: {
-    flex: 1,
     display: 'flex',
     flexDirection: 'column',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-start',
+    paddingHorizontal: scale(8),
     alignItems: 'center',
+    minHeight: Dimensions.get('window').height
   },
   info: {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    marginTop: scale(64),
+    marginTop: scale(34),
   },
   title: {
     color: Colors.WHITE,
@@ -73,12 +73,6 @@ const styles = StyleSheet.create({
     marginHorizontal: scale(36),
     marginBottom: scale(32),
     textAlign: 'center',
-  },
-  row: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    alignItems: 'baseline',
   },
   tipPrompt: {
     color: Colors.WHITE,
@@ -95,6 +89,18 @@ const styles = StyleSheet.create({
     color: Colors.TEXT_BLUE,
     fontFamily: Fonts.REGULAR,
     fontSize: scale(18),
+  },
+  row: {
+    marginBottom: scale(200),
+  },
+  complete: {
+    marginTop: scale(50),
+    marginBottom: scale(20),
+  },
+  altBtnText: {
+    color: Colors.WHITE,
+    fontFamily: Fonts.REGULAR,
+    fontSize: Dimen.FONT_SIZE_DEFAULT,
   },
 });
 

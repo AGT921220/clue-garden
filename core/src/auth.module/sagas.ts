@@ -134,13 +134,7 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
 function* afterLogin(): SagaIterator {
   while (yield take(AuthTypes.AUTH_SUCCESS)) {
     yield put(ChallengesCreators.requestSyncChallenges());
-
-    const activeChallenge: Challenge = yield select(challengesSelectors.selectActiveChallenge);
-    if (activeChallenge) {
-      yield put(RoutingCreators.navigate({ route: 'Challenge' }));
-    } else {
-      yield put(RoutingCreators.navigate({ route: 'App' }));
-    }
+    yield put(RoutingCreators.navigate({ route: 'App' }));
   }
 }
 
