@@ -20,7 +20,7 @@ const HomeNavigator = createStackNavigator({
     screen: ChallengeAccepted,
     path: 'challenge-accepted',
     navigationOptions: {
-      gesturesEnabled: false,
+      gestureEnabled: false,
     }
   },
 }, {

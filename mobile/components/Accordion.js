@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { FlatList, StyleSheet } from 'react-native';
 import { scale } from 'react-native-size-matters';
 
-const Accordion = ({ data, renderItem, HeaderComponent }) => {
+const Accordion = ({ data, style, renderItem, scrollEnabled, HeaderComponent, FooterComponent }) => {
   const [selected, setSelected] = React.useState(-1);
 
   const toggleExpand = React.useCallback(index => () => {
@@ -18,31 +18,32 @@ const Accordion = ({ data, renderItem, HeaderComponent }) => {
     <FlatList
       showsVerticalScrollIndicator={false}
       keyExtractor={(item, index) => `${index}-${JSON.stringify(item)}`}
-      style={styles.self}
+      style={style}
       data={data}
       extraData={selected}
       renderItem={({ item, index }) => renderItem({ item, expanded: index === selected, toggleFn: toggleExpand(index) })}
       ListHeaderComponent={HeaderComponent}
+      ListFooterComponent={FooterComponent}
       contentContainerStyle={{ paddingBottom: scale(100) }}
+      scrollEnabled={scrollEnabled}
     />
   );
 }
 
-const styles = StyleSheet.create({
-  self: {
-    width: '90%',
-    marginHorizontal: '5%',
-  },
-});
-
 Accordion.propTypes = {
+  style: PropTypes.oneOfType([PropTypes.object, PropTypes.arrayOf(PropTypes.object)]),
   HeaderComponent: PropTypes.node,
+  FooterComponent: PropTypes.node,
   data: PropTypes.arrayOf(PropTypes.any).isRequired,
   renderItem: PropTypes.func.isRequired,
+  scrollEnabled: PropTypes.bool,
 };
 
 Accordion.defaultProps = {
+  style: {},
   HeaderComponent: null,
+  FooterComponent: null,
+  scrollEnabled: true,
 };
 
 export default Accordion;

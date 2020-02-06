@@ -32,6 +32,10 @@ const styles = StyleSheet.create({
   background: {
     flex: 1,
   },
+  accordion: {
+    width: '90%',
+    marginHorizontal: '5%',
+  },
   welcome: {
     color: Colors.LIGHT_GREEN_TEXT,
     fontFamily: Fonts.BOLD,
