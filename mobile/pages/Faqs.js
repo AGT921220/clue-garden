@@ -1,48 +1,28 @@
 import React from 'react';
-import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 
-import Accordion from './faqs/Accordion';
+import SingleFaq from './faqs/SingleFaq';
+import Accordion from '../components/Accordion';
 import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
 
-const data = [
-  {
-    title: 'Lorem ipsum dolor sit amet?',
-    content: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.'
-  },
-  {
-    title: 'Lorem ipsum dolor sit amet?',
-    content: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.'
-  },
-  {
-    title: 'Lorem ipsum dolor sit amet?',
-    content: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.'
-  },
-  {
-    title: 'Lorem ipsum dolor sit amet?',
-    content: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.'
-  },
-  {
-    title: 'Lorem ipsum dolor sit amet?',
-    content: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.'
-  },
-  {
-    title: 'Lorem ipsum dolor sit amet?',
-    content: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.'
-  },
-]
+const data = new Array(6).fill({
+  title: 'Lorem ipsum dolor sit amet?',
+  content: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.'
+});
 
 const Faqs = () => {
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
       <Accordion
-        header={<Text style={styles.welcome}>{t('FAQ')}</Text>}
+        HeaderComponent={<Text style={styles.welcome}>{t('FAQ')}</Text>}
         data={data}
+        renderItem={SingleFaq}
       />
     </LinearGradient>
   );

@@ -3,9 +3,7 @@ import PropTypes from 'prop-types';
 import { FlatList, StyleSheet } from 'react-native';
 import { scale } from 'react-native-size-matters';
 
-import AccordionContent from './accordion/AccordionContent';
-
-const Accordion = ({ data, header }) => {
+const Accordion = ({ data, renderItem, HeaderComponent }) => {
   const [selected, setSelected] = React.useState(-1);
 
   const toggleExpand = React.useCallback(index => () => {
@@ -19,13 +17,12 @@ const Accordion = ({ data, header }) => {
   return (
     <FlatList
       showsVerticalScrollIndicator={false}
-      keyExtractor={(item, index) => `${item.title}-${index}`}
+      keyExtractor={(item, index) => `${index}-${JSON.stringify(item)}`}
       style={styles.self}
       data={data}
       extraData={selected}
-      renderItem={({ item, index }) =>
-        <AccordionContent item={item} expanded={index === selected} onPress={toggleExpand(index)} />}
-      ListHeaderComponent={header}
+      renderItem={({ item, index }) => renderItem({ item, expanded: index === selected, toggleFn: toggleExpand(index) })}
+      ListHeaderComponent={HeaderComponent}
       contentContainerStyle={{ paddingBottom: scale(100) }}
     />
   );
@@ -39,17 +36,13 @@ const styles = StyleSheet.create({
 });
 
 Accordion.propTypes = {
-  header: PropTypes.node,
-  data: PropTypes.arrayOf(
-    PropTypes.shape({
-      title: PropTypes.string,
-      content: PropTypes.string,
-    })
-  ),
+  HeaderComponent: PropTypes.node,
+  data: PropTypes.arrayOf(PropTypes.any).isRequired,
+  renderItem: PropTypes.func.isRequired,
 };
 
 Accordion.defaultProps = {
-  header: null,
+  HeaderComponent: null,
 };
 
 export default Accordion;
