@@ -3,15 +3,15 @@ import { Image, Text, TouchableOpacity, View, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 
-import { translate as t } from '../../../intl';
-import { Colors, Dimen, Fonts } from '../../../constants';
-import chevronUp from '../../../assets/icons/chevron-up.png';
-import chevronDown from '../../../assets/icons/chevron-down.png';
+import { translate as t } from '../../intl';
+import { Colors, Dimen, Fonts } from '../../constants';
+import chevronUp from '../../assets/icons/chevron-up.png';
+import chevronDown from '../../assets/icons/chevron-down.png';
 
-const AccordionContent = ({ item, expanded, onPress }) => {
+const SingleFaq = ({ item, expanded, toggleFn }) => {
   return (
     <>
-      <TouchableOpacity style={[styles.title, expanded ? null : styles.greenBorder]} onPress={onPress}>
+      <TouchableOpacity style={[styles.title, expanded ? null : styles.greenBorder]} onPress={toggleFn}>
         <Text style={styles.titleText}>{t(item.title)}</Text>
         <Image resizeMode="contain" style={styles.chevron} source={expanded ? chevronUp : chevronDown} />
       </TouchableOpacity>
@@ -63,17 +63,13 @@ const styles = StyleSheet.create({
   },
 });
 
-AccordionContent.propTypes = {
+SingleFaq.propTypes = {
   item: PropTypes.shape({
     title: PropTypes.string.isRequired,
     content: PropTypes.string.isRequired,
   }).isRequired,
   expanded: PropTypes.bool.isRequired,
-  onPress: PropTypes.func,
+  toggleFn: PropTypes.func.isRequired,
 };
 
-AccordionContent.defaultProps = {
-  onPress: () => {},
-};
-
-export default AccordionContent;
+export default SingleFaq;

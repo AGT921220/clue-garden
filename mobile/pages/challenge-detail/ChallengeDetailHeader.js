@@ -8,9 +8,9 @@ import { translate as t } from '../../intl';
 import Button from '../../components/Button';
 import Icon from '../../components/Icon';
 
-const ChallengeDetailHeader = ({ goBack, topic, done, total }) => {
+const ChallengeDetailHeader = ({ style, goBack, topic, done, total }) => {
   return (
-    <>
+    <View style={style}>
       <View style={styles.self}>
         <Button type="flat" onPress={goBack}>
           <Icon color={Colors.PRIMARY_TEXT} name="chevron-left" size={scale(28)} />
@@ -26,7 +26,7 @@ const ChallengeDetailHeader = ({ goBack, topic, done, total }) => {
         <Text style={styles.fraction}>{done}/{total}</Text>
       </View>
       <View style={styles.separator} />
-    </>
+    </View>
   );
 }
 
@@ -36,7 +36,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-end',
-    marginHorizontal: scale(32),
   },
   row: {
     display: 'flex',
@@ -68,7 +67,6 @@ const styles = StyleSheet.create({
     fontSize: Dimen.FONT_SIZE_DEFAULT,
   },
   separator: {
-    marginHorizontal: scale(32),
     marginVertical: scale(16),
     height: .5,
     width: Dimensions.get('window').width - scale(64),
@@ -77,10 +75,15 @@ const styles = StyleSheet.create({
 });
 
 ChallengeDetailHeader.propTypes = {
+  style: PropTypes.oneOf([PropTypes.object, PropTypes.arrayOf(PropTypes.object)]),
   goBack: PropTypes.func.isRequired,
   topic: PropTypes.string.isRequired,
   done: PropTypes.number.isRequired,
   total: PropTypes.number.isRequired,
+};
+
+ChallengeDetailHeader.defaultProps = {
+  style: {},
 };
 
 export default ChallengeDetailHeader;

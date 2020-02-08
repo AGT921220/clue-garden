@@ -47,7 +47,7 @@ UserIcon.propTypes = {
   height: PropTypes.number.isRequired,
   width: PropTypes.number.isRequired,
   level: PropTypes.number.isRequired,
-  style: PropTypes.object,
+  style: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
   invertColors: PropTypes.bool,
 };
 

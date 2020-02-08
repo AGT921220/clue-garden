@@ -1,13 +1,12 @@
 import * as firebase from 'firebase';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, delay, getContext, put, select, take } from 'redux-saga/effects';
+import { call, delay, getContext, put, take } from 'redux-saga/effects';
 
-import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
+import { Creators as ChallengesCreators } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
 import { Creators as LevelCreators } from '../level.module';
 import { Creators as LoadingCreators } from '../loading.module';
-import { Challenge } from '../models/Challenge';
 import { User } from '../models/User';
 import { Creators as NotificationsCreators, Types as NotificationsTypes } from '../notifications.module';
 import { Creators as ProgressCreators } from '../progress.module';

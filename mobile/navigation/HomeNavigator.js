@@ -20,17 +20,19 @@ const HomeNavigator = createStackNavigator({
     screen: ChallengeAccepted,
     path: 'challenge-accepted',
     navigationOptions: {
-      gesturesEnabled: false,
+      gestureEnabled: false,
     }
   },
 }, {
   initialRouteName: 'Home',
   borderTopColor: 'transparent',
   headerMode: 'none',
-  cardStyle: {
-    borderTopWidth: 0,
-    backgroundColor: Colors.BG_BEIGE,
-    paddingBottom: 0,
+  navigationOptions: {
+    cardStyle: {
+      borderTopWidth: 0,
+      backgroundColor: Colors.BG_BEIGE,
+      paddingBottom: 0,
+    } 
   }
 });
 

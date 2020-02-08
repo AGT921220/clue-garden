@@ -24,10 +24,12 @@ const AuthNavigator = createStackNavigator({
   initialRouteName: 'Login',
   borderTopColor: 'transparent',
   headerMode: 'none',
-  cardStyle: {
-    borderTopWidth: 0,
-    backgroundColor: Colors.BG_BEIGE,
-    paddingBottom: 0,
+  navigationOptions: {
+    cardStyle: {
+      borderTopWidth: 0,
+      backgroundColor: Colors.BG_BEIGE,
+      paddingBottom: 0,
+    } 
   }
 });
 
