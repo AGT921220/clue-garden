@@ -36,7 +36,7 @@ const LoginForm = ({ onPressEmail, onPressFacebook, onPressForgotPassword, onPre
 
       <View style={styles.row}>
         <Button type="flat" onPress={onPressForgotPassword}>
-          <Text style={styles.forgotPwd}>{t('forgot password?')}</Text>
+          <Text style={styles.forgotPwd}>{t('forgot?')}</Text>
         </Button>
       </View>
 

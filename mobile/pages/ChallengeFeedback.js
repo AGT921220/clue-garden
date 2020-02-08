@@ -56,7 +56,7 @@ const ChallengeFeedback = ({ dispatch }) => {
 
             <View style={styles.reflectContainer}>
               <Text style={styles.reflectTitle}>{t('reflect on this challenge')}</Text>
-              <Text style={styles.reflectBody}>{t('please share any thoughts, suggestions or feedback about it')}</Text>
+              <Text style={styles.reflectBody}>{t('record any thoughts or feeling related to this experience.')}</Text>
             </View>
 
             <KeyboardAvoidingViewAndroid
