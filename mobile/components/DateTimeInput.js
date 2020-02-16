@@ -5,7 +5,6 @@ import DateTimePicker from 'react-native-modal-datetime-picker';
 import moment from 'moment';
 import { scale } from 'react-native-size-matters';
 import { Appearance } from 'react-native-appearance';
-
 import { Colors, Dimen, Fonts } from '../constants';
 
 const DateTimeInput = ({ style, placeholder, value, onChangeDate, maximumDate, onBlur }) => {
