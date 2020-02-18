@@ -3,7 +3,7 @@ import { Dimensions, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
-import { RoutingCreators, topicsSelectors, challengesSelectors } from '@clue-garden/core';
+import { RoutingCreators, topicsSelectors, challengesSelectors, progressSelectors } from '@clue-garden/core';
 
 import Roulette from './home/Roulette';
 import TopBar from '../components/TopBar';
@@ -11,7 +11,7 @@ import Button from '../components/Button';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
-const Home = ({ dispatch, topics, activeChallenge }) => {
+const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
   const { height, width } = Dimensions.get('window');
   const rouletteWidth = height < 600 ? height / 2 - scale(30) : width - scale(30);
 
@@ -49,6 +49,7 @@ const Home = ({ dispatch, topics, activeChallenge }) => {
           width={rouletteWidth}
           items={topics}
           onPress={goToChallenge}
+          progressPerTopic={progressPerTopic}
         />
         <View style={styles.row}>
           <Text style={styles.prompt}>{t('or')}</Text>
@@ -56,7 +57,7 @@ const Home = ({ dispatch, topics, activeChallenge }) => {
             <Text style={styles.btnText}>{t('let us choose one for you')}</Text>
           </Button>
         </View>
-        
+
         <Text style={styles.promptSmall}>{t('please note: you can only choose one challenge per day')}</Text>
       </SafeAreaView>
     </LinearGradient>
@@ -103,6 +104,7 @@ const styles = StyleSheet.create({
 });
 
 const mapStateToProps = state => ({
+  progressPerTopic: progressSelectors.selectProgressPerTopic(state),
   topics: topicsSelectors.selectTopics(state),
   activeChallenge: challengesSelectors.selectActiveChallenge(state),
 });
