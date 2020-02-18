@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions, SafeAreaView, StyleSheet, Text } from 'react-native';
+import { Dimensions, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
@@ -7,6 +7,7 @@ import { RoutingCreators, topicsSelectors, challengesSelectors } from '@clue-gar
 
 import Roulette from './home/Roulette';
 import TopBar from '../components/TopBar';
+import Button from '../components/Button';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
@@ -24,27 +25,39 @@ const Home = ({ dispatch, topics, activeChallenge }) => {
     dispatch(RoutingCreators.navigate({ route: 'ChallengeDetail', params: { topic } }));
   }, [dispatch]);
 
+  const chooseOne = React.useCallback(() => {
+    const idx = Math.trunc(Math.random() * (topics.length - 1));
+    const topic = topics[idx];
+    dispatch(RoutingCreators.navigate({ route: 'ChallengeDetail', params: { topic } }));
+  }, [topics, dispatch]);
+
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
       <SafeAreaView style={styles.self}>
         <Text
           style={[
-            styles.welcome,
+            styles.prompt,
             {
-              marginBottom: height < 600 ?
-                scale(8) :
-                scale(32),
+              marginBottom: scale(8),
             }
           ]}
         >
-          {t('choose a challenge')}
+          {t('choose your challenge for today')}
         </Text>
         <Roulette
           width={rouletteWidth}
           items={topics}
           onPress={goToChallenge}
         />
+        <View style={styles.row}>
+          <Text style={styles.prompt}>{t('or')}</Text>
+          <Button type="primary" style={styles.btn} onPress={chooseOne}>
+            <Text style={styles.btnText}>{t('let us choose one for you')}</Text>
+          </Button>
+        </View>
+        
+        <Text style={styles.promptSmall}>{t('please note: you can only choose one challenge per day')}</Text>
       </SafeAreaView>
     </LinearGradient>
   );
@@ -61,10 +74,31 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  welcome: {
+  prompt: {
     color: Colors.PRIMARY_TEXT,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: Dimen.FONT_SIZE_DEFAULT - scale(2),
+  },
+  promptSmall: {
+    color: Colors.PRIMARY_TEXT,
+    fontFamily: Fonts.REGULAR,
+    fontSize: Dimen.FONT_SIZE_DEFAULT - scale(8),
+    marginBottom: scale(32),
+  },
+  row: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginVertical: scale(16),
+  },
+  btn: {
+    marginLeft: scale(8),
+  },
+  btnText: {
+    color: Colors.BTN_PRIMARY_TEXT,
+    fontFamily: Fonts.REGULAR,
+    fontSize: Dimen.FONT_SIZE_DEFAULT - scale(8),
   },
 });
 
