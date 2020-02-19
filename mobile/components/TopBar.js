@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Image, SafeAreaView, StyleSheet, TouchableOpacity } from 'react-native';
 import { scale } from 'react-native-size-matters';
 import { connect } from 'react-redux';
-import { levelSelectors } from '@clue-garden/core';
+import { levelSelectors, RoutingCreators } from '@clue-garden/core';
 import { withNavigation } from 'react-navigation';
 
 import hamburger from '../assets/icons/hamburger.png';
@@ -12,10 +12,14 @@ import appLogoInverted from '../assets/logo-inverted.png';
 import UserIcon from './top-bar/UserIcon';
 import { Colors } from '../constants';
 
-const TopBar = ({ invertColors, hideLogo, level, navigation, onlyLogo }) => {
+const TopBar = ({ invertColors, hideLogo, hideUserIcon, level, navigation, onlyLogo, dispatch }) => {
   const openHamburger = React.useCallback(() => {
     navigation.openDrawer();
   }, [navigation]);
+
+  const goToProfile = React.useCallback(() => {
+    dispatch(RoutingCreators.navigate({ route: 'Profile' }));
+  }, [dispatch]);
 
   return (
     <SafeAreaView style={styles.self}>
@@ -41,13 +45,14 @@ const TopBar = ({ invertColors, hideLogo, level, navigation, onlyLogo }) => {
         source={invertColors ? appLogoInverted : appLogoH}
         resizeMode="contain"
       />
-      <TouchableOpacity style={onlyLogo ? { opacity: 0 } : null}>
+      <TouchableOpacity style={onlyLogo || hideUserIcon ? { opacity: 0 } : null}>
         <UserIcon
           level={level}
           height={scale(35)}
           width={scale(35)}
           style={[{ marginRight: scale(16) }, hideLogo ? { paddingTop: scale(40)} : null]}
           invertColors={invertColors}
+          onPress={goToProfile}
         />
       </TouchableOpacity>
     </SafeAreaView>
@@ -77,6 +82,7 @@ const styles = StyleSheet.create({
 TopBar.propTypes = {
   invertColors: PropTypes.bool,
   hideLogo: PropTypes.bool,
+  hideUserIcon: PropTypes.bool,
   level: PropTypes.number,
   navigation: PropTypes.object.isRequired,
 };
@@ -84,10 +90,11 @@ TopBar.propTypes = {
 TopBar.defaultProps = {
   invertColors: false,
   hideLogo: false,
+  hideUserIcon: false,
 };
 
 const mapStateToProps = state => ({
   level: levelSelectors.selectCurrentLevel(state),
 });
 
-export default connect(mapStateToProps)(withNavigation(TopBar));
+export default connect(mapStateToProps, dispatch => ({ dispatch }))(withNavigation(TopBar));

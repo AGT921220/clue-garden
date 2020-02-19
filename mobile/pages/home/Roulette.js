@@ -140,7 +140,11 @@ const styles = StyleSheet.create({
 Roulette.propTypes = {
   width: PropTypes.number,
   items: PropTypes.array.isRequired,
-  progress: PropTypes.object.isRequired,
+  progressPerTopic: PropTypes.arrayOf(PropTypes.shape({
+    name: PropTypes.string,
+    done: PropTypes.number,
+    total: PropTypes.number,
+  })).isRequired,
   onPress: PropTypes.func,
   style: PropTypes.object,
 };

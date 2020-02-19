@@ -30,4 +30,10 @@ export const selectors = {
       total: challenges.length,
     }),
   ),
+  selectCompletedChallenges: createSelector(
+    (state: AppState) => state.level,
+    (state: AppState) => state.progress,
+    (level, progress) =>
+      (level - 1) * 49 + Object.keys(progress).reduce((acum, cur) => acum + progress[cur].completedCount, 0),
+  ),
 };

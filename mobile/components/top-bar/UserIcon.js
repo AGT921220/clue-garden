@@ -1,14 +1,14 @@
 import React from 'react';
-import { Image, Text, View, StyleSheet } from 'react-native';
+import { Image, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 
 import { Colors, Fonts } from '../../constants';
 import profile from '../../assets/icons/profile.png';
 
-const UserIcon = ({ height, width, level, style, invertColors }) => {
+const UserIcon = ({ height, width, level, style, invertColors, onPress }) => {
   return (
-    <View style={style}>
+    <TouchableOpacity style={style} onPress={onPress}>
       <Image
         style={[
           { height, width },
@@ -29,7 +29,7 @@ const UserIcon = ({ height, width, level, style, invertColors }) => {
       >
         {level}
       </Text>
-    </View>
+    </TouchableOpacity>
   );
 }
 
@@ -49,11 +49,13 @@ UserIcon.propTypes = {
   level: PropTypes.number.isRequired,
   style: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
   invertColors: PropTypes.bool,
+  onPress: PropTypes.func,
 };
 
 UserIcon.defaultProps = {
   style: {},
   invertColors: false,
+  onPress: () => {},
 };
  
 export default UserIcon;

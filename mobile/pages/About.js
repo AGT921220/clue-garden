@@ -11,7 +11,7 @@ const About = () => {
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
-      <ScrollView style={styles.self}>
+      <ScrollView contentContainerStyle={styles.self}>
         <Text style={styles.welcome}>{t('about us')}</Text>
 
         <Text style={styles.paragraph}>{t('Life can sometimes feel overwhelming, frightening or even empty. Those moments remind us that, somewhere deep inside, unanswered questions remain.')}</Text>

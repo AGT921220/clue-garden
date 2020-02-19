@@ -9,7 +9,7 @@ const AppNavigator = createSwitchNavigator({
   AuthLoading: ActivityIndicator,
   Auth: AuthNavigator,
   App: DrawerNavigator,
-  Feedback: ChallengeFeedback
+  Feedback: ChallengeFeedback,
 }, {
   initialRouteName: 'AuthLoading',
 });
