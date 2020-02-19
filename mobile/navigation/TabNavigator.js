@@ -17,14 +17,6 @@ import ProgressIcon from '../components/ProgressIcon';
 import Settings from '../pages/Settings';
 import About from '../pages/About';
 
-const dummyScreen = (text) => () => {
-  return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: Colors.BG_BEIGE }}>
-      <Text>{text}</Text>
-    </View>
-  );
-}
-
 const TabNavigator = createMaterialBottomTabNavigator({
   Home: {
     screen: HomeNavigator,
