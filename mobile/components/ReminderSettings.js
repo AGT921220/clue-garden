@@ -2,7 +2,6 @@ import React from 'react';
 import { Text, Switch, View, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
-import { SettingsCreators, settingsSelectors } from '@clue-garden/core';
 
 import TimeInput from '../components/TimeInput';
 import { Colors, Dimen, Fonts } from '../constants';
