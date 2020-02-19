@@ -12,6 +12,7 @@ const SingleFaq = ({ item, expanded, toggleFn }) => {
   return (
     <>
       <TouchableOpacity style={[styles.title, expanded ? null : styles.greenBorder]} onPress={toggleFn}>
+        <View style={styles.circle}></View>
         <Text style={styles.titleText}>{t(item.title)}</Text>
         <Image resizeMode="contain" style={styles.chevron} source={expanded ? chevronUp : chevronDown} />
       </TouchableOpacity>
@@ -30,10 +31,10 @@ const styles = StyleSheet.create({
   title: {
     display: 'flex',
     flexDirection: 'row',
-    justifyContent: 'flex-start',
+    justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: scale(16),
-    flex: 1
+    padding: scale(16),
+    flex: 1,
   },
   greenBorder: {
     borderBottomWidth: scale(0.2),
@@ -43,14 +44,20 @@ const styles = StyleSheet.create({
     color: Colors.PRIMARY_TEXT,
     fontFamily: Fonts.REGULAR,
     fontSize: Dimen.FONT_SIZE_DEFAULT,
-    flex: 1,
     textAlign: 'center',
-    marginRight: scale(-20)
+    flex: 1,
+  },
+  circle: {
+    height: scale(18),
+    width: scale(18),
+    borderColor: Colors.PRIMARY_TEXT,
+    borderWidth: .5,
+    borderRadius: scale(18) / 2,
+    backgroundColor: 'transparent',
   },
   chevron: {
     height: scale(20),
     width: scale(20),
-    alignSelf: 'flex-end',
   },
   content: {
     paddingBottom: scale(20),
