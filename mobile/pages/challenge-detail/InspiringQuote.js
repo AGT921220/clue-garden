@@ -11,8 +11,8 @@ import science from '../../assets/science.png';
 
 const logos = {
   science,
-  spirituality: { url: 'https://via.placeholder.com/150?text=Spirituality' },
-  society: { url: 'https://via.placeholder.com/150?text=Society' },
+  spirituality: science,
+  society: science,
 };
 
 const InspiringQuote = ({ item, expanded, toggleFn }) => {

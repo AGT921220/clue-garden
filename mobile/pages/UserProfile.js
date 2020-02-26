@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, ScrollView, StyleSheet, View, Image, TouchableOpacity } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
-import { progressSelectors, authSelectors, levelSelectors, settingsSelectors, SettingsCreators } from '@clue-garden/core';
+import { progressSelectors, authSelectors, levelSelectors, settingsSelectors, SettingsCreators, RoutingCreators, AuthCreators } from '@clue-garden/core';
 import { scale } from 'react-native-size-matters';
 
 import TopBar from '../components/TopBar';
@@ -12,9 +12,17 @@ import { translate as t } from '../intl';
 import chevronRight from '../assets/icons/chevron-right.png';
 import ReminderSettings from '../components/ReminderSettings';
 
-const UserProfile = ({ completedChallenges, levelsCompleted, settings, user, dispatch }) => {
+const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}, dispatch }) => {
   const updateSetting = React.useCallback(key => value => {
     dispatch(SettingsCreators.requestUpdateSettings({ [key]: value }));
+  }, [dispatch]);
+
+  const goToEditProfile = React.useCallback(() => {
+    dispatch(RoutingCreators.navigate({ route: 'EditProfile' }));
+  }, [dispatch]);
+
+  const logout = React.useCallback(() => {
+    dispatch(AuthCreators.requestLogout());
   }, [dispatch]);
 
   return (
@@ -36,7 +44,7 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user, dis
           </View>
         </View>
 
-        <TouchableOpacity style={styles.optionRow}>
+        <TouchableOpacity style={styles.optionRow} onPress={goToEditProfile}>
           <Text style={styles.optionText}>{t('edit profile')}</Text>
           <Image style={styles.chevron} resizeMode="contain" source={chevronRight}></Image>
         </TouchableOpacity>
@@ -54,7 +62,7 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user, dis
           updateSetting={updateSetting}
         />
 
-        <Button type="primary" style={styles.btn} onPress={() => {}}>
+        <Button type="primary" style={styles.btn} onPress={logout}>
           <Text style={styles.btnText}>{t('log out')}</Text>
         </Button>
       </ScrollView>

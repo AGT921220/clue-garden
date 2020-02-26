@@ -15,6 +15,9 @@ interface SignupPayload {
   lastName: string;
   birthdate: Date;
   interest: string;
+  gender: string;
+  country: string;
+  zipCode: string;
 }
 
 interface ResetPassPayload {
@@ -33,6 +36,8 @@ interface ActionTypes {
   LOGOUT_SUCCESS: string;
   REQUEST_SIGNUP: string;
   SIGNUP_SUCCESS: string;
+  REQUEST_EDIT_PROFILE: string;
+  EDIT_PROFILE_SUCCESS: string;
 }
 
 interface ActionCreators {
@@ -46,6 +51,8 @@ interface ActionCreators {
   logoutSuccess: () => AppAction;
   requestSignup: (payload: SignupPayload) => AppAction<SignupPayload>;
   signupSuccess: () => AppAction;
+  requestEditProfile: (payload: SignupPayload) => AppAction<SignupPayload>;
+  editProfileSuccess: () => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -59,6 +66,8 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   logoutSuccess: [],
   requestSignup: ['payload'],
   signupSuccess: [],
+  requestEditProfile: ['payload'],
+  editProfileSuccess: [],
 });
 
 export interface AuthState {
