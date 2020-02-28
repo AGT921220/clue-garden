@@ -1,7 +1,7 @@
 import * as firebase from 'firebase';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, delay, getContext, put, take } from 'redux-saga/effects';
+import { call, delay, getContext, put, select, take } from 'redux-saga/effects';
 
 import { Creators as ChallengesCreators } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
@@ -12,6 +12,7 @@ import { Creators as NotificationsCreators, Types as NotificationsTypes } from '
 import { Creators as ProgressCreators } from '../progress.module';
 import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
+import { selectors as authSelectors } from './selectors';
 
 function* syncUser(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
@@ -195,6 +196,9 @@ function* signup(): SagaIterator {
         {
           birthdate: payload.birthdate,
           interest: payload.interest,
+          gender: payload.gender,
+          country: payload.country,
+          zipCode: payload.zipCode,
           level: 1,
           progress: {},
           settings: { notifications: false },
@@ -211,6 +215,56 @@ function* signup(): SagaIterator {
   }
 }
 
+function* editProfile(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (true) {
+    const {
+      payload: { email, password, passwordRepeat, displayName, birthdate: birthDate, ...payload },
+    } = yield take(AuthTypes.REQUEST_EDIT_PROFILE);
+    try {
+      yield put(LoadingCreators.startLoading());
+
+      const user: User = yield select(authSelectors.selectActiveUser);
+
+      if (user.email !== email) {
+        yield call(rsf.auth.updateEmail, email);
+      }
+
+      if (user.displayName !== displayName) {
+        yield call(rsf.auth.updateProfile, { displayName });
+      }
+
+      if (password) {
+        yield call(rsf.auth.updatePassword, password);
+      }
+
+      yield call(
+        rsf.firestore.updateDocument,
+        `users/${user.id}`,
+        { ...payload },
+      );
+
+      const birthdate = firebase.firestore.Timestamp.fromDate(birthDate);
+
+      yield put(AuthCreators.syncUser({
+        ...user,
+        email,
+        displayName,
+        birthdate,
+        ...payload,
+      } as User));
+
+      yield put(AuthCreators.editProfileSuccess());
+      yield put(RoutingCreators.goBack());
+    } catch (error) {
+      yield put(ErrorCreators.error(new AppError(`${error}`)));
+    } finally {
+      yield put(LoadingCreators.finishLoading());
+    }
+  }
+}
+
 export const sagas = [
   syncUser,
   loginWithEmailAndPassword,
@@ -221,4 +275,5 @@ export const sagas = [
   afterLogout,
   passwordRecovery,
   signup,
+  editProfile,
 ];

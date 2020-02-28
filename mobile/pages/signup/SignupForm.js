@@ -51,6 +51,16 @@ const SignupForm = ({
         />
       </FieldWrapper>
 
+      <FieldWrapper style={styles.inputError} error={errors.gender} touched={touched.gender}>
+        <Input
+          style={styles.input}
+          value={values.gender}
+          onChangeText={onChange('gender')}
+          onBlur={onBlur('gender')}
+          placeholder={t('gender')}
+        />
+      </FieldWrapper>
+
       <FieldWrapper style={styles.inputError} error={errors.birthdate} touched={touched.birthdate}>
         <DateTimeInput
           style={styles.input}
@@ -69,6 +79,26 @@ const SignupForm = ({
           onChangeText={onChange('interest')}
           onBlur={onBlur('interest')}
           placeholder={t('main interest')}
+        />
+      </FieldWrapper>
+
+      <FieldWrapper style={styles.inputError} error={errors.country} touched={touched.country}>
+        <Input
+          style={styles.input}
+          value={values.country}
+          onChangeText={onChange('country')}
+          onBlur={onBlur('country')}
+          placeholder={t('country')}
+        />
+      </FieldWrapper>
+
+      <FieldWrapper style={styles.inputError} error={errors.zipCode} touched={touched.zipCode}>
+        <Input
+          style={styles.input}
+          value={values.zipCode}
+          onChangeText={onChange('zipCode')}
+          onBlur={onBlur('zipCode')}
+          placeholder={t('zip code')}
         />
       </FieldWrapper>
 

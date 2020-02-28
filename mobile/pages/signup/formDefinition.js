@@ -8,13 +8,22 @@ const formDefinition = withFormik({
   mapPropsToValues: () => ({
     displayName: '',
     email: '',
+    gender: '',
     interest: '',
+    country: '',
+    zipCode: '',
     password: '',
     passwordRepeat: '',
   }),
   validationSchema: () => (
     Yup.object().shape({
       displayName: Yup.string()
+        .required(t('Required field')),
+      gender: Yup.string()
+        .required(t('Required field')),
+      country: Yup.string()
+        .required(t('Required field')),
+      zipCode: Yup.string()
         .required(t('Required field')),
       email: Yup.string()
         .email(t('Invalid email'))
@@ -24,6 +33,7 @@ const formDefinition = withFormik({
         .required(t('Required field')),
       passwordRepeat: Yup.string()
         .oneOf([Yup.ref('password')], t('Passwords must match'))
+        .required(t('Required field')),
     })
   ),
   handleSubmit: (values, { props: { dispatch } }) => {
