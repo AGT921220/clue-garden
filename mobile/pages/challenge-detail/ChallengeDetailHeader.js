@@ -8,12 +8,12 @@ import { translate as t } from '../../intl';
 import Button from '../../components/Button';
 import Icon from '../../components/Icon';
 
-const ChallengeDetailHeader = ({ style, goBack, topic, done, total }) => {
+const ChallengeDetailHeader = ({ style, goBack, topic, done, total, hideBack }) => {
   return (
     <View style={style}>
       <View style={styles.self}>
         <Button type="flat" onPress={goBack}>
-          <Icon color={Colors.PRIMARY_TEXT} name="chevron-left" size={scale(28)} />
+          {!hideBack && <Icon color={Colors.PRIMARY_TEXT} name="chevron-left" size={scale(28)} />}
         </Button>
 
         <View style={styles.row}>
@@ -80,6 +80,7 @@ ChallengeDetailHeader.propTypes = {
   topic: PropTypes.string.isRequired,
   done: PropTypes.number.isRequired,
   total: PropTypes.number.isRequired,
+  hideBack: PropTypes.bool,
 };
 
 ChallengeDetailHeader.defaultProps = {

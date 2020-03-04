@@ -3,20 +3,16 @@ import { Text, ScrollView, View, StyleSheet, Dimensions } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
-import { challengesSelectors, ChallengesCreators, RoutingCreators } from '@clue-garden/core';
+import { challengesSelectors, ChallengesCreators } from '@clue-garden/core';
 
 import Button from '../components/Button';
 import { Colors, Fonts, Dimen } from '../constants';
 import { translate as t } from '../intl';
 import TopBar from '../components/TopBar';
 
-const ChallengeAccepted = ({ challenge, dispatch, navigation }) => {
+const ChallengeAccepted = ({ challenge, dispatch }) => {
   const complete = React.useCallback(() => {
     dispatch(ChallengesCreators.requestFinishChallenge());
-  }, [dispatch]);
-
-  const cancel = React.useCallback(() => {
-    dispatch(ChallengesCreators.requestCancelChallenge());
   }, [dispatch]);
 
   return (
@@ -33,12 +29,6 @@ const ChallengeAccepted = ({ challenge, dispatch, navigation }) => {
         <Button style={styles.complete} type="secondary" onPress={complete}>
           <Text style={styles.btnText}>{t('i\'ve completed this challenge')}</Text>
         </Button>
-
-        <View style={styles.row}>
-          <Button type="flat" style={{ paddingHorizontal: 0, marginLeft: scale(4) }} onPress={cancel}>
-            <Text style={styles.altBtnText}>{t('or cancel')}</Text>
-          </Button>
-        </View>
       </ScrollView>
     </LinearGradient>
   );

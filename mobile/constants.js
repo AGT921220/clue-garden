@@ -29,5 +29,6 @@ export const Fonts = {
 
 export const Dimen = {
   FONT_SIZE_DEFAULT: scale(20),
+  FONT_SIZE_MEDIUM: scale(16),
   FONT_SIZE_SMALL: scale(10)
 };

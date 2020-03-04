@@ -38,7 +38,7 @@ function* syncUser(): SagaIterator {
           snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
         }
 
-        const { activeChallenge, progress, level, token, ...userInfo } = snap.data()!;
+        const { activeChallenge, progress, changedCurrentChallengeAt, level, token, ...userInfo } = snap.data()!;
         yield put(AuthCreators.syncUser({
           ...userInfo,
           id: user.uid,
@@ -51,6 +51,7 @@ function* syncUser(): SagaIterator {
         }
 
         yield put(LevelCreators.syncLevel({ level }));
+        yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
         yield put(ProgressCreators.syncProgress(progress));
         yield put(AuthCreators.authSuccess());
       } catch {

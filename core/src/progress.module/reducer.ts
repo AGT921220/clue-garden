@@ -1,5 +1,5 @@
 import { createActions, createReducer } from 'reduxsauce';
-import { Progress } from '../models/Progress';
+import { Progress, ProgressList } from '../models/Progress';
 import { AppAction } from '../typings';
 
 interface SyncProgressPayload {
@@ -17,6 +17,7 @@ interface ActionTypes {
   REQUEST_UPDATE_PROGRESS: string;
   UPDATE_PROGRESS: string;
   UPDATE_PROGRESS_SUCCESS: string;
+  SET_CHANGED_CURRENT_CHALLENGE_AT: string;
 }
 
 interface ActionCreators {
@@ -25,6 +26,7 @@ interface ActionCreators {
   requestUpdateProgress: () => AppAction;
   updateProgress: (payload: UpdateProgressPayload) => AppAction<UpdateProgressPayload>;
   updateProgressSuccess: () => AppAction;
+  setChangedCurrentChallengeAt: (payload: { timestamp: firebase.firestore.Timestamp}) => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -33,22 +35,38 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   requestUpdateProgress: [],
   updateProgress: ['payload'],
   updateProgressSuccess: [],
+  setChangedCurrentChallengeAt: ['payload'],
 });
 
 export interface ProgressState {
-  [key: string]: Progress;
+  progress: ProgressList;
+  changedCurrentChallengeAt?: firebase.firestore.Timestamp;
 }
 
-export const reducer = createReducer<ProgressState, any>({}, {
-  [Types.CLEAR_PROGRESS]: () => ({}),
+const INITIAL_STATE = {
+  progress: {},
+  changedCurrentChallengeAt: undefined,
+};
+
+export const reducer = createReducer<ProgressState, any>(INITIAL_STATE, {
+  [Types.CLEAR_PROGRESS]: (state) => ({...state, progress: {}}),
   [Types.SYNC_PROGRESS]: (state, action: AppAction<SyncProgressPayload>) =>
-    ({ ...state, ...action.payload }),
+    ({ ...state, progress: { ...state.progress, ...action.payload } }),
   [Types.UPDATE_PROGRESS]: (state, action: AppAction<UpdateProgressPayload>) =>
     ({
       ...state,
-      [action.payload.topic]: {
-        completedCount: (state[action.payload.topic] || { completedCount: 0 }).completedCount + 1,
-        lastCompletedChallengeId: action.payload.id,
+      progress: {
+        ...state.progress,
+        [action.payload.topic]: {
+          completedCount: (state.progress[action.payload.topic] || { completedCount: 0 }).completedCount + 1,
+          lastCompletedChallengeId: action.payload.id,
+        },
       },
     }),
+  [Types.SET_CHANGED_CURRENT_CHALLENGE_AT]: (state, action: AppAction<{ timestamp: firebase.firestore.Timestamp}>) => (
+    {
+      ...state,
+      changedCurrentChallengeAt: action.payload.timestamp,
+    }
+  ),
 });

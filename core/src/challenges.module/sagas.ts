@@ -131,6 +131,23 @@ function* finishChallenge(): SagaIterator {
   }
 }
 
+function* changeCurrentChallenge(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (yield take(ChallengesTypes.CHANGE_CURRENT_CHALLENGE)) {
+    const date = new Date();
+    const timestamp = firebase.firestore.Timestamp.fromDate(date);
+    yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp }));
+
+    const user: User = yield select(authSelectors.selectActiveUser);
+    yield call(
+      rsf.firestore.updateDocument,
+      `users/${user.id}`,
+      { changedCurrentChallengeAt: date },
+    );
+  }
+}
+
 function* shouldLevelUp(): SagaIterator {
   const { done, total } = yield select(progressSelectors.selectProgress);
 
@@ -148,4 +165,5 @@ export const sagas = [
   startChallenge,
   finishChallenge,
   cancelChallenge,
+  changeCurrentChallenge,
 ];
