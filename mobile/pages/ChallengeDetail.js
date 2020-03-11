@@ -3,7 +3,7 @@ import { Dimensions, Text, ScrollView, View, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { connect } from 'react-redux';
 import { challengesSelectors, ChallengesCreators, RoutingCreators, progressSelectors } from '@clue-garden/core';
-import { scale, moderateScale } from 'react-native-size-matters';
+import { scale } from 'react-native-size-matters';
 import moment from 'moment'
 
 import Accordion from '../components/Accordion';
@@ -53,15 +53,8 @@ const ChallengeDetail = ({ challenge, dispatch, progress: { done, total }, navig
               FooterComponent={
                 <View style={styles.footer}>
                   <Button type="primary" style={styles.btn} onPress={goToChallenge}>
-                    <Text style={styles.btnTextPrimary}>{t('accept challenge')}</Text>
+                    <Text style={styles.btnTextPrimary}>{t('see challenge')}</Text>
                   </Button>
-
-                  {!hasChangedToday &&<View style={styles.row}>
-                    <Text style={styles.cantCompleteAtm}>{t('can\'t complete this challenge today?')}</Text>
-                    <Button type="flat" onPress={changeChallenge}>
-                      <Text style={styles.another}>{t('choose another')}</Text>
-                    </Button>
-                  </View>}
                 </View>
               }
             /> :
@@ -83,7 +76,7 @@ const ChallengeDetail = ({ challenge, dispatch, progress: { done, total }, navig
         cancelLabel={t('stay in this challenge')}
         onAccept={() => {
           setOpenDecisionModal(false);
-          dispatch(ChallengesCreators.changeCurrentChallenge())
+          dispatch(ChallengesCreators.changeCurrentChallenge());
           goBack();
         }}
         onCancel={() => setOpenDecisionModal(false)}
@@ -103,26 +96,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: scale(32),
   },
-  row: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: scale(8)
-  },
   btn: {
     minWidth: 0,
     width: Dimensions.get('window').width / 2 - scale(20),
-  },
-  cantCompleteAtm: {
-    color: Colors.LIGHT_GREEN_TEXT,
-    fontFamily: Fonts.REGULAR,
-    fontSize: moderateScale(14)
-  },
-  another: {
-    color: Colors.DARK_GREEN_TEXT,
-    fontFamily: Fonts.BOLD,
-    fontSize: moderateScale(14)
   },
   btnTextPrimary: {
     color: Colors.BTN_PRIMARY_TEXT,

@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, ScrollView, View, StyleSheet, Dimensions } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
-import { scale } from 'react-native-size-matters';
+import { scale, moderateScale } from 'react-native-size-matters';
 import { challengesSelectors, ChallengesCreators } from '@clue-garden/core';
 
 import Button from '../components/Button';
@@ -29,6 +29,13 @@ const ChallengeAccepted = ({ challenge, dispatch }) => {
         <Button style={styles.complete} type="secondary" onPress={complete}>
           <Text style={styles.btnText}>{t('i\'ve completed this challenge')}</Text>
         </Button>
+
+        <View style={styles.row}>
+          <Text style={styles.cantCompleteAtm}>{t('can\'t complete this challenge today?')}</Text>
+          <Button type="flat" onPress={() => {}}>
+            <Text style={styles.another}>{t('choose another')}</Text>
+          </Button>
+        </View>
       </ScrollView>
     </LinearGradient>
   );
@@ -81,16 +88,26 @@ const styles = StyleSheet.create({
     fontSize: scale(18),
   },
   row: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: scale(8),
     marginBottom: scale(200),
   },
   complete: {
     marginTop: scale(50),
     marginBottom: scale(20),
   },
-  altBtnText: {
-    color: Colors.WHITE,
+  cantCompleteAtm: {
+    color: Colors.LIGHT_GREEN_TEXT,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: moderateScale(14)
+  },
+  another: {
+    color: Colors.WHITE,
+    fontFamily: Fonts.BOLD,
+    fontSize: moderateScale(14)
   },
 });
 

@@ -18,7 +18,6 @@ const ChallengeDetailHeader = ({ style, goBack, topic, done, total, hideBack }) 
 
         <View style={styles.row}>
           <View style={styles.column}>
-            <Text style={styles.title}>{t('challenge')}</Text>
             <Text style={styles.topic}>{t(topic)}</Text>
           </View>
         </View>

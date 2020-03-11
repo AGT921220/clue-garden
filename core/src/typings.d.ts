@@ -3,6 +3,7 @@ import { Action } from 'redux';
 import { AuthState } from './auth.module';
 import { ChallengesState } from './challenges.module';
 import { AppError, ErrorState } from './error.module';
+import { FaqsState } from './faqs.module';
 import { LevelState } from './level.module';
 import { LoadingState } from './loading.module';
 import { NotificationsState } from './notifications.module';
@@ -28,6 +29,7 @@ export interface AppState {
   progress: ProgressState;
   settings: SettingsState;
   topics: TopicsState;
+  faqs: FaqsState;
 }
 
 export interface PropsWithNavigation {
