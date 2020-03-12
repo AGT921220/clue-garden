@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, ScrollView, StyleSheet, View, Image, TouchableOpacity } from 'react-native';
+import { Text, ScrollView, StyleSheet, View, Image, TouchableOpacity, Dimensions } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { progressSelectors, authSelectors, levelSelectors, settingsSelectors, SettingsCreators, RoutingCreators, AuthCreators } from '@clue-garden/core';
@@ -81,6 +81,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'flex-start',
     alignItems: 'center',
+    minHeight: Dimensions.get('window').height
   },
   displayName: {
     color: Colors.BTN_PRIMARY,
@@ -164,6 +165,7 @@ const styles = StyleSheet.create({
   },
   btn: {
     marginTop: scale(16),
+    marginBottom: scale(200)
   },
   btnText: {
     color: Colors.BTN_PRIMARY_TEXT,

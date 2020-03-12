@@ -13,7 +13,7 @@ import { translate as t } from '../intl';
 
 const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
   const { height, width } = Dimensions.get('window');
-  const rouletteWidth = height < 600 ? height / 2 - scale(30) : width - scale(30);
+  const rouletteWidth = height < 800 ? height / 2.5 - scale(30) : width - scale(30);
 
   React.useEffect(() => {
     if (activeChallenge) {
@@ -63,6 +63,8 @@ const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
     </LinearGradient>
   );
 }
+
+const DEVICE_HEIGHT = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
   background: {
