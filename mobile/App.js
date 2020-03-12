@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, StatusBar } from 'react-native';
 import { Provider } from 'react-redux';
-import { AppLoading, Linking } from 'expo';
+import { AppLoading, Linking, SplashScreen } from 'expo';
 import * as Font from 'expo-font';
 import { Asset } from 'expo-asset';
 import { PersistGate } from 'redux-persist/integration/react'
@@ -11,6 +11,9 @@ import AppErrorModal from './components/AppErrorModal';
 import AppNavigator from './navigation/AppNavigator';
 import NavigationService from './navigation/NavigationService';
 import configureStore from './store';
+
+SplashScreen.preventAutoHide();
+setTimeout(SplashScreen.hide, 5000);
 
 function cacheImages(images) {
   return images.map(image => {

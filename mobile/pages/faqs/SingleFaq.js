@@ -13,13 +13,13 @@ const SingleFaq = ({ item, expanded, toggleFn }) => {
     <>
       <TouchableOpacity style={[styles.title, expanded ? null : styles.greenBorder]} onPress={toggleFn}>
         <View style={styles.circle}></View>
-        <Text style={styles.titleText}>{t(item.title)}</Text>
+        <Text style={styles.titleText}>{t(item.question)}</Text>
         <Image resizeMode="contain" style={styles.chevron} source={expanded ? chevronUp : chevronDown} />
       </TouchableOpacity>
       {
         expanded ?
           <View style={[styles.content, styles.greenBorder]}>
-            <Text style={styles.contentText}>{t(item.content)}</Text>
+            <Text style={styles.contentText}>{t(item.answer)}</Text>
           </View> :
           null
       }
@@ -72,8 +72,8 @@ const styles = StyleSheet.create({
 
 SingleFaq.propTypes = {
   item: PropTypes.shape({
-    title: PropTypes.string.isRequired,
-    content: PropTypes.string.isRequired,
+    question: PropTypes.string.isRequired,
+    answer: PropTypes.string.isRequired,
   }).isRequired,
   expanded: PropTypes.bool.isRequired,
   toggleFn: PropTypes.func.isRequired,

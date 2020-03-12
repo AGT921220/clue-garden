@@ -7,6 +7,7 @@ import { reducer as auth, sagas as authSagas, Types as AuthTypes } from './auth.
 import { reducer as challenges, sagas as challengeSagas } from './challenges.module';
 import { sagas as contactSagas } from './contact.module';
 import { reducer as error } from './error.module';
+import { reducer as faqs } from './faqs.module';
 import { sagas as feedbackSagas } from './feedback.module';
 import { reducer as level } from './level.module';
 import { reducer as loading } from './loading.module';
@@ -21,6 +22,7 @@ export { Creators as AuthCreators, selectors as authSelectors } from './auth.mod
 export { Creators as ChallengesCreators, selectors as challengesSelectors } from './challenges.module';
 export { Creators as ContactCreators } from './contact.module';
 export { AppError, Creators as ErrorCreators, selectors as errorSelectors } from './error.module';
+export { selectors as faqsSelectors } from './faqs.module';
 export { Creators as FeedbackCreators } from './feedback.module';
 export { selectors as levelSelectors } from './level.module';
 export { Creators as LoadingCreators, selectors as loadingSelectors } from './loading.module';
@@ -37,6 +39,7 @@ export const rootReducer = combineReducers({
   auth,
   challenges: resettable(challenges),
   error,
+  faqs,
   level,
   loading,
   notifications: resettable(notifications),

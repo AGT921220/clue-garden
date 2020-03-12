@@ -43,7 +43,7 @@ const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
             }
           ]}
         >
-          {t('choose your challenge for today')}
+          {t('choose your topic for today')}
         </Text>
         <Roulette
           width={rouletteWidth}

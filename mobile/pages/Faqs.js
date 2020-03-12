@@ -1,7 +1,9 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import { StyleSheet, Text } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
+import { faqsSelectors } from '@clue-garden/core';
 
 import SingleFaq from './faqs/SingleFaq';
 import Accordion from '../components/Accordion';
@@ -9,19 +11,13 @@ import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
-
-const data = new Array(6).fill({
-  title: 'Lorem ipsum dolor sit amet?',
-  content: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.'
-});
-
-const Faqs = () => {
+const Faqs = ({ faqs }) => {
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
       <Accordion
         HeaderComponent={<Text style={styles.welcome}>{t('FAQ')}</Text>}
-        data={data}
+        data={faqs}
         renderItem={SingleFaq}
       />
     </LinearGradient>
@@ -46,4 +42,8 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Faqs;
+const mapStateToProps = state => ({
+  faqs: faqsSelectors.selectFaqs(state),
+});
+
+export default connect(mapStateToProps)(Faqs);
