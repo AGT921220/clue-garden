@@ -84,6 +84,8 @@ function* cancelChallenge(): SagaIterator {
       `users/${user.id}`,
       { active: firebase.firestore.FieldValue.delete() },
     );
+
+    yield put(ChallengesCreators.changeCurrentChallenge());
   }
 }
 

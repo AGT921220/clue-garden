@@ -1,6 +1,6 @@
 import React from 'react';
-import { Text, View, Image, StyleSheet } from 'react-native';
-import { createMaterialBottomTabNavigator } from 'react-navigation-material-bottom-tabs';
+import { Image, StyleSheet } from 'react-native';
+import { createBottomTabNavigator } from 'react-navigation-tabs';
 
 import { scale } from 'react-native-size-matters';
 
@@ -17,7 +17,7 @@ import ProgressIcon from '../components/ProgressIcon';
 import Settings from '../pages/Settings';
 import About from '../pages/About';
 
-const TabNavigator = createMaterialBottomTabNavigator({
+const TabNavigator = createBottomTabNavigator({
   Home: {
     screen: HomeNavigator,
     navigationOptions: ({ navigation }) => {
@@ -29,7 +29,17 @@ const TabNavigator = createMaterialBottomTabNavigator({
 
       return({
         tabBarIcon: () => (<Image style={styles.icon} source={homeIcon} />),
-        tabBarColor,
+        tabBarOptions: {
+          showLabel: false,
+          borderTopColor: 'transparent',
+          style: {
+            borderTopWidth: 0,
+            backgroundColor: tabBarColor,
+            paddingBottom: scale(30),
+            height: scale(80),
+            justifyContent: 'center'
+          }
+        },
       })
     }
   },
@@ -71,27 +81,31 @@ const TabNavigator = createMaterialBottomTabNavigator({
 },
 {
   initialRouteName: 'Home',
-  activeColor: 'transparent',
-  barStyle: {
-    borderTopWidth: 0,
-    borderTopColor: 'red',
-    backgroundColor: Colors.BG_BEIGE,
-    overflow: "visible",
-    transform: [{ scaleY: 2 }],
-    shadowColor: 'none',
+  tabBarOptions: {
+    showLabel: false,
+    borderTopColor: 'transparent',
+    style: {
+      borderTopWidth: 0,
+      backgroundColor: Colors.BG_BEIGE,
+      paddingBottom: scale(30),
+      height: scale(80),
+      justifyContent: 'center'
+    }
   }
 });
 
 const styles = StyleSheet.create({
   icon: {
-    marginTop: scale(-20),
-    height: scale(58),
-    width: scale(58),
-    transform: [{ scaleY: 0.5 }],
+    height: scale(64),
+    width: scale(64),
+    position: 'relative',
+    top: scale(15)
   },
   centerIcon: {
-    transform: [{ scaleY: 0.5 }],
-    marginTop: scale(-26),
+    height: scale(74),
+    width: scale(74),
+    position: 'relative',
+    top: scale(15)
   }
 });
 
