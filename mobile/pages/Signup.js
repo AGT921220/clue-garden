@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect } from 'react-redux';
-import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, View, ImageBackground, Image } from 'react-native';
+import { KeyboardAvoidingView, SafeAreaView, ScrollView, StyleSheet, View, ImageBackground, Image } from 'react-native';
 import { scale, moderateScale } from 'react-native-size-matters';
 import { RoutingCreators } from '@clue-garden/core';
 
@@ -22,7 +22,7 @@ const Signup = ({ dispatch }) => {
     >
       <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
         <SafeAreaView style={styles.self}>
-          <KeyboardAvoidingView behavior={Platform.select({ android: 'padding', ios: 'position' })} contentContainerStyle={styles.topCol}>
+          <KeyboardAvoidingView behavior="padding" contentContainerStyle={styles.topCol}>
             <View style={styles.topBar}>
               <Button type="flat" onPress={goBack}>
                 <Image resizeMode="contain" style={styles.exit} source={exitIcon} />

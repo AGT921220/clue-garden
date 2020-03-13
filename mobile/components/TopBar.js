@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   appLogo: {
     height: scale(64),
     width: '50%',
-    marginTop: scale(52)
+    marginTop: scale(10)
   },
 });
 

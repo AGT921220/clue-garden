@@ -1,0 +1,63 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { StyleSheet, TouchableOpacity, Text } from "react-native";
+import { scale } from 'react-native-size-matters';
+
+import { Colors, Dimen, Fonts } from '../constants';
+import DropdownModal from './DropdownModal';
+
+const DropdownInput = ({ style, placeholder, value, options, onChangeValue, onBlur }) => {
+  const [visible, setVisible] = React.useState(false);
+
+  const show = React.useCallback(() => {
+    setVisible(true);
+  }, [setVisible]);
+
+  const hide = React.useCallback(() => {
+    setVisible(false);
+    if (onBlur) { onBlur(); }
+  }, [setVisible]);
+
+  return (
+    <>
+      <TouchableOpacity style={[styles.self, style]} onPress={show}>
+        <Text style={styles.text}>
+          {value || placeholder}
+        </Text>
+      </TouchableOpacity>
+      <DropdownModal
+        visible={visible}
+        hide={hide}
+        value={value}
+        options={options}
+        onChangeValue={onChangeValue}
+        iconName="question"
+      />
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  self: {
+    backgroundColor: Colors.TEXT_INPUT_BG,
+    borderRadius: scale(32),
+    paddingHorizontal: scale(16),
+    paddingVertical: scale(10),
+    marginBottom: scale(8)
+  },
+  text: {
+    color: Colors.TEXT_INPUT_COLOR,
+    fontFamily: Fonts.REGULAR,
+    fontSize: Dimen.FONT_SIZE_DEFAULT,
+  },
+});
+
+DropdownInput.propTypes = {
+  style: PropTypes.object,
+  placeholder: PropTypes.string,
+  value: PropTypes.string,
+  onChangeValue: PropTypes.func.isRequired,
+  onBlur: PropTypes.func,
+};
+
+export default DropdownInput;

@@ -3,6 +3,7 @@ import { Text, View, StyleSheet, Animated, Image } from 'react-native';
 import PropTypes from 'prop-types';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
+import capitalize from 'lodash/capitalize';
 
 import { Colors, Dimen, Fonts } from '../../constants';
 import { translate as t } from '../../intl';
@@ -64,7 +65,7 @@ const ProgressBar = ({ style, done, total, name, color }) => {
           flex: 1 - progress
         }}></View>
         <View style={styles.overlay}>
-          <Text style={styles.text}>{t(name)}</Text>
+          <Text style={styles.text}>{capitalize(t(name))}</Text>
           <Text style={styles.text}>{done}/{total}</Text>
         </View>
       </View>

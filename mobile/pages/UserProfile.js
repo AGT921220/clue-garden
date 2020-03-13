@@ -45,13 +45,13 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
         </View>
 
         <TouchableOpacity style={styles.optionRow} onPress={goToEditProfile}>
-          <Text style={styles.optionText}>{t('edit profile')}</Text>
+          <Text style={styles.optionText}>{t('Edit profile')}</Text>
           <Image style={styles.chevron} resizeMode="contain" source={chevronRight}></Image>
         </TouchableOpacity>
 
         <View style={styles.divisor}>
           <View style={styles.divisorLine}></View>
-          <Text style={styles.divisorText}>{t('reminder settings')}</Text>
+          <Text style={styles.divisorText}>{t('Reminder settings')}</Text>
           <View style={styles.divisorLine}></View>
         </View>
 
@@ -63,7 +63,7 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
         />
 
         <Button type="primary" style={styles.btn} onPress={logout}>
-          <Text style={styles.btnText}>{t('log out')}</Text>
+          <Text style={styles.btnText}>{t('Log out')}</Text>
         </Button>
       </ScrollView>
     </LinearGradient>

@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { scale, moderateScale } from 'react-native-size-matters';
 import { challengesSelectors, ChallengesCreators, progressSelectors } from '@clue-garden/core';
 import moment from 'moment'
+import capitalize from 'lodash/capitalize';
 
 import Button from '../components/Button';
 import { Colors, Fonts } from '../constants';
@@ -40,22 +41,22 @@ const ChallengeAccepted = ({ challenge, changedCurrentChallengeAt, dispatch }) =
         <TopBar invertColors />
         <ScrollView contentContainerStyle={styles.self} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
           <View style={styles.info}>
-            <Text style={styles.title}>{t(challenge.topic)}</Text>
+            <Text style={styles.title}>{capitalize(t(challenge.topic))}</Text>
             <Text style={styles.description}>{t(challenge.description)}</Text>
 
-            <Text style={styles.tip}><Text style={styles.tipPrompt}>{t('tip')}: </Text>{t(challenge.tip)}</Text>
+            <Text style={styles.tip}><Text style={styles.tipPrompt}>{t('Tip')}: </Text>{t(challenge.tip)}</Text>
           </View>
 
           <Button style={styles.complete} type="secondary" onPress={complete}>
-            <Text style={styles.btnText}>{t('i\'ve completed this challenge')}</Text>
+            <Text style={styles.btnText}>{t('I\'ve completed this challenge')}</Text>
           </Button>
           <View style={styles.row}>
             {
               !hasChangedToday &&
               <>
-                <Text style={styles.cantCompleteAtm}>{t('can\'t complete this challenge today?')}</Text>
+                <Text style={styles.cantCompleteAtm}>{t('Can\'t complete this challenge today?')}</Text>
                 <Button type="flat" onPress={changeChallenge}>
-                  <Text style={styles.another}>{t('choose another')}</Text>
+                  <Text style={styles.another}>{t('Choose another')}</Text>
                 </Button>
               </>
             }
@@ -65,10 +66,10 @@ const ChallengeAccepted = ({ challenge, changedCurrentChallengeAt, dispatch }) =
 
       <DecisionModal
         open={openDecisionModal}
-        title={t('remember,')}
-        subtitle={t('only one (1) change per day is allowed.')}
-        okLabel={t('change')}
-        cancelLabel={t('stay in this challenge')}
+        title={t('Remember,')}
+        subtitle={t('Only one (1) change per day is allowed.')}
+        okLabel={t('Change')}
+        cancelLabel={t('Stay in this challenge')}
         onAccept={() => {
           setOpenDecisionModal(false);
           dispatch(ChallengesCreators.requestCancelChallenge());

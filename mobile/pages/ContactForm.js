@@ -54,7 +54,7 @@ const ContactForm = ({ dispatch }) => {
                 }
               ]}
             >
-              {t('how can we help you?')}
+              {t('How can we help you?')}
             </Text>
 
             <KeyboardAvoidingViewAndroid
@@ -83,13 +83,13 @@ const ContactForm = ({ dispatch }) => {
               {
                 sent ?
                   <View style={styles.thankYouContainer}>
-                    <Text style={styles.thankYou}>{t('thank you for your time!')}</Text>
+                    <Text style={styles.thankYou}>{t('Thank you for your time!')}</Text>
                     <Button type="outline" style={styles.outlineBtn} onPress={resetForm}>
-                      <Text style={styles.outlineBtnText}>{t('send us another message')}</Text>
+                      <Text style={styles.outlineBtnText}>{t('Send us another message')}</Text>
                     </Button>
                   </View> :
                   <Button type="secondary" onPress={sendMessage}>
-                    <Text style={styles.btnText}>{t('send')}</Text>
+                    <Text style={styles.btnText}>{t('Send')}</Text>
                   </Button>
               }
             </View>

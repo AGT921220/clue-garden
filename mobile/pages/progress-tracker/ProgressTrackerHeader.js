@@ -9,11 +9,11 @@ import { translate as t } from '../../intl';
 const ProgressTrackerHeader = ({ level, done, total }) => {
   return (
     <View style={styles.self}>
-      <Text style={styles.title}>{t('progress')}</Text>
-      <Text style={styles.progress}>{t('level')} {level}</Text>
+      <Text style={styles.title}>{t('Progress')}</Text>
+      <Text style={styles.progress}>{t('Level')} {level}</Text>
 
       <View style={styles.row}>
-        <Text style={styles.challenges}>{t('challenges')}</Text>
+        <Text style={styles.challenges}>{t('Challenges')}</Text>
         <Text style={styles.fraction}>{done}/{total} {t('completed')}</Text>
       </View>
 
@@ -72,5 +72,5 @@ ProgressTrackerHeader.propTypes = {
   done: PropTypes.number.isRequired,
   total: PropTypes.number.isRequired,
 };
- 
+
 export default ProgressTrackerHeader;

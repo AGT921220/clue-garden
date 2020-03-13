@@ -13,7 +13,7 @@ import { translate as t } from '../intl';
 
 const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
   const { height, width } = Dimensions.get('window');
-  const rouletteWidth = height < 800 ? height / 2.5 - scale(30) : width - scale(30);
+  const rouletteWidth = height < 700 ? height / 2 - scale(30) : width - scale(30);
 
   React.useEffect(() => {
     if (activeChallenge) {
@@ -43,7 +43,7 @@ const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
             }
           ]}
         >
-          {t('choose your topic for today')}
+          {t('Choose your topic for today')}
         </Text>
         <Roulette
           width={rouletteWidth}
@@ -54,11 +54,9 @@ const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
         <View style={styles.row}>
           <Text style={styles.prompt}>{t('or')}</Text>
           <Button type="primary" style={styles.btn} onPress={chooseOne}>
-            <Text style={styles.btnText}>{t('let us choose one for you')}</Text>
+            <Text style={styles.btnText}>{t('Let us choose one for you')}</Text>
           </Button>
         </View>
-
-        <Text style={styles.promptSmall}>{t('please note: you can only choose one challenge per day')}</Text>
       </SafeAreaView>
     </LinearGradient>
   );

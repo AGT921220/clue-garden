@@ -2,6 +2,7 @@ import React from 'react';
 import { Dimensions, Text, View, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
+import capitalize from 'lodash/capitalize';
 
 import { Colors, Dimen, Fonts } from '../../constants';
 import { translate as t } from '../../intl';
@@ -18,7 +19,7 @@ const ChallengeDetailHeader = ({ style, goBack, topic, done, total, hideBack }) 
 
         <View style={styles.row}>
           <View style={styles.column}>
-            <Text style={styles.topic}>{t(topic)}</Text>
+            <Text style={styles.topic}>{capitalize(t(topic))}</Text>
           </View>
         </View>
 

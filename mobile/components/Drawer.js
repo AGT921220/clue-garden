@@ -44,23 +44,23 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
               <View style={styles.links}>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('About')}>
                   <Image resizeMode="contain" style={styles.icon} source={aboutIcon} />
-                  <Text style={styles.text}>{t('about')}</Text>
+                  <Text style={styles.text}>{t('About')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Home')}>
                   <Image resizeMode="contain" style={styles.icon} source={challengesIcon} />
-                  <Text style={styles.text}>{t('challenges')}</Text>
+                  <Text style={styles.text}>{t('Challenges')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Progress')}>
                   <Image resizeMode="contain" style={styles.icon} source={progressIcon} />
-                  <Text style={styles.text}>{t('my progress')}</Text>
+                  <Text style={styles.text}>{t('My progress')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Faqs')}>
                   <Image resizeMode="contain" style={styles.icon} source={faqsIcon} />
-                  <Text style={styles.text}>{t('faqs')}</Text>
+                  <Text style={styles.text}>{t('Faqs')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Contact')}>
                   <Image resizeMode="contain" style={styles.icon} source={contactIcon} />
-                  <Text style={styles.text}>{t('contact')}</Text>
+                  <Text style={styles.text}>{t('Contact')}</Text>
                 </TouchableOpacity>
               </View>
             </ScrollView>
@@ -75,7 +75,7 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
             >
               <TouchableOpacity style={styles.logoutContainer} onPress={logout}>
                 <Image resizeMode="contain" style={styles.icon} source={logoutIcon} />
-                <Text style={[styles.text, styles.logout]}>{t('log out')}</Text>
+                <Text style={[styles.text, styles.logout]}>{t('Log out')}</Text>
               </TouchableOpacity>
             </LinearGradient>
           </View>

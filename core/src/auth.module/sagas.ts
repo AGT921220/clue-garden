@@ -221,7 +221,7 @@ function* editProfile(): SagaIterator {
 
   while (true) {
     const {
-      payload: { email, password, passwordRepeat, displayName, birthdate: birthDate, ...payload },
+      payload: { email, password, displayName, birthdate: birthDate, ...payload },
     } = yield take(AuthTypes.REQUEST_EDIT_PROFILE);
     try {
       yield put(LoadingCreators.startLoading());
@@ -243,7 +243,7 @@ function* editProfile(): SagaIterator {
       yield call(
         rsf.firestore.updateDocument,
         `users/${user.id}`,
-        { ...payload },
+        { birthdate: birthDate, ...payload },
       );
 
       const birthdate = firebase.firestore.Timestamp.fromDate(birthDate);

@@ -10,6 +10,7 @@ const formDefinition = withFormik({
     email: '',
     gender: '',
     interest: '',
+    birthdate: undefined,
     country: '',
     zipCode: '',
     password: '',
@@ -20,6 +21,8 @@ const formDefinition = withFormik({
       displayName: Yup.string()
         .required(t('Required field')),
       gender: Yup.string()
+        .required(t('Required field')),
+      birthdate: Yup.string()
         .required(t('Required field')),
       country: Yup.string()
         .required(t('Required field')),

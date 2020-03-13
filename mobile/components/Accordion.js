@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { FlatList, StyleSheet } from 'react-native';
+import { FlatList } from 'react-native';
 import { scale } from 'react-native-size-matters';
 
-const Accordion = ({ data, style, renderItem, scrollEnabled, HeaderComponent, FooterComponent }) => {
+const Accordion = ({ data, style, selectionCallback, renderItem, scrollEnabled, HeaderComponent, FooterComponent }) => {
   const [selected, setSelected] = React.useState(-1);
 
   const toggleExpand = React.useCallback(index => () => {
@@ -12,6 +12,7 @@ const Accordion = ({ data, style, renderItem, scrollEnabled, HeaderComponent, Fo
     } else {
       setSelected(index);
     }
+    selectionCallback(index);
   }, [setSelected, selected]);
 
   return (
@@ -37,6 +38,7 @@ Accordion.propTypes = {
   data: PropTypes.arrayOf(PropTypes.any).isRequired,
   renderItem: PropTypes.func.isRequired,
   scrollEnabled: PropTypes.bool,
+  selectionCallback: PropTypes.func,
 };
 
 Accordion.defaultProps = {
@@ -44,6 +46,7 @@ Accordion.defaultProps = {
   HeaderComponent: null,
   FooterComponent: null,
   scrollEnabled: true,
+  selectionCallback: () => {},
 };
 
 export default Accordion;
