@@ -1,16 +1,11 @@
 import React from 'react';
-import { Dimensions, Picker, StyleSheet, TouchableOpacity, Text, Modal, View } from "react-native";
+import { StyleSheet, TouchableOpacity, Text } from "react-native";
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
-import { FontAwesome } from '@expo/vector-icons';
 import moment from 'moment';
 
 import { Colors, Dimen, Fonts } from '../constants';
-import { translate as t } from '../intl';
-import Button from './Button';
-
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const ALERT_WIDTH = SCREEN_WIDTH - (SCREEN_WIDTH / 4);
+import DropdownModal from './DropdownModal';
 
 const TimeInput = ({ style, value, onChangeValue }) => {
   const [visible, setVisible] = React.useState(false);
@@ -31,42 +26,15 @@ const TimeInput = ({ style, value, onChangeValue }) => {
           {moment(`${value}`, 'h').format('ha').toUpperCase()}
         </Text>
       </TouchableOpacity>
-      <Modal
+      <DropdownModal
         visible={visible}
-        animationType="fade"
-        transparent
-        onRequestClose={hide}
-      >
-        <View style={styles.container}>
-          <View style={[styles.iconCircle, { top: 32 }]}>
-            <FontAwesome name="clock-o" size={30} color={Colors.WHITE} />
-          </View>
-
-          <View style={styles.content}>
-            <View style={[styles.iconCircle, { top: -32 }]}>
-              <FontAwesome name="clock-o" size={30} color={Colors.WHITE} />
-            </View>
-
-            <Picker
-              selectedValue={value}
-              onValueChange={onChangeValue}
-              style={{ width: '100%', top: -16 }}
-            >
-              {
-                options.map(op =>
-                  <Picker.Item
-                    label={moment(`${op}`, 'h').format('ha').toUpperCase()}
-                    value={op}
-                  />)
-              }
-            </Picker>
-
-            <Button type="primary" style={styles.btn} onPress={hide}>
-              <Text style={styles.btnText}>{t('done')}</Text>
-            </Button>
-          </View>
-        </View>
-      </Modal>
+        hide={hide}
+        value={value}
+        options={options}
+        onChangeValue={onChangeValue}
+        iconName="clock-o"
+        labelFormatter={(op) => moment(`${op}`, 'h').format('ha').toUpperCase()}
+      />
     </>
   );
 }
@@ -76,47 +44,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: scale(8),
     paddingVertical: scale(8),
   },
-  container: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  content: {
-    flexDirection: 'column',
-    alignItems: 'center',
-    width: ALERT_WIDTH,
-    paddingHorizontal: scale(8),
-    borderRadius: scale(16),
-    backgroundColor: '#EEEEEE',
-  },
-  iconCircle: {
-    height: 64,
-    width: 64,
-    borderRadius: 32,
-    borderWidth: 4,
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: Colors.BTN_PRIMARY,
-    borderColor: '#EEEEEE'
-  },
   text: {
     color: Colors.PRIMARY_TEXT,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
-  },
-  btn: {
-    alignSelf: 'stretch',
-    marginBottom: 8,
-  },
-  btnText: {
-    color: Colors.BTN_PRIMARY_TEXT,
     fontFamily: Fonts.REGULAR,
     fontSize: Dimen.FONT_SIZE_DEFAULT,
   },

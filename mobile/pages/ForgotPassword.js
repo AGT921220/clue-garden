@@ -47,12 +47,12 @@ const ForgotPassword = ({ dispatch }) => {
             style={{ marginBottom: scale(24), marginHorizontal: scale(64) }}
             value={email}
             onChangeText={setEmail}
-            placeholder={t('email')}
+            placeholder={t('Email')}
             keyboardType="email-address"
           />
 
           <Button type="primary" onPress={recover} style={{ marginHorizontal: scale(64) }}>
-            <Text style={styles.btnText}>{t('send recovery email')}</Text>
+            <Text style={styles.btnText}>{t('Send recovery email')}</Text>
           </Button>
         </KeyboardAvoidingView>
       </SafeAreaView>

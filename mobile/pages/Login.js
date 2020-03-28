@@ -80,7 +80,7 @@ const Login = ({ dispatch }) => {
         </KeyboardAvoidingView>
 
         <View style={styles.row}>
-          <Text style={styles.dontHaveAccount}>{t('don\'t have an account?')}</Text>
+          <Text style={styles.dontHaveAccount}>{t('Don\'t have an account?')}</Text>
           <Button type="flat" onPress={signup}>
             <Text style={styles.register}>{t('Register Here')}</Text>
           </Button>

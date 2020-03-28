@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, ImageBackground, Text, Keyboard, SafeAreaView, ScrollView, View, StyleSheet } from 'react-native';
+import { Image, ImageBackground, Text, Keyboard, Dimensions, SafeAreaView, ScrollView, View, StyleSheet } from 'react-native';
 import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
 import { AppError, ErrorCreators, FeedbackCreators, RoutingCreators } from '@clue-garden/core';
@@ -52,11 +52,11 @@ const ChallengeFeedback = ({ dispatch }) => {
               resizeMode="contain"
             />
 
-            <Text style={styles.niceJob}>{t('nice job!')}</Text>
+            <Text style={styles.niceJob}>{t('Nice job!')}</Text>
 
             <View style={styles.reflectContainer}>
-              <Text style={styles.reflectTitle}>{t('reflect on this challenge')}</Text>
-              <Text style={styles.reflectBody}>{t('record any thoughts or feeling related to this experience.')}</Text>
+              <Text style={styles.reflectTitle}>{t('Reflect on this challenge')}</Text>
+              <Text style={styles.reflectBody}>{t('Record any thoughts or feeling related to this experience.')}</Text>
             </View>
 
             <KeyboardAvoidingViewAndroid
@@ -92,13 +92,13 @@ const ChallengeFeedback = ({ dispatch }) => {
                   </Button>
                 </> :
                 <>
-                  <Button type="secondary" onPress={sendFeedback}>
-                    <Text style={styles.btnText}>{t('submit')}</Text>
+                  <Button type="secondary" onPress={sendFeedback} style={styles.button}>
+                    <Text style={styles.btnText}>{t('Submit')}</Text>
                   </Button>
 
                   <View style={styles.row}>
                     <Button type="flat" style={{ paddingHorizontal: 0, marginLeft: scale(4) }} onPress={skip}>
-                      <Text style={styles.altBtnText}>{t('or skip')}</Text>
+                      <Text style={styles.altBtnText}>{t('or Skip')}</Text>
                     </Button>
                   </View>
                 </>
@@ -111,6 +111,10 @@ const ChallengeFeedback = ({ dispatch }) => {
     </ImageBackground>
   );
 }
+
+const { height } = Dimensions.get('window');
+
+const adjustment = height < 700 ? 4 : 0
 
 const styles = StyleSheet.create({
   background: {
@@ -133,7 +137,7 @@ const styles = StyleSheet.create({
   niceJob: {
     color: Colors.WHITE,
     fontFamily: Fonts.BOLD,
-    fontSize: scale(32),
+    fontSize: scale(32 - adjustment),
   },
   reflectContainer: {
     display: 'flex',
@@ -147,17 +151,20 @@ const styles = StyleSheet.create({
   reflectTitle: {
     color: Colors.WHITE,
     fontFamily: Fonts.BOLD,
-    fontSize: scale(28),
+    fontSize: scale(28 - adjustment),
   },
   reflectBody: {
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: Dimen.FONT_SIZE_DEFAULT - adjustment,
+  },
+  button: {
+    paddingVertical: scale(8 - adjustment),
   },
   btnText: {
     color: Colors.DARK_GREEN_TEXT,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: Dimen.FONT_SIZE_DEFAULT - adjustment,
   },
   row: {
     display: 'flex',
@@ -168,7 +175,7 @@ const styles = StyleSheet.create({
   altBtnText: {
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: Dimen.FONT_SIZE_DEFAULT - adjustment,
   },
   outlineBtn: {
     borderColor: Colors.WHITE,

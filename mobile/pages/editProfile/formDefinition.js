@@ -14,13 +14,14 @@ const formDefinition = withFormik({
     country: user.country,
     zipCode: user.zipCode,
     password: '',
-    passwordRepeat: '',
   }),
   validationSchema: () => (
     Yup.object().shape({
       displayName: Yup.string()
         .required(t('Required field')),
       gender: Yup.string()
+        .required(t('Required field')),
+      birthdate: Yup.string()
         .required(t('Required field')),
       country: Yup.string()
         .required(t('Required field')),
@@ -31,14 +32,6 @@ const formDefinition = withFormik({
         .required(t('Required field')),
       interest: Yup.string(),
       password: Yup.string().nullable(),
-      passwordRepeat: Yup.string()
-        .nullable()
-        .when('password', {
-          is: password => !!password,
-          then: Yup.string()
-            .oneOf([Yup.ref('password')], t('Passwords must match'))
-            .required(t('Required field')),
-      })
     })
   ),
   handleSubmit: (values, { props: { dispatch } }) => {

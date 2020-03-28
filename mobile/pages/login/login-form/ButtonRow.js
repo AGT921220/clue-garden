@@ -18,7 +18,7 @@ const ButtonRow = ({ onPressEmail, onPressFacebook, onPressGoogle }) => {
         <Icon name="google" size={scale(28)} color={Colors.BTN_PRIMARY} />
       </Button>
       <Button type="primary" onPress={onPressEmail}>
-        <Text style={styles.loginBtn}>{t('log in')}</Text>
+        <Text style={styles.loginBtn}>{t('Log in')}</Text>
       </Button>
     </View>
   );

@@ -22,7 +22,7 @@ const LoginForm = ({ onPressEmail, onPressFacebook, onPressForgotPassword, onPre
         style={{ marginBottom: scale(24) }}
         value={formValue.email}
         onChangeText={onChange('email')}
-        placeholder={t('email')}
+        placeholder={t('Email')}
         keyboardType="email-address"
       />
 
@@ -31,12 +31,12 @@ const LoginForm = ({ onPressEmail, onPressFacebook, onPressForgotPassword, onPre
         secure
         value={formValue.password}
         onChangeText={onChange('password')}
-        placeholder={t('password')}
+        placeholder={t('Password')}
       />
 
       <View style={styles.row}>
         <Button type="flat" onPress={onPressForgotPassword}>
-          <Text style={styles.forgotPwd}>{t('forgot?')}</Text>
+          <Text style={styles.forgotPwd}>{t('Forgot?')}</Text>
         </Button>
       </View>
 
@@ -78,5 +78,5 @@ LoginForm.propTypes = {
   onPressForgotPassword: PropTypes.func.isRequired,
   onPressGoogle: PropTypes.func.isRequired,
 };
- 
+
 export default LoginForm;

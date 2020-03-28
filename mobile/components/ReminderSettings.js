@@ -10,17 +10,17 @@ import { translate as t } from '../intl';
 const ReminderSettings = ({ style, hideTitle, settings, updateSetting }) => {
   return (
     <View style={style}>
-      {!hideTitle ? <Text style={styles.title}>{t('settings')}</Text> : <></>}
+      {!hideTitle ? <Text style={styles.title}>{t('Settings')}</Text> : <></>}
 
       <View style={styles.row}>
-        <Text style={styles.option}>{t('allow notifications')}</Text>
+        <Text style={styles.option}>{t('Allow notifications')}</Text>
         <Switch value={settings.notifications} onValueChange={updateSetting('notifications')} />
       </View>
 
       {
         settings.notifications ?
           <View style={styles.row}>
-            <Text style={styles.option}>{t('when do you want to get notified?')}</Text>
+            <Text style={styles.option}>{t('When do you want to get notified?')}</Text>
             <TimeInput value={settings.hour} onChangeValue={updateSetting('hour')} />
           </View> :
           null

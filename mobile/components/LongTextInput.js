@@ -1,5 +1,5 @@
 import React from 'react';
-import { ImageBackground, TextInput, StyleSheet } from 'react-native';
+import { ImageBackground, TextInput, StyleSheet, Dimensions } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 
@@ -25,11 +25,16 @@ const LongTextInput = ({ backgroundColor, value, onChangeText, inputAccessoryVie
   );
 }
 
+
+const { height } = Dimensions.get('window');
+
+const adjustment = height < 700 ? 4 : 0
+
 const styles = StyleSheet.create({
   self: {
     marginHorizontal: scale(16),
-    marginTop: scale(8),
-    marginBottom: scale(32),
+    marginTop: scale(8 - adjustment),
+    marginBottom: scale(32 - adjustment),
     paddingHorizontal: scale(16),
     paddingVertical: scale(32),
     display: 'flex',
@@ -58,5 +63,5 @@ LongTextInput.propTypes = {
 LongTextInput.defaultProps = {
   editable: true,
 };
- 
+
 export default LongTextInput;

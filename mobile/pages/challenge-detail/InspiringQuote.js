@@ -2,6 +2,7 @@ import React from 'react';
 import { Image, Text, TouchableOpacity, View, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
+import capitalize from 'lodash/capitalize';
 
 import { translate as t } from '../../intl';
 import { Colors, Dimen, Fonts } from '../../constants';
@@ -20,7 +21,7 @@ const InspiringQuote = ({ item, expanded, toggleFn }) => {
     <>
       <TouchableOpacity style={[styles.title, expanded ? null : styles.greenBorder]} onPress={toggleFn}>
         <Image style={styles.icon} source={logos[item.area]} resizeMode="contain" />
-        <Text style={styles.titleText}>{t(item.area)}</Text>
+        <Text style={styles.titleText}>{capitalize(t(item.area))}</Text>
         <Image resizeMode="contain" style={styles.chevron} source={expanded ? chevronUp : chevronDown} />
       </TouchableOpacity>
       {
