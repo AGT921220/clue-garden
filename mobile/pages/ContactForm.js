@@ -40,62 +40,65 @@ const ContactForm = ({ dispatch }) => {
 
   return (
     <ImageBackground style={styles.background} source={background} resizeMode="cover">
-      <KeyboardAvoidingViewIos behavior="position">
+      <SafeAreaView style={{flex: 1}}>
+        <TopBar invertColors />
         <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
-          <TopBar invertColors />
-          <SafeAreaView style={styles.self}>
-            <Text
-              style={[
-                styles.welcome,
+          <KeyboardAvoidingViewIos behavior="position">
+            <View style={styles.self}>
+              <Text
+                style={[
+                  styles.welcome,
+                  {
+                    marginVertical: height < 600 ?
+                      scale(8) :
+                      scale(32),
+                  }
+                ]}
+              >
+                {t('How can we help you?')}
+              </Text>
+
+              <KeyboardAvoidingViewAndroid
+                behavior="padding"
+                style={{
+                  height: scale(180),
+                  alignSelf: 'stretch',
+                }}
+                contentContainerStyle={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'flex-start',
+                  alignItems: 'stretch',
+                  alignSelf: 'stretch',
+                  height: scale(180),
+                  width: '100%'
+                }}
+              >
+                <LongTextInput
+                  value={message}
+                  onChangeText={setMessage}
+                  editable={!sent}
+                />
+              </KeyboardAvoidingViewAndroid>
+
+              <View style={styles.row}>
                 {
-                  marginVertical: height < 600 ?
-                    scale(8) :
-                    scale(32),
-                }
-              ]}
-            >
-              {t('How can we help you?')}
-            </Text>
-
-            <KeyboardAvoidingViewAndroid
-              behavior="padding"
-              style={{
-                height: scale(180),
-                alignSelf: 'stretch',
-              }}
-              contentContainerStyle={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'flex-start',
-                alignItems: 'stretch',
-                alignSelf: 'stretch',
-                height: scale(180),
-              }}
-            >
-              <LongTextInput
-                value={message}
-                onChangeText={setMessage}
-                editable={!sent}
-              />
-            </KeyboardAvoidingViewAndroid>
-
-            <View style={styles.row}>
-              {
-                sent ?
-                  <View style={styles.thankYouContainer}>
-                    <Text style={styles.thankYou}>{t('Thank you for your time!')}</Text>
-                    <Button type="outline" style={styles.outlineBtn} onPress={resetForm}>
-                      <Text style={styles.outlineBtnText}>{t('Send us another message')}</Text>
+                  sent ?
+                    <View style={styles.thankYouContainer}>
+                      <Text style={styles.thankYou}>{t('Thank you for your time!')}</Text>
+                      <Button type="outline" style={styles.outlineBtn} onPress={resetForm}>
+                        <Text style={styles.outlineBtnText}>{t('Send us another message')}</Text>
+                      </Button>
+                    </View> :
+                    <Button type="secondary" onPress={sendMessage}>
+                      <Text style={styles.btnText}>{t('Send')}</Text>
                     </Button>
-                  </View> :
-                  <Button type="secondary" onPress={sendMessage}>
-                    <Text style={styles.btnText}>{t('Send')}</Text>
-                  </Button>
-              }
+                }
+              </View>
             </View>
-          </SafeAreaView>
+          </KeyboardAvoidingViewIos>
         </ScrollView>
-      </KeyboardAvoidingViewIos>
+      </SafeAreaView>
 
       <InputAccessoryView nativeId={inputAccessoryViewId} onPressDone={hideKeyboard} />
     </ImageBackground>
@@ -108,7 +111,6 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   self: {
-    flex: 1,
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',

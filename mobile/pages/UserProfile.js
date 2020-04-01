@@ -57,7 +57,6 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
 
         <ReminderSettings
           style={{ marginHorizontal: scale(32) }}
-          hideTitle
           settings={settings}
           updateSetting={updateSetting}
         />

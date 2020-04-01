@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { StyleSheet, TouchableOpacity, Text } from "react-native";
 import { scale } from 'react-native-size-matters';
+import { FontAwesome } from '@expo/vector-icons';
 
 import { Colors, Dimen, Fonts } from '../constants';
 import DropdownModal from './DropdownModal';
@@ -24,6 +25,11 @@ const DropdownInput = ({ style, placeholder, value, options, onChangeValue, onBl
         <Text style={styles.text}>
           {value || placeholder}
         </Text>
+        <FontAwesome
+          name="chevron-down"
+          size={16}
+          color="#FFFFFF"
+        />
       </TouchableOpacity>
       <DropdownModal
         visible={visible}
@@ -43,7 +49,11 @@ const styles = StyleSheet.create({
     borderRadius: scale(32),
     paddingHorizontal: scale(16),
     paddingVertical: scale(10),
-    marginBottom: scale(8)
+    marginBottom: scale(8),
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   text: {
     color: Colors.TEXT_INPUT_COLOR,

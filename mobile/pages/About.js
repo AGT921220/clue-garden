@@ -12,7 +12,7 @@ const About = () => {
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
       <ScrollView contentContainerStyle={styles.self}>
-        <Text style={styles.welcome}>{t('About us')}</Text>
+        <Text style={styles.title}>{t('About us')}</Text>
 
         <Text style={styles.paragraph}>{t('We curate the wisdom of the ages to help you navigate life in these modern times. We use an unbiased approach and search for coinciding puzzle pieces from science, spirituality, and society.')}</Text>
         <Text style={styles.paragraph}>{t('Choose a topic that inspires you, look at life through the eyes of great thinkers, and accept the challenge!')}</Text>
@@ -31,10 +31,10 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
   },
-  welcome: {
+  title: {
     alignSelf: 'center',
     color: Colors.PRIMARY_TEXT,
-    fontFamily: Fonts.REGULAR,
+    fontFamily: Fonts.EXTRA_BOLD,
     fontSize: Dimen.FONT_SIZE_DEFAULT,
     marginTop: scale(8),
   },

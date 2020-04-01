@@ -8,6 +8,8 @@ import Drawer from '../components/Drawer';
 import TabNavigator from './TabNavigator';
 import Profile from './ProfileNavigator';
 import ContactForm from '../pages/ContactForm';
+import Terms from '../pages/Terms';
+import Privacy from '../pages/Privacy';
 
 const DEVICE_WIDTH = Dimensions.get('window').width;
 
@@ -17,6 +19,12 @@ export default createDrawerNavigator({
   },
   Contact: {
     screen: ContactForm,
+  },
+  Terms: {
+    screen: Terms,
+  },
+  Privacy: {
+    screen: Privacy,
   },
   Profile: {
     screen: Profile,

@@ -7,11 +7,9 @@ import TimeInput from '../components/TimeInput';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
-const ReminderSettings = ({ style, hideTitle, settings, updateSetting }) => {
+const ReminderSettings = ({ style, settings, updateSetting }) => {
   return (
     <View style={style}>
-      {!hideTitle ? <Text style={styles.title}>{t('Settings')}</Text> : <></>}
-
       <View style={styles.row}>
         <Text style={styles.option}>{t('Allow notifications')}</Text>
         <Switch value={settings.notifications} onValueChange={updateSetting('notifications')} />
@@ -30,14 +28,6 @@ const ReminderSettings = ({ style, hideTitle, settings, updateSetting }) => {
 }
 
 const styles = StyleSheet.create({
-  title: {
-    alignSelf: 'stretch',
-    color: Colors.PRIMARY_TEXT,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
-    textAlign: 'center',
-    marginVertical: scale(8),
-  },
   row: {
     display: 'flex',
     flexDirection: 'row',
@@ -56,7 +46,6 @@ const styles = StyleSheet.create({
 
 ReminderSettings.propTypes = {
   style: PropTypes.oneOfType([PropTypes.object, PropTypes.arrayOf(PropTypes.object)]),
-  hideTitle: PropTypes.bool,
   settings: PropTypes.shape({
     notifications: PropTypes.bool,
     hour: PropTypes.number,
@@ -66,7 +55,6 @@ ReminderSettings.propTypes = {
 
 ReminderSettings.defaultProps = {
   style: {},
-  hideTitle: false,
   updateSetting: () => {},
 };
 

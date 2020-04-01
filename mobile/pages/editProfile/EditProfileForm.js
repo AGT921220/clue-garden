@@ -31,6 +31,7 @@ const EditProfileForm = ({
 
   return (
     <View style={styles.self}>
+      <Text style={styles.title}>Edit Profile</Text>
       <FieldWrapper style={styles.inputError} error={errors.email} touched={touched.email}>
         <Input
           style={styles.input}
@@ -59,7 +60,7 @@ const EditProfileForm = ({
           onChangeValue={onChange('gender')}
           onBlur={onBlur('gender')}
           placeholder={t('Gender')}
-          options={['Male', 'Female']}
+          options={['', 'Male', 'Female']}
         />
       </FieldWrapper>
 
@@ -116,7 +117,7 @@ const EditProfileForm = ({
         />
       </FieldWrapper>
 
-      <Button type="primary" style={{ width: '50%'}} onPress={handleSubmit}>
+      <Button type="primary" style={styles.button} onPress={handleSubmit}>
         <Text style={styles.signupBtn}>{t('Save')}</Text>
       </Button>
     </View>
@@ -133,14 +134,25 @@ const styles = StyleSheet.create({
     marginHorizontal: scale(64),
     paddingBottom: scale(200),
   },
+  title: {
+    color: Colors.PRIMARY_TEXT,
+    fontFamily: Fonts.BOLD,
+    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    marginBottom: scale(24),
+    alignSelf: 'center',
+  },
   input: {
-    marginBottom: scale(24)
+    marginBottom: scale(16)
   },
   inputError: {
     marginTop: scale(-18),
     marginBottom: scale(8),
     paddingLeft: scale(16),
     color: '#FF0000',
+  },
+  button: {
+    width: '50%',
+    marginTop: scale(12),
   },
   signupBtn: {
     color: Colors.BTN_PRIMARY_TEXT,

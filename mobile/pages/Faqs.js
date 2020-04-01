@@ -16,7 +16,7 @@ const Faqs = ({ faqs }) => {
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
       <Accordion
-        HeaderComponent={<Text style={styles.welcome}>{t('FAQ')}</Text>}
+        HeaderComponent={<Text style={styles.title}>{t('FAQs')}</Text>}
         data={faqs}
         renderItem={SingleFaq}
       />
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     width: '90%',
     marginHorizontal: '5%',
   },
-  welcome: {
+  title: {
     color: Colors.LIGHT_GREEN_TEXT,
     fontFamily: Fonts.BOLD,
     fontSize: Dimen.FONT_SIZE_DEFAULT,

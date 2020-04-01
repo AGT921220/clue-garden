@@ -42,71 +42,72 @@ const ChallengeFeedback = ({ dispatch }) => {
 
   return (
     <ImageBackground style={styles.background} source={background} resizeMode="cover">
-      <KeyboardAvoidingViewIos behavior="position">
+      <SafeAreaView style={{flex: 1}}>
+        <TopBar invertColors onlyLogo />
         <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
-          <TopBar invertColors onlyLogo />
-          <SafeAreaView style={styles.self}>
-            <Image
-              style={styles.plusTen}
-              source={plusTen}
-              resizeMode="contain"
-            />
-
-            <Text style={styles.niceJob}>{t('Nice job!')}</Text>
-
-            <View style={styles.reflectContainer}>
-              <Text style={styles.reflectTitle}>{t('Reflect on this challenge')}</Text>
-              <Text style={styles.reflectBody}>{t('Record any thoughts or feeling related to this experience.')}</Text>
-            </View>
-
-            <KeyboardAvoidingViewAndroid
-              behavior="padding"
-              style={{
-                height: scale(180),
-                alignSelf: 'stretch',
-              }}
-              contentContainerStyle={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'flex-start',
-                alignItems: 'stretch',
-                alignSelf: 'stretch',
-                height: scale(180),
-              }}
-            >
-              <LongTextInput
-                value={feedback}
-                onChangeText={setFeedback}
-                editable={!sent}
-                inputAccessoryViewId={inputAccessoryViewId}
+          <KeyboardAvoidingViewIos behavior="position">
+            <View style={styles.self}>
+              <Image
+                style={styles.plusTen}
+                source={plusTen}
+                resizeMode="contain"
               />
-            </KeyboardAvoidingViewAndroid>
 
-            {
-              sent ?
-                <>
-                  <Text style={[styles.reflectTitle, { marginBottom: scale(16) }]}>{t('thanks!')}</Text>
+              <Text style={styles.niceJob}>{t('Nice job!')}</Text>
 
-                  <Button type="outline" style={styles.outlineBtn} onPress={goToProgress}>
-                    <Text style={styles.altBtnText}>{t('view my progress')}</Text>
-                  </Button>
-                </> :
-                <>
-                  <Button type="secondary" onPress={sendFeedback} style={styles.button}>
-                    <Text style={styles.btnText}>{t('Submit')}</Text>
-                  </Button>
+              <View style={styles.reflectContainer}>
+                <Text style={styles.reflectTitle}>{t('Reflect on this challenge')}</Text>
+                <Text style={styles.reflectBody}>{t('Record any thoughts or feeling related to this experience.')}</Text>
+              </View>
 
-                  <View style={styles.row}>
-                    <Button type="flat" style={{ paddingHorizontal: 0, marginLeft: scale(4) }} onPress={skip}>
-                      <Text style={styles.altBtnText}>{t('or Skip')}</Text>
+              <KeyboardAvoidingViewAndroid
+                behavior="padding"
+                style={{
+                  height: scale(180),
+                  alignSelf: 'stretch',
+                }}
+                contentContainerStyle={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'flex-start',
+                  alignItems: 'stretch',
+                  alignSelf: 'stretch',
+                  height: scale(180),
+                }}
+              >
+                <LongTextInput
+                  value={feedback}
+                  onChangeText={setFeedback}
+                  editable={!sent}
+                  inputAccessoryViewId={inputAccessoryViewId}
+                />
+              </KeyboardAvoidingViewAndroid>
+
+              {
+                sent ?
+                  <>
+                    <Text style={[styles.reflectTitle, { marginBottom: scale(16) }]}>{t('thanks!')}</Text>
+
+                    <Button type="outline" style={styles.outlineBtn} onPress={goToProgress}>
+                      <Text style={styles.altBtnText}>{t('view my progress')}</Text>
                     </Button>
-                  </View>
-                </>
-            }
-          </SafeAreaView>
-        </ScrollView>
-      </KeyboardAvoidingViewIos>
+                  </> :
+                  <>
+                    <Button type="secondary" onPress={sendFeedback} style={styles.button}>
+                      <Text style={styles.btnText}>{t('Submit')}</Text>
+                    </Button>
 
+                    <View style={styles.row}>
+                      <Button type="flat" style={{ paddingHorizontal: 0, marginLeft: scale(4) }} onPress={skip}>
+                        <Text style={styles.altBtnText}>{t('or Skip')}</Text>
+                      </Button>
+                    </View>
+                  </>
+              }
+            </View>
+          </KeyboardAvoidingViewIos>
+        </ScrollView>
+      </SafeAreaView>
       <InputAccessoryView nativeId={inputAccessoryViewId} onPressDone={hideKeyboard} />
     </ImageBackground>
   );

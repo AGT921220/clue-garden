@@ -5,6 +5,8 @@ import DateTimePicker from 'react-native-modal-datetime-picker';
 import moment from 'moment';
 import { scale } from 'react-native-size-matters';
 import { Appearance } from 'react-native-appearance';
+import { FontAwesome } from '@expo/vector-icons';
+
 import { Colors, Dimen, Fonts } from '../constants';
 
 const DateTimeInput = ({ style, placeholder, value, onChangeDate, maximumDate, onBlur }) => {
@@ -30,6 +32,11 @@ const DateTimeInput = ({ style, placeholder, value, onChangeDate, maximumDate, o
         <Text style={styles.text}>
           {value ? moment(value).format('YYYY/MM/DD') : placeholder}
         </Text>
+        <FontAwesome
+          name="calendar"
+          size={16}
+          color="#FFFFFF"
+        />
       </TouchableOpacity>
       <DateTimePicker
         date={value}
@@ -50,7 +57,11 @@ const styles = StyleSheet.create({
     borderRadius: scale(32),
     paddingHorizontal: scale(16),
     paddingVertical: scale(10),
-    marginBottom: scale(8)
+    marginBottom: scale(8),
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   text: {
     color: Colors.TEXT_INPUT_COLOR,

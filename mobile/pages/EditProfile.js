@@ -20,8 +20,8 @@ const EditProfile = ({ dispatch, user }) => {
       source={background}
       style={styles.background}
     >
-      <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
-        <SafeAreaView style={styles.self}>
+      <SafeAreaView style={styles.self}>
+        <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
           <KeyboardAvoidingView behavior="padding" contentContainerStyle={styles.topCol}>
             <View style={styles.topBar}>
               <Button type="flat" onPress={goBack}>
@@ -30,8 +30,8 @@ const EditProfile = ({ dispatch, user }) => {
             </View>
             <EditProfileForm user={user} />
           </KeyboardAvoidingView>
-        </SafeAreaView>
-      </ScrollView>
+        </ScrollView>
+      </SafeAreaView>
     </ImageBackground>
   )
 }

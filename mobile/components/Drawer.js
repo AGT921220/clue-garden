@@ -66,6 +66,15 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
             </ScrollView>
           </SafeAreaView>
 
+          <View style={styles.pages}>
+            <TouchableOpacity onPress={navigateTo('Terms')}>
+              <Text style={styles.pagesLink}>Terms & Conditions</Text>
+            </TouchableOpacity>
+            <Text style={styles.separator}>|</Text>
+            <TouchableOpacity onPress={navigateTo('Privacy')}>
+              <Text style={styles.pagesLink}>Privacy Policy</Text>
+            </TouchableOpacity>
+          </View>
           <View style={styles.bottom}>
             <LinearGradient
               colors={[Colors.BTN_PRIMARY, Colors.LIGHT_GREEN_TEXT]}
@@ -118,6 +127,24 @@ const styles = StyleSheet.create({
   exit: {
     width: scale(20),
     height: scale(20),
+  },
+  pages: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    width: '100%',
+    position: 'absolute',
+    paddingLeft: scale(25),
+    bottom: scale(110),
+  },
+  separator: {
+    marginHorizontal: scale(4),
+    fontFamily: Fonts.BOLD,
+    color: Colors.PRIMARY_TEXT,
+  },
+  pagesLink: {
+    fontSize: Dimen.FONT_SIZE_SMALL,
+    color: Colors.PRIMARY_TEXT,
   },
   links: {
     display: 'flex',

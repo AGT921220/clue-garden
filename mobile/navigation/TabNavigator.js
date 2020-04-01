@@ -4,10 +4,6 @@ import { createBottomTabNavigator } from 'react-navigation-tabs';
 
 import { scale } from 'react-native-size-matters';
 
-import homeIcon from '../assets/icons/home-icon.png';
-import aboutIcon from '../assets/icons/about-icon.png';
-import faqsIcon from '../assets/icons/faqs-icon.png';
-import settingsIcon from '../assets/icons/settings-icon.png';
 import { Colors } from '../constants';
 
 import HomeNavigator from './HomeNavigator';
@@ -16,6 +12,7 @@ import Faqs from '../pages/Faqs';
 import ProgressIcon from '../components/ProgressIcon';
 import Settings from '../pages/Settings';
 import About from '../pages/About';
+import BottomTabIcon from '../components/BottomTabIcon';
 
 const TabNavigator = createBottomTabNavigator({
   Home: {
@@ -28,7 +25,7 @@ const TabNavigator = createBottomTabNavigator({
       }
 
       return({
-        tabBarIcon: () => (<Image style={styles.icon} source={homeIcon} />),
+        tabBarIcon: () => (<BottomTabIcon type="home"/>),
         tabBarOptions: {
           showLabel: false,
           borderTopColor: 'transparent',
@@ -47,7 +44,7 @@ const TabNavigator = createBottomTabNavigator({
     screen: About,
     path: 'about',
     navigationOptions: {
-      tabBarIcon: () => (<Image style={styles.icon} source={aboutIcon}  />)
+      tabBarIcon: () => (<BottomTabIcon type="about" />)
     }
   },
   Progress: {
@@ -68,14 +65,14 @@ const TabNavigator = createBottomTabNavigator({
     screen: Faqs,
     path: 'faqs',
     navigationOptions: {
-      tabBarIcon: () => (<Image style={styles.icon} source={faqsIcon}  />)
+      tabBarIcon: () => (<BottomTabIcon type="faqs" />)
     }
   },
   Settings: {
     screen: Settings,
     path: 'settings',
     navigationOptions: {
-      tabBarIcon: () => (<Image style={styles.icon} source={settingsIcon}  />)
+      tabBarIcon: () => (<BottomTabIcon type="settings" />)
     }
   },
 },
@@ -101,8 +98,14 @@ const styles = StyleSheet.create({
     position: 'relative',
     top: scale(15)
   },
+  iconWhite: {
+    height: scale(40),
+    width: scale(40),
+    position: 'relative',
+    top: scale(15)
+  },
   centerIcon: {
-    height: scale(74),
+    height: scale(76),
     width: scale(74),
     position: 'relative',
     top: scale(15)
