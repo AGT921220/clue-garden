@@ -29,7 +29,7 @@ const ChallengeDetail = ({ challenge, dispatch, progress: { done, total }, navig
     } else {
       setOpenAlertModal(true)
     }
-  }, [dispatch, selected, challenge.quotes]);
+  }, [dispatch, selected, challenge]);
 
   const goBack = React.useCallback(() => {
     dispatch(RoutingCreators.goBack());

@@ -65,6 +65,7 @@ const ChallengeFeedback = ({ dispatch }) => {
                 style={{
                   height: scale(180),
                   alignSelf: 'stretch',
+                  marginBottom: scale(24),
                 }}
                 contentContainerStyle={{
                   display: 'flex',
@@ -146,7 +147,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'stretch',
     alignSelf: 'stretch',
-    marginVertical: scale(16),
+    marginVertical: scale(8),
     paddingHorizontal: scale(16),
   },
   reflectTitle: {
@@ -163,7 +164,7 @@ const styles = StyleSheet.create({
     paddingVertical: scale(8 - adjustment),
   },
   btnText: {
-    color: Colors.DARK_GREEN_TEXT,
+    color: Colors.TEXT_BLUE,
     fontFamily: Fonts.REGULAR,
     fontSize: Dimen.FONT_SIZE_DEFAULT - adjustment,
   },

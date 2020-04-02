@@ -14,8 +14,11 @@ const About = () => {
       <ScrollView contentContainerStyle={styles.self}>
         <Text style={styles.title}>{t('About us')}</Text>
 
+        <Text style={styles.paragraph}>{t('Welcome to ClueGarden!')}</Text>
+        <Text style={styles.paragraph}>{t('ClueGarden is a mobile app that helps you find clues for your self-discovery adventure.')}</Text>
         <Text style={styles.paragraph}>{t('We curate the wisdom of the ages to help you navigate life in these modern times. We use an unbiased approach and search for coinciding puzzle pieces from science, spirituality, and society.')}</Text>
         <Text style={styles.paragraph}>{t('Choose a topic that inspires you, look at life through the eyes of great thinkers, and accept the challenge!')}</Text>
+        <Text style={styles.paragraph}>{t('Enjoy! :)')}</Text>
       </ScrollView>
     </LinearGradient>
   );
