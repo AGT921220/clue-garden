@@ -56,7 +56,7 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Faqs')}>
                   <Image resizeMode="contain" style={styles.icon} source={faqsIcon} />
-                  <Text style={styles.text}>{t('Faqs')}</Text>
+                  <Text style={styles.text}>{t('FAQs')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Contact')}>
                   <Image resizeMode="contain" style={styles.icon} source={contactIcon} />
