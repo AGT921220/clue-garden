@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     marginBottom: scale(20),
   },
   cantCompleteAtm: {
-    color: Colors.LIGHT_GREEN_TEXT,
+    color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
     fontSize: moderateScale(14)
   },
