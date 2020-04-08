@@ -48,7 +48,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: scale(16),
-    letterSpacing: '0.5',
     flex: 1,
   },
   greenBorder: {

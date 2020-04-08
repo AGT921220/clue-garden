@@ -8,39 +8,74 @@ import { progressSelectors } from '@clue-garden/core';
 import progressIcon from '../assets/icons/progress-icon.png';
 import progressIconWhite from '../assets/icons/progress-icon-white-t.png';
 
-const ProgressIcon = ({ style, color, height, progress: { done, total }, strokeWidth, width, navigation }) => {
+const WhiteSvg = ({ style, height, progress: { done, total }, strokeWidth, width }) => (
+  <Svg
+    style={style}
+    height={height}
+    width={width}
+    viewBox="0 0 36 36"
+  >
+    <Path
+      style={{
+        style: 1,
+      }}
+      d="M18 2.0845
+      a 15.9155 15.9155 0 0 1 0 31.831
+      a 15.9155 15.9155 0 0 1 0 -31.831"
+      fill="none"
+      stroke={'#FFFFFF'}
+      strokeWidth={strokeWidth}
+      strokeDasharray={[total > 0 ? done / total * 100 : 0, 100]}
+    />
+    <Image
+      x="5%"
+      y="4%"
+      width="89%"
+      height="89%"
+      preserveAspectRatio="xMidYMid meet"
+      href={progressIconWhite}
+    />
+  </Svg>
+)
+
+const ColorSvg = ({ style, color, height, progress: { done, total }, strokeWidth, width }) => (
+  <Svg
+    style={style}
+    height={height}
+    width={width}
+    viewBox="0 0 36 36"
+  >
+    <Path
+      style={{
+        style: 1,
+      }}
+      d="M18 2.0845
+      a 15.9155 15.9155 0 0 1 0 31.831
+      a 15.9155 15.9155 0 0 1 0 -31.831"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeDasharray={[total > 0 ? done / total * 100 : 0, 100]}
+    />
+    <Image
+      x="5%"
+      y="4%"
+      width="89%"
+      height="89%"
+      preserveAspectRatio="xMidYMid meet"
+      href={progressIcon}
+    />
+  </Svg>
+)
+
+const ProgressIcon = ({navigation, ...props}) => {
   const pathAndParams = navigation.router.getPathAndParamsForState(navigation.state) || {}
   const isInChallenge = pathAndParams.path === 'Home/challenge-accepted';
 
-  return (
-    <Svg
-      style={style}
-      height={height}
-      width={width}
-      viewBox="0 0 36 36"
-    >
-      <Path
-        style={{
-          style: 1,
-        }}
-        d="M18 2.0845
-        a 15.9155 15.9155 0 0 1 0 31.831
-        a 15.9155 15.9155 0 0 1 0 -31.831"
-        fill="none"
-        stroke={isInChallenge ? '#FFFFFF' : color}
-        strokeWidth={strokeWidth}
-        strokeDasharray={[total > 0 ? done / total * 100 : 0, 100]}
-      />
-      <Image
-        x="5%"
-        y="4%"
-        width="89%"
-        height="89%"
-        preserveAspectRatio="xMidYMid meet"
-        href={isInChallenge ? progressIconWhite : progressIcon}
-      />
-    </Svg>
-  );
+  if (isInChallenge) {
+    return <WhiteSvg {...props} />
+  }
+  return <ColorSvg {...props} />
 }
 
 ProgressIcon.propTypes = {

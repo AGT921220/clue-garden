@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
 });
 
 ChallengeDetailHeader.propTypes = {
-  style: PropTypes.oneOf([PropTypes.object, PropTypes.arrayOf(PropTypes.object)]),
+  style: PropTypes.oneOfType([PropTypes.object, PropTypes.arrayOf(PropTypes.object)]),
   goBack: PropTypes.func.isRequired,
   topic: PropTypes.string.isRequired,
   done: PropTypes.number.isRequired,
