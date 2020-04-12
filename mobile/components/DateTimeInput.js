@@ -33,7 +33,7 @@ const DateTimeInput = ({ style, placeholder, value, onChangeDate, maximumDate, o
           {value ? moment(value).format('YYYY/MM/DD') : placeholder}
         </Text>
         <FontAwesome
-          name="calendar"
+          name="chevron-down"
           size={16}
           color="#FFFFFF"
         />
@@ -43,7 +43,6 @@ const DateTimeInput = ({ style, placeholder, value, onChangeDate, maximumDate, o
         isVisible={isDateTimePickerVisible}
         onConfirm={handleDatePicked}
         onCancel={hideDateTimePicker}
-        isDarkModeEnabled={Appearance.getColorScheme() === 'dark'}
         maximumDate={maximumDate}
         datePickerModeAndroid="spinner"
       />
@@ -56,7 +55,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.TEXT_INPUT_BG,
     borderRadius: scale(32),
     paddingHorizontal: scale(16),
-    paddingVertical: scale(10),
+    paddingVertical: scale(4),
     marginBottom: scale(8),
     display: 'flex',
     flexDirection: 'row',

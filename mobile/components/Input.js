@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.REGULAR,
     fontSize: Dimen.FONT_SIZE_DEFAULT,
     paddingHorizontal: scale(16),
-    paddingVertical: scale(8),
+    paddingVertical: scale(4),
     marginBottom: scale(8)
   }
 });

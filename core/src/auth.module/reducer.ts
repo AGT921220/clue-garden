@@ -14,7 +14,6 @@ interface SignupPayload {
   firstName: string;
   lastName: string;
   birthdate: Date;
-  interest: string;
   gender: string;
   country: string;
   zipCode: string;

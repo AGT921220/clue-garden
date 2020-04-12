@@ -6,10 +6,10 @@ import { translate as t } from '../../intl';
 
 const formDefinition = withFormik({
   mapPropsToValues: () => ({
-    displayName: '',
+    firstName: '',
+    lastName: '',
     email: '',
     gender: '',
-    interest: '',
     birthdate: undefined,
     country: '',
     zipCode: '',
@@ -18,20 +18,18 @@ const formDefinition = withFormik({
   }),
   validationSchema: () => (
     Yup.object().shape({
-      displayName: Yup.string()
+      firstName: Yup.string()
         .required(t('Required field')),
-      gender: Yup.string()
+      lastName: Yup.string()
         .required(t('Required field')),
-      birthdate: Yup.string()
-        .required(t('Required field')),
+      gender: Yup.string().nullable(),
+      birthdate: Yup.string().nullable(),
       country: Yup.string()
         .required(t('Required field')),
-      zipCode: Yup.string()
-        .required(t('Required field')),
+      zipCode: Yup.string().nullable(),
       email: Yup.string()
         .email(t('Invalid email'))
         .required(t('Required field')),
-      interest: Yup.string(),
       password: Yup.string()
         .required(t('Required field')),
       passwordRepeat: Yup.string()

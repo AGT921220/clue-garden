@@ -11,12 +11,14 @@
   "dependencies": {
     "@mrnkr/entity": "^1.0.0",
     "firebase": "^7.3.0",
+    "lodash": "^4.17.15",
     "redux-saga": "^1.1.1",
     "redux-saga-firebase": "^0.15.0",
     "reduxsauce": "https://github.com/mrnkr/reduxsauce.git#develop",
     "reselect": "^4.0.0"
   },
   "devDependencies": {
+    "@types/lodash": "^4.14.149",
     "tslint": "^5.20.0",
     "tslint-clean-code": "^0.2.10",
     "typescript": "^3.6.4"

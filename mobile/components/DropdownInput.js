@@ -22,7 +22,7 @@ const DropdownInput = ({ style, placeholder, value, options, onChangeValue, onBl
   return (
     <>
       <TouchableOpacity style={[styles.self, style]} onPress={show}>
-        <Text style={styles.text}>
+        <Text style={styles.text} numberOfLines={1} ellipsizeMode="tail">
           {value || placeholder}
         </Text>
         <FontAwesome
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.TEXT_INPUT_BG,
     borderRadius: scale(32),
     paddingHorizontal: scale(16),
-    paddingVertical: scale(10),
+    paddingVertical: scale(4),
     marginBottom: scale(8),
     display: 'flex',
     flexDirection: 'row',

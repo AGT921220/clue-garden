@@ -4,38 +4,60 @@ import { AuthCreators } from '@clue-garden/core';
 
 import { translate as t } from '../../intl';
 
+const getFirstName = (displayName) => {
+  if (displayName.includes('/')) {
+    return displayName.split('/')[0];
+  } else {
+    return displayName.split(' ').slice(0, -1).join(' ')
+  }
+}
+
+const getLastName = (displayName) => {
+  if (displayName.includes('/')) {
+    return displayName.split('/')[1];
+  } else {
+    return displayName.split(' ').slice(-1).join(' ');
+  }
+}
+
 const formDefinition = withFormik({
   mapPropsToValues: ({ user }) => ({
-    displayName: user.displayName,
+    firstName: getFirstName(user.displayName),
+    lastName: getLastName(user.displayName),
     email: user.email,
     gender: user.gender,
-    interest: user.interest,
     birthdate: user.birthdate && user.birthdate.toDate(),
     country: user.country,
     zipCode: user.zipCode,
     password: '',
+    passwordRepeat: '',
   }),
   validationSchema: () => (
     Yup.object().shape({
-      displayName: Yup.string()
+      firstName: Yup.string()
         .required(t('Required field')),
-      gender: Yup.string()
+      lastName: Yup.string()
         .required(t('Required field')),
-      birthdate: Yup.string()
-        .required(t('Required field')),
+      gender: Yup.string().nullable(),
+      birthdate: Yup.string().nullable(),
       country: Yup.string()
         .required(t('Required field')),
-      zipCode: Yup.string()
-        .required(t('Required field')),
+      zipCode: Yup.string().nullable(),
       email: Yup.string()
         .email(t('Invalid email'))
         .required(t('Required field')),
-      interest: Yup.string(),
       password: Yup.string().nullable(),
+      passwordRepeat: Yup.string()
+        .nullable()
+        .when('password', {
+          is: password => !!password,
+          then: Yup.string()
+            .oneOf([Yup.ref('password')], t('Passwords must match'))
+            .required(t('Required field')),
+      })
     })
   ),
   handleSubmit: (values, { props: { dispatch } }) => {
-    debugger
     dispatch(AuthCreators.requestEditProfile(values));
   },
 });

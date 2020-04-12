@@ -8,7 +8,6 @@ type Progress = {
 
 export interface User {
   birthdate?: firestore.Timestamp;
-  interest?: string;
   level: number;
   active?: string;
   progress: Map<Progress>;

@@ -32,7 +32,7 @@ const EditProfileForm = ({
   return (
     <View style={styles.self}>
       <Text style={styles.title}>Edit Profile</Text>
-      <FieldWrapper style={styles.inputError} error={errors.email} touched={touched.email}>
+      <FieldWrapper error={errors.email} touched={touched.email} required>
         <Input
           style={styles.input}
           value={values.email}
@@ -43,28 +43,38 @@ const EditProfileForm = ({
         />
       </FieldWrapper>
 
-      <FieldWrapper style={styles.inputError} error={errors.displayName} touched={touched.displayName}>
+      <FieldWrapper error={errors.firstName} touched={touched.firstName} required>
         <Input
           style={styles.input}
-          value={values.displayName}
-          onChangeText={onChange('displayName')}
-          onBlur={onBlur('displayName')}
+          value={values.firstName}
+          onChangeText={onChange('firstName')}
+          onBlur={onBlur('firstName')}
           placeholder={t('Name')}
         />
       </FieldWrapper>
 
-      <FieldWrapper style={styles.inputError} error={errors.gender} touched={touched.gender}>
+      <FieldWrapper error={errors.lastName} touched={touched.lastName} required>
+        <Input
+          style={styles.input}
+          value={values.lastName}
+          onChangeText={onChange('lastName')}
+          onBlur={onBlur('lastName')}
+          placeholder={t('Last name')}
+        />
+      </FieldWrapper>
+
+      <FieldWrapper error={errors.gender} touched={touched.gender}>
         <DropdownInput
           style={styles.input}
           value={values.gender}
           onChangeValue={onChange('gender')}
           onBlur={onBlur('gender')}
           placeholder={t('Gender')}
-          options={['', 'Male', 'Female']}
+          options={['', 'Male', 'Female', 'Prefer not to say']}
         />
       </FieldWrapper>
 
-      <FieldWrapper style={styles.inputError} error={errors.birthdate} touched={touched.birthdate}>
+      <FieldWrapper error={errors.birthdate} touched={touched.birthdate}>
         <DateTimeInput
           style={styles.input}
           value={values.birthdate}
@@ -75,17 +85,7 @@ const EditProfileForm = ({
         />
       </FieldWrapper>
 
-      <FieldWrapper style={styles.inputError} error={errors.interest} touched={touched.interest}>
-        <Input
-          style={styles.input}
-          value={values.interest}
-          onChangeText={onChange('interest')}
-          onBlur={onBlur('interest')}
-          placeholder={t('Main interest')}
-        />
-      </FieldWrapper>
-
-      <FieldWrapper style={styles.inputError} error={errors.country} touched={touched.country}>
+      <FieldWrapper error={errors.country} touched={touched.country} required>
         <DropdownInput
           style={styles.input}
           value={values.country}
@@ -96,24 +96,35 @@ const EditProfileForm = ({
         />
       </FieldWrapper>
 
-      <FieldWrapper style={styles.inputError} error={errors.zipCode} touched={touched.zipCode}>
+      <FieldWrapper error={errors.zipCode} touched={touched.zipCode}>
         <Input
           style={styles.input}
           value={values.zipCode}
           onChangeText={onChange('zipCode')}
           onBlur={onBlur('zipCode')}
-          placeholder={t('Zip code')}
+          placeholder={t('ZIP Code')}
         />
       </FieldWrapper>
 
-      <FieldWrapper style={styles.inputError} error={errors.password} touched={touched.password}>
+      <FieldWrapper error={errors.password} touched={touched.password}>
         <Input
           style={styles.input}
           secure
           value={values.password}
           onChangeText={onChange('password')}
           onBlur={onBlur('password')}
-          placeholder={t('Reset password')}
+          placeholder={t('Password')}
+        />
+      </FieldWrapper>
+
+      <FieldWrapper error={errors.passwordRepeat} touched={touched.passwordRepeat}>
+        <Input
+          style={styles.input}
+          secure
+          value={values.passwordRepeat}
+          onChangeText={onChange('passwordRepeat')}
+          onBlur={onBlur('passwordRepeat')}
+          placeholder={t('Repeat password')}
         />
       </FieldWrapper>
 
@@ -144,12 +155,6 @@ const styles = StyleSheet.create({
   input: {
     marginBottom: scale(16)
   },
-  inputError: {
-    marginTop: scale(-18),
-    marginBottom: scale(8),
-    paddingLeft: scale(16),
-    color: '#FF0000',
-  },
   button: {
     width: '50%',
     marginTop: scale(12),
@@ -163,23 +168,26 @@ const styles = StyleSheet.create({
 
 EditProfileForm.propTypes = {
   values: PropTypes.shape({
-    displayName: PropTypes.string,
+    firstName: PropTypes.string,
+    lastName: PropTypes.string,
     email: PropTypes.string,
     birthdate: PropTypes.instanceOf(Date),
-    interest: PropTypes.string,
     password: PropTypes.string,
+    passwordRepeat: PropTypes.string,
   }),
   errors: PropTypes.shape({
-    displayName: PropTypes.string,
+    firstName: PropTypes.string,
+    lastName: PropTypes.string,
     email: PropTypes.string,
-    interest: PropTypes.string,
     password: PropTypes.string,
+    passwordRepeat: PropTypes.string,
   }),
   touched: PropTypes.shape({
-    displayName: PropTypes.bool,
+    firstName: PropTypes.bool,
+    lastName: PropTypes.bool,
     email: PropTypes.bool,
-    interest: PropTypes.bool,
     password: PropTypes.bool,
+    passwordRepeat: PropTypes.bool,
   }),
   setFieldValue: PropTypes.func,
   setFieldTouched: PropTypes.func,

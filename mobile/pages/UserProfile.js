@@ -29,7 +29,7 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar hideLogo hideUserIcon />
       <ScrollView contentContainerStyle={styles.self}>
-        <Text style={styles.displayName}>{user.displayName}</Text>
+        <Text style={styles.displayName}>{user.displayName && user.displayName.replace('/', ' ')}</Text>
         <Text style={styles.email}>{user.email}</Text>
 
         <View style={styles.box}>

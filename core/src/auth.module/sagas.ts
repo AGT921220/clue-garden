@@ -1,4 +1,5 @@
 import * as firebase from 'firebase';
+import pickBy from 'lodash/pickBy';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
 import { call, delay, getContext, put, select, take } from 'redux-saga/effects';
@@ -185,25 +186,23 @@ function* signup(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
 
   while (true) {
-    const { payload: { email, password, ...payload } } = yield take(AuthTypes.REQUEST_SIGNUP);
+    const { payload: { email, password, passwordRepeat, ...payload } } = yield take(AuthTypes.REQUEST_SIGNUP);
     try {
       yield put(LoadingCreators.startLoading());
       const { user }: { user: firebase.User } = yield call(rsf.auth.createUserWithEmailAndPassword, email, password);
-      yield call([user, user.updateProfile], { displayName: payload.displayName });
-
+      yield call([user, user.updateProfile], { displayName: `${payload.firstName}/${payload.lastName}`.trim() });
       yield call(
         rsf.firestore.setDocument,
         `users/${user.uid}`,
-        {
+        pickBy({
           birthdate: payload.birthdate,
-          interest: payload.interest,
           gender: payload.gender,
           country: payload.country,
           zipCode: payload.zipCode,
           level: 1,
           progress: {},
           settings: { notifications: false },
-        },
+        }),
         {},
       );
 
@@ -221,7 +220,7 @@ function* editProfile(): SagaIterator {
 
   while (true) {
     const {
-      payload: { email, password, displayName, birthdate: birthDate, ...payload },
+      payload: { email, password, passwordRepeat, firstName, lastName, birthdate: birthDate, ...payload },
     } = yield take(AuthTypes.REQUEST_EDIT_PROFILE);
     try {
       yield put(LoadingCreators.startLoading());
@@ -231,6 +230,8 @@ function* editProfile(): SagaIterator {
       if (user.email !== email) {
         yield call(rsf.auth.updateEmail, email);
       }
+
+      const displayName = `${firstName}/${lastName}`.trim();
 
       if (user.displayName !== displayName) {
         yield call(rsf.auth.updateProfile, { displayName });
@@ -243,10 +244,10 @@ function* editProfile(): SagaIterator {
       yield call(
         rsf.firestore.updateDocument,
         `users/${user.id}`,
-        { birthdate: birthDate, ...payload },
+        pickBy({ birthdate: birthDate || firebase.firestore.FieldValue.delete(), ...payload }, (v) => v !== undefined),
       );
 
-      const birthdate = firebase.firestore.Timestamp.fromDate(birthDate);
+      const birthdate = birthDate && firebase.firestore.Timestamp.fromDate(birthDate);
 
       yield put(AuthCreators.syncUser({
         ...user,
