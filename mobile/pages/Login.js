@@ -19,17 +19,19 @@ const Login = ({ dispatch }) => {
     dispatch(AuthCreators.requestAuthEmailPassword(val));
   }, [dispatch]);
 
-  const loginWithFacebook = React.useCallback(() => {
-    Facebook
-      .logInWithReadPermissionsAsync(env.facebookAppId, { permissions: ['public_profile', 'email'] })
-      .then(({ type, token }) => {
-        if (type === 'success') {
-          dispatch(AuthCreators.requestAuthFacebook({ token: [token] }));
-        }
-      })
-      .catch(() => {
-        dispatch(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
-      });
+  const loginWithFacebook = React.useCallback(async () => {
+    try {
+      await Facebook.initializeAsync(env.facebookAppId)
+      const { type, token } = await Facebook.logInWithReadPermissionsAsync(env.facebookAppId, { permissions: ['public_profile', 'email'] })
+      if (type === 'success') {
+        dispatch(AuthCreators.requestAuthFacebook({ token: [token] }));
+      } else {
+        dispatch(ErrorCreators.error(new AppError('Oops... Somethinggg went wrong!')));
+      }
+    } catch (e) {
+      console.log({e})
+      dispatch(ErrorCreators.error(new AppError('Oops... Somethinggg went wrong!')));
+    }
   }, [dispatch]);
 
   const loginWithGoogle = React.useCallback(() => {
