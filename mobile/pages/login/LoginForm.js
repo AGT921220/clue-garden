@@ -4,35 +4,55 @@ import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 
 import { translate as t } from '../../intl';
+import FieldWrapper from '../../components/FieldWrapper';
 import Button from '../../components/Button';
 import ButtonRow from './login-form/ButtonRow';
 import Input from '../../components/Input';
 import { Colors, Fonts } from '../../constants';
+import formDefinition from './formDefinition';
 
-const LoginForm = ({ onPressEmail, onPressFacebook, onPressForgotPassword, onPressGoogle }) => {
-  const [formValue, setFormValue] = React.useState({ email: '', password: '' });
+const LoginForm = ({
+  values,
+  errors,
+  touched,
+  setFieldValue,
+  setFieldTouched,
+  handleSubmit,
+  onPressFacebook,
+  onPressForgotPassword,
+  onPressGoogle
+}) => {
 
-  const onChange = React.useCallback(key => text => {
-    setFormValue({ ...formValue, [key]: text });
-  }, [formValue, setFormValue]);
+  const onChange = React.useCallback(key => value => {
+    setFieldValue(key, value);
+  }, [setFieldValue]);
+
+  const onBlur = React.useCallback(key => () => {
+    setFieldTouched(key, true);
+  }, [setFieldTouched]);
 
   return (
     <View style={styles.self}>
-      <Input
-        style={{ marginBottom: scale(24) }}
-        value={formValue.email}
-        onChangeText={onChange('email')}
-        placeholder={t('Email')}
-        keyboardType="email-address"
-      />
+      <FieldWrapper error={errors.email} touched={touched.email} required>
+        <Input
+          value={values.email}
+          onChangeText={onChange('email')}
+          onBlurText={onBlur('email')}
+          placeholder={t('Email')}
+          keyboardType="email-address"
+        />
+      </FieldWrapper>
 
-      <Input
-        style={{ marginBottom: 0 }}
-        secure
-        value={formValue.password}
-        onChangeText={onChange('password')}
-        placeholder={t('Password')}
-      />
+      <FieldWrapper error={errors.password} touched={touched.password} required>
+        <Input
+          style={{ marginBottom: 0 }}
+          secure
+          value={values.password}
+          onChangeText={onChange('password')}
+          onBlurText={onBlur('password')}
+          placeholder={t('Password')}
+        />
+      </FieldWrapper>
 
       <View style={styles.row}>
         <Button type="flat" onPress={onPressForgotPassword}>
@@ -41,7 +61,7 @@ const LoginForm = ({ onPressEmail, onPressFacebook, onPressForgotPassword, onPre
       </View>
 
       <ButtonRow
-        onPressEmail={() => onPressEmail(formValue)}
+        onPressEmail={handleSubmit}
         onPressFacebook={onPressFacebook}
         onPressGoogle={onPressGoogle}
       />
@@ -79,4 +99,4 @@ LoginForm.propTypes = {
   onPressGoogle: PropTypes.func.isRequired,
 };
 
-export default LoginForm;
+export default formDefinition(LoginForm);

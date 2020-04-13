@@ -7,7 +7,7 @@ const FieldWrapper = ({ children, error, touched, required }) => {
   const showAsterisk = showError || required;
   return (
     <View style={{ position: 'relative' }}>
-      <FontAwesome
+      {showAsterisk && <FontAwesome
         name="asterisk"
         size={12}
         color={showError ? "#E3352E" : '#A9C375'}
@@ -15,9 +15,8 @@ const FieldWrapper = ({ children, error, touched, required }) => {
           position: 'absolute',
           left: -20,
           top: 14,
-          display: showAsterisk ? 'flex' : 'none'
         }}
-      />
+      />}
       {children}
     </View>
   );
