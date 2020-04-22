@@ -12,7 +12,7 @@ import appLogoInverted from '../assets/logo-inverted.png';
 import UserIcon from './top-bar/UserIcon';
 import { Colors } from '../constants';
 
-const TopBar = ({ invertColors, hideLogo, hideUserIcon, level, navigation, onlyLogo, dispatch }) => {
+const TopBar = ({ invertColors, hideLogo, hideUserIcon, level, navigation, onlyLogo, dispatch, withoutHomeRedirect }) => {
   const openHamburger = React.useCallback(() => {
     navigation.openDrawer();
   }, [navigation]);
@@ -20,6 +20,11 @@ const TopBar = ({ invertColors, hideLogo, hideUserIcon, level, navigation, onlyL
   const goToProfile = React.useCallback(() => {
     dispatch(RoutingCreators.navigate({ route: 'Profile' }));
   }, [dispatch]);
+
+  const goToHome = React.useCallback(() => {
+    if (withoutHomeRedirect) return;
+    dispatch(RoutingCreators.navigate({ route: 'Home' }));
+  }, [dispatch, withoutHomeRedirect]);
 
   return (
     <SafeAreaView style={styles.self}>
@@ -40,11 +45,16 @@ const TopBar = ({ invertColors, hideLogo, hideUserIcon, level, navigation, onlyL
           resizeMode="contain"
         />
       </TouchableOpacity>
-      <Image
-        style={[styles.appLogo, hideLogo ? { opacity: 0, height: 0 } : {}]}
+      <TouchableOpacity
+        style={[styles.appLogoWrapper, hideLogo ? { opacity: 0, height: 0 } : {}]}
+        onPress={goToHome}
+      >
+        <Image
+        style={styles.appLogo}
         source={invertColors ? appLogoInverted : appLogoH}
-        resizeMode="contain"
-      />
+          resizeMode="contain"
+        />
+      </TouchableOpacity>
       <TouchableOpacity style={onlyLogo || hideUserIcon ? { opacity: 0 } : null}>
         <UserIcon
           level={level}
@@ -72,10 +82,13 @@ const styles = StyleSheet.create({
     width: scale(20),
     marginLeft: scale(24)
   },
+  appLogoWrapper: {
+    width: '50%',
+    marginTop: scale(10),
+  },
   appLogo: {
     height: scale(64),
-    width: '50%',
-    marginTop: scale(10)
+    width: '100%',
   },
 });
 
@@ -85,12 +98,14 @@ TopBar.propTypes = {
   hideUserIcon: PropTypes.bool,
   level: PropTypes.number,
   navigation: PropTypes.object.isRequired,
+  withoutHomeRedirect: PropTypes.bool,
 };
 
 TopBar.defaultProps = {
   invertColors: false,
   hideLogo: false,
   hideUserIcon: false,
+  withoutHomeRedirect: false,
 };
 
 const mapStateToProps = state => ({

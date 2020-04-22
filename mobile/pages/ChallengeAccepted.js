@@ -38,7 +38,7 @@ const ChallengeAccepted = ({ challenge, changedCurrentChallengeAt, dispatch }) =
   return (
     <>
       <LinearGradient colors={[Colors.BG_BLUE, Colors.BG_LIGHT_BLUE]}>
-        <TopBar invertColors />
+        <TopBar withoutHomeRedirect invertColors />
         <ScrollView contentContainerStyle={styles.self} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
           <View style={styles.info}>
             <Text style={styles.title}>{capitalize(t(challenge.topic))}</Text>
