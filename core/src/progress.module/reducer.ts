@@ -18,6 +18,7 @@ interface ActionTypes {
   UPDATE_PROGRESS: string;
   UPDATE_PROGRESS_SUCCESS: string;
   SET_CHANGED_CURRENT_CHALLENGE_AT: string;
+  START_OVER: string;
 }
 
 interface ActionCreators {
@@ -27,6 +28,7 @@ interface ActionCreators {
   updateProgress: (payload: UpdateProgressPayload) => AppAction<UpdateProgressPayload>;
   updateProgressSuccess: () => AppAction;
   setChangedCurrentChallengeAt: (payload: { timestamp: firebase.firestore.Timestamp}) => AppAction;
+  startOver: () => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -36,6 +38,7 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   updateProgress: ['payload'],
   updateProgressSuccess: [],
   setChangedCurrentChallengeAt: ['payload'],
+  startOver: [],
 });
 
 export interface ProgressState {

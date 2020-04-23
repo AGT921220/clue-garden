@@ -12,7 +12,7 @@ import { sagas as feedbackSagas } from './feedback.module';
 import { reducer as level } from './level.module';
 import { reducer as loading } from './loading.module';
 import { reducer as notifications, sagas as notificationsSagas } from './notifications.module';
-import { reducer as progress } from './progress.module';
+import { reducer as progress, sagas as progressSagas } from './progress.module';
 import { sagas as routingSagas } from './routing.module';
 import { reducer as settings, sagas as settingsSagas } from './settings.module';
 import { reducer as topics } from './topics.module';
@@ -58,5 +58,6 @@ export function* rootSaga(): SagaIterator {
     ...forkList(notificationsSagas),
     ...forkList(routingSagas),
     ...forkList(settingsSagas),
+    ...forkList(progressSagas),
   ]);
 }

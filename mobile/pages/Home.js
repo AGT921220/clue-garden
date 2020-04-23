@@ -3,8 +3,10 @@ import { Dimensions, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
-import { RoutingCreators, topicsSelectors, challengesSelectors, progressSelectors } from '@clue-garden/core';
+import { ProgressCreators, RoutingCreators, topicsSelectors, challengesSelectors, progressSelectors } from '@clue-garden/core';
 
+import AlertModal from '../components/AlertModal';
+import DecisionModal from '../components/DecisionModal';
 import Roulette from './home/Roulette';
 import TopBar from '../components/TopBar';
 import Button from '../components/Button';
@@ -12,6 +14,9 @@ import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
 const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
+  const [openAlertModal, setOpenAlertModal] = React.useState(false);
+  const [openDecisionModal, setOpenDecisionModal] = React.useState(false);
+  const [openStartOverModal, setOpenStartOverModal] = React.useState(false);
   const { height, width } = Dimensions.get('window');
   const rouletteWidth = height < 700 ? height / 2 - scale(30) : width - scale(30);
 
@@ -21,48 +26,99 @@ const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
     }
   }, [])
 
+  const availableTopics = React.useMemo(() => progressPerTopic.filter(progress => progress.done < progress.total).map(progress => progress.name), [progressPerTopic]);
+
   const goToChallenge = React.useCallback(topic => {
-    dispatch(RoutingCreators.navigate({ route: 'ChallengeDetail', params: { topic } }));
-  }, [dispatch]);
+    if (availableTopics.length === 0) {
+      return setOpenDecisionModal(true);
+    }
+    if (availableTopics.includes(topic)) {
+      dispatch(RoutingCreators.navigate({ route: 'ChallengeDetail', params: { topic } }));
+    } else {
+      setOpenAlertModal(true);
+    }
+  }, [availableTopics]);
 
   const chooseOne = React.useCallback(() => {
-    const idx = Math.trunc(Math.random() * (topics.length - 1));
-    const topic = topics[idx];
-    dispatch(RoutingCreators.navigate({ route: 'ChallengeDetail', params: { topic } }));
-  }, [topics, dispatch]);
+    const idx = Math.trunc(Math.random() * (availableTopics.length - 1));
+    const topic = availableTopics[idx];
+    goToChallenge(topic);
+  }, [availableTopics, dispatch]);
+
+  const askForStartOver = React.useCallback(() => {
+    setOpenDecisionModal(false);
+    setOpenStartOverModal(true);
+  }, [])
+
+  const startOver = React.useCallback(() => {
+    setOpenStartOverModal(false);
+    dispatch(ProgressCreators.startOver());
+  }, [])
+
+  const goToJournal = React.useCallback(() => {
+    setOpenDecisionModal(false);
+    dispatch(RoutingCreators.navigate({ route: 'Journal' }));
+  }, [])
 
   return (
-    <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
-      <TopBar />
-      <SafeAreaView style={styles.self}>
-        <Text
-          style={[
-            styles.prompt,
-            {
-              marginBottom: scale(8),
-            }
-          ]}
-        >
-          {t('Choose your topic for today')}
-        </Text>
-        <Roulette
-          width={rouletteWidth}
-          items={topics}
-          onPress={goToChallenge}
-          progressPerTopic={progressPerTopic}
-        />
-        <View style={styles.row}>
-          <Text style={styles.prompt}>{t('or')}</Text>
-          <Button type="primary" style={styles.btn} onPress={chooseOne}>
-            <Text style={styles.btnText}>{t('Let us choose one for you')}</Text>
-          </Button>
-        </View>
-      </SafeAreaView>
-    </LinearGradient>
+    <>
+      <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
+        <TopBar />
+        <SafeAreaView style={styles.self}>
+          <Text
+            style={[
+              styles.prompt,
+              {
+                marginBottom: scale(8),
+              }
+            ]}
+          >
+            {t('Choose your topic for today')}
+          </Text>
+          <Roulette
+            width={rouletteWidth}
+            items={topics}
+            onPress={goToChallenge}
+            progressPerTopic={progressPerTopic}
+          />
+          <View style={styles.row}>
+            <Text style={styles.prompt}>{t('or')}</Text>
+            <Button type="primary" style={styles.btn} onPress={chooseOne}>
+              <Text style={styles.btnText}>{t('Let us choose one for you')}</Text>
+            </Button>
+          </View>
+        </SafeAreaView>
+      </LinearGradient>
+      <AlertModal
+        open={openAlertModal}
+        title={t('Category complete')}
+        subtitle={t('You\'ve already completed all the challenges in this category.')}
+        okLabel={t('Continue')}
+        close={() => setOpenAlertModal(false)}
+      />
+      <DecisionModal
+        open={openDecisionModal}
+        title={t('All levels complete')}
+        subtitle={t('Please choose an option below:')}
+        buttonsArray={[
+          { type: 'primary', onPress: askForStartOver, label: 'Start over' },
+          { type: 'primary', onPress: goToJournal, label: 'View journal' },
+        ]}
+        cancelLabel={t('Close window')}
+        onCancel={() => setOpenDecisionModal(false)}
+      />
+      <DecisionModal
+        open={openStartOverModal}
+        title={t('Please note,')}
+        subtitle={t('Your level will be reset back to 1 and the adventure will begin again.')}
+        okLabel={t('Yes, let\'s do this!')}
+        onAccept={startOver}
+        cancelLabel={t('No, I\'ll do it later')}
+        onCancel={() => setOpenStartOverModal(false)}
+      />
+    </>
   );
 }
-
-const DEVICE_HEIGHT = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
   background: {

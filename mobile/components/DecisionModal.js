@@ -6,7 +6,7 @@ import { FontAwesome } from '@expo/vector-icons';
 import Button from './Button';
 import { Colors, Dimen, Fonts } from '../constants';
 
-const DecisionModal = ({ open, title, subtitle, okLabel, cancelLabel, onAccept, onCancel }) => {
+const DecisionModal = ({ open, title, subtitle, okLabel, cancelLabel, onAccept, onCancel, buttonsArray }) => {
   return <FancyAlert
     style={styles.alert}
     icon={
@@ -25,9 +25,19 @@ const DecisionModal = ({ open, title, subtitle, okLabel, cancelLabel, onAccept, 
       <Text style={styles.titleText}>{title}</Text>
       <Text style={styles.subtitleText}>{subtitle}</Text>
 
-      <Button type="primary" style={styles.btn} onPress={onAccept}>
-        <Text style={styles.btnText}>{okLabel}</Text>
-      </Button>
+      {
+        buttonsArray
+        ? buttonsArray.map(button => (
+          <Button type={button.type} style={styles.btn} onPress={button.onPress}>
+            <Text style={styles.btnText}>{button.label}</Text>
+          </Button>
+        ))
+        : (
+          <Button type="primary" style={styles.btn} onPress={onAccept}>
+            <Text style={styles.btnText}>{okLabel}</Text>
+          </Button>
+        )
+      }
 
       <Button type="primary" style={styles.cancelBtn} onPress={onCancel}>
         <Text style={styles.btnCancelText}>{cancelLabel}</Text>
