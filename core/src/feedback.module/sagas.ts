@@ -3,6 +3,9 @@ import ReduxSagaFirebase from 'redux-saga-firebase';
 import { call, getContext, put, race, select, take } from 'redux-saga/effects';
 
 import { selectors as authSelectors } from '../auth.module';
+import { selectors as challengesSelectors } from '../challenges.module';
+import { AppError, Creators as ErrorCreators } from '../error.module';
+import { Challenge } from '../models/Challenge';
 import { User } from '../models/User';
 import { Creators as RoutingCreators } from '../routing.module';
 import { Types as FeedbackTypes } from './reducer';
@@ -15,7 +18,8 @@ function* sendFeedback(): SagaIterator {
   while (true) {
     const { payload: { id } } = yield take(FeedbackTypes.PREPARE_FEEDBACK);
     const user: User = yield select(authSelectors.selectActiveUser);
-
+    const challenge: Challenge = yield select(challengesSelectors.makeSelectChallenge(id));
+    const { level, topic } = challenge;
     const { send, cancel } = yield race({
       send: take(FeedbackTypes.SEND_FEEDBACK),
       cancel: take(FeedbackTypes.CANCEL_FEEDBACK),
@@ -27,12 +31,22 @@ function* sendFeedback(): SagaIterator {
     }
 
     const { body } = send.payload;
-
-    yield call(
-      rsf.firestore.addDocument,
-      `challenges/${id}/feedback`,
-      { authorId: user.id, body },
-    );
+    try {
+      yield call(
+        rsf.firestore.addDocument,
+        `journal/${user.id}/entries`,
+        {
+          authorId: user.id,
+          body,
+          level,
+          topic,
+          challengeId: id,
+          date: new Date(),
+        },
+      );
+    } catch {
+      yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+    }
   }
 }
 

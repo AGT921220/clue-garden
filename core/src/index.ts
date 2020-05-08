@@ -9,6 +9,7 @@ import { sagas as contactSagas } from './contact.module';
 import { reducer as error } from './error.module';
 import { reducer as faqs } from './faqs.module';
 import { sagas as feedbackSagas } from './feedback.module';
+import { reducer as journal, sagas as journalSagas } from './journal.module';
 import { reducer as level } from './level.module';
 import { reducer as loading } from './loading.module';
 import { reducer as notifications, sagas as notificationsSagas } from './notifications.module';
@@ -24,6 +25,7 @@ export { Creators as ContactCreators } from './contact.module';
 export { AppError, Creators as ErrorCreators, selectors as errorSelectors } from './error.module';
 export { selectors as faqsSelectors } from './faqs.module';
 export { Creators as FeedbackCreators } from './feedback.module';
+export { Creators as JournalCreators, selectors as journalSelectors } from './journal.module';
 export { selectors as levelSelectors } from './level.module';
 export { Creators as LoadingCreators, selectors as loadingSelectors } from './loading.module';
 export { Creators as ProgressCreators, selectors as progressSelectors } from './progress.module';
@@ -40,6 +42,7 @@ export const rootReducer = combineReducers({
   challenges: resettable(challenges),
   error,
   faqs,
+  journal,
   level,
   loading,
   notifications: resettable(notifications),
@@ -55,6 +58,7 @@ export function* rootSaga(): SagaIterator {
     ...forkList(challengeSagas),
     ...forkList(contactSagas),
     ...forkList(feedbackSagas),
+    ...forkList(journalSagas),
     ...forkList(notificationsSagas),
     ...forkList(routingSagas),
     ...forkList(settingsSagas),

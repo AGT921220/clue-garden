@@ -18,6 +18,10 @@ export const selectors = {
     (state: AppState) => state.challenges,
     ({ challenges = [], active }) => challenges.find(c => c.id === active),
   ),
+  makeSelectChallenge: (challengeId: string) => createSelector(
+    (state: AppState) => state.challenges,
+    ({ challenges = [] }) => challenges.find(c => c.id === challengeId),
+  ),
   selectLevel: createSelector(
     (state: AppState) => state.challenges,
     ({ level = -1 }) => level,

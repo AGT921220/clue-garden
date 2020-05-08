@@ -12,8 +12,8 @@ import { Colors, Dimen, Fonts } from '../constants';
 
 import exitIcon from '../assets/icons/drawer/times.png';
 import aboutIcon from '../assets/icons/drawer/about-icon.png';
-import challengesIcon from '../assets/icons/drawer/challenges-icon.png';
 import progressIcon from '../assets/icons/drawer/progress-icon.png';
+import journalIcon from '../assets/icons/drawer/journal-icon.png';
 import faqsIcon from '../assets/icons/drawer/faqs-icon.png';
 import contactIcon from '../assets/icons/drawer/contact-icon.png';
 import logoutIcon from '../assets/icons/drawer/logout-icon.png';
@@ -46,13 +46,13 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
                   <Image resizeMode="contain" style={styles.icon} source={aboutIcon} />
                   <Text style={styles.text}>{t('About')}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.item} onPress={navigateTo('Home')}>
-                  <Image resizeMode="contain" style={styles.icon} source={challengesIcon} />
-                  <Text style={styles.text}>{t('Challenges')}</Text>
-                </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Progress')}>
                   <Image resizeMode="contain" style={styles.icon} source={progressIcon} />
                   <Text style={styles.text}>{t('My progress')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.item} onPress={navigateTo('Journal')}>
+                  <Image resizeMode="contain" style={styles.icon} source={journalIcon} />
+                  <Text style={styles.text}>{t('My journal')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Faqs')}>
                   <Image resizeMode="contain" style={styles.icon} source={faqsIcon} />

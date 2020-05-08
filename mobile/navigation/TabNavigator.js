@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { createBottomTabNavigator } from 'react-navigation-tabs';
 
 import { scale } from 'react-native-size-matters';
@@ -7,7 +7,7 @@ import { scale } from 'react-native-size-matters';
 import { Colors } from '../constants';
 
 import HomeNavigator from './HomeNavigator';
-import ProgressTracker from '../pages/ProgressTracker';
+import ProgressNavigator from './ProgressNavigator';
 import Faqs from '../pages/Faqs';
 import ProgressIcon from '../components/ProgressIcon';
 import Settings from '../pages/Settings';
@@ -48,7 +48,7 @@ const TabNavigator = createBottomTabNavigator({
     }
   },
   Progress: {
-    screen: ProgressTracker,
+    screen: ProgressNavigator,
     path: 'progress',
     navigationOptions: {
       tabBarIcon: () =>
