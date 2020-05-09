@@ -3,7 +3,7 @@ import { Dimensions, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
-import { ProgressCreators, RoutingCreators, topicsSelectors, challengesSelectors, progressSelectors } from '@clue-garden/core';
+import { ProgressCreators, RoutingCreators, topicsSelectors, challengesSelectors, progressSelectors, authSelectors } from '@clue-garden/core';
 
 import AlertModal from '../components/AlertModal';
 import DecisionModal from '../components/DecisionModal';
@@ -13,7 +13,7 @@ import Button from '../components/Button';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
-const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
+const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic }) => {
   const [openAlertModal, setOpenAlertModal] = React.useState(false);
   const [openDecisionModal, setOpenDecisionModal] = React.useState(false);
   const [openStartOverModal, setOpenStartOverModal] = React.useState(false);
@@ -21,10 +21,12 @@ const Home = ({ dispatch, topics, activeChallenge, progressPerTopic }) => {
   const rouletteWidth = height < 700 ? height / 2 - scale(30) : width - scale(30);
 
   React.useEffect(() => {
-    if (activeChallenge) {
+    if (!activeUser.completedTutorial) {
+      dispatch(RoutingCreators.navigate({ route: 'Tutorial' }));
+    } else if (activeChallenge) {
       dispatch(RoutingCreators.resetStack({ route: 'Challenge' }));
     }
-  }, [])
+  }, []);
 
   const availableTopics = React.useMemo(() => progressPerTopic.filter(progress => progress.done < progress.total).map(progress => progress.name), [progressPerTopic]);
 
@@ -160,6 +162,7 @@ const styles = StyleSheet.create({
 });
 
 const mapStateToProps = state => ({
+  activeUser: authSelectors.selectActiveUser(state),
   progressPerTopic: progressSelectors.selectProgressPerTopic(state),
   topics: topicsSelectors.selectTopics(state),
   activeChallenge: challengesSelectors.selectActiveChallenge(state),

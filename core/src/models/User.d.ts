@@ -6,4 +6,5 @@ export interface User {
   birthdate?: firebase.firestore.Timestamp;
   country: string;
   zipCode: string;
+  completedTutorial: boolean;
 }

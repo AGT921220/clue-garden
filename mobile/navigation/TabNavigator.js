@@ -10,7 +10,7 @@ import HomeNavigator from './HomeNavigator';
 import ProgressNavigator from './ProgressNavigator';
 import Faqs from '../pages/Faqs';
 import ProgressIcon from '../components/ProgressIcon';
-import Tutorial from '../pages/Tutorial';
+import TutorialNavigator from './TutorialNavigator';
 import About from '../pages/About';
 import BottomTabIcon from '../components/BottomTabIcon';
 
@@ -70,7 +70,7 @@ const TabNavigator = createBottomTabNavigator({
     }
   },
   Tutorial: {
-    screen: Tutorial,
+    screen: TutorialNavigator,
     path: 'tutorial',
     navigationOptions: {
       tabBarIcon: () => (<BottomTabIcon type="tutorial" />),

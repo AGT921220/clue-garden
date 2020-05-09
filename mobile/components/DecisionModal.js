@@ -28,7 +28,7 @@ const DecisionModal = ({ open, title, subtitle, okLabel, cancelLabel, onAccept, 
       {
         buttonsArray
         ? buttonsArray.map(button => (
-          <Button type={button.type} style={styles.btn} onPress={button.onPress}>
+          <Button key={`button-${button.label}`} type={button.type} style={styles.btn} onPress={button.onPress}>
             <Text style={styles.btnText}>{button.label}</Text>
           </Button>
         ))

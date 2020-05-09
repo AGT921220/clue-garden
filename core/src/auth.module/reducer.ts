@@ -37,6 +37,7 @@ interface ActionTypes {
   SIGNUP_SUCCESS: string;
   REQUEST_EDIT_PROFILE: string;
   EDIT_PROFILE_SUCCESS: string;
+  COMPLETE_TUTORIAL: string;
 }
 
 interface ActionCreators {
@@ -52,6 +53,7 @@ interface ActionCreators {
   signupSuccess: () => AppAction;
   requestEditProfile: (payload: SignupPayload) => AppAction<SignupPayload>;
   editProfileSuccess: () => AppAction;
+  completeTutorial: () => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -67,6 +69,7 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   signupSuccess: [],
   requestEditProfile: ['payload'],
   editProfileSuccess: [],
+  completeTutorial: [],
 });
 
 export interface AuthState {
@@ -77,5 +80,7 @@ export interface AuthState {
 export const reducer = createReducer<AuthState, any>({ loggedIn: false }, {
   [Types.SYNC_USER]: ({ user = {} }, action: AppAction<User>) =>
     ({ loggedIn: true, user: { ...user, ...action.payload } }),
+  [Types.COMPLETE_TUTORIAL]: ({ loggedIn, user }: AuthState) =>
+    ({ loggedIn, user: user ? { ...(user || {}), completedTutorial: true } : undefined }),
   [Types.LOGOUT_SUCCESS]: () => ({ loggedIn: false }),
 });

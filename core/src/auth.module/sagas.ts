@@ -267,6 +267,26 @@ function* editProfile(): SagaIterator {
   }
 }
 
+function* completeTutorial(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  while (yield take(AuthTypes.COMPLETE_TUTORIAL)) {
+    try {
+      yield put(LoadingCreators.startLoading());
+      const user: User = yield select(authSelectors.selectActiveUser);
+
+      yield call(
+        rsf.firestore.updateDocument,
+        `users/${user.id}`,
+        { completedTutorial: true },
+      );
+    } catch (error) {
+      yield put(LoadingCreators.finishLoading());
+    } finally {
+      yield put(LoadingCreators.finishLoading());
+    }
+  }
+}
+
 export const sagas = [
   syncUser,
   loginWithEmailAndPassword,
@@ -278,4 +298,5 @@ export const sagas = [
   passwordRecovery,
   signup,
   editProfile,
+  completeTutorial,
 ];

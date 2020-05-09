@@ -39,6 +39,16 @@ const backgrounds = {
   purity: purityBg,
 };
 
+const backgroundColors = {
+  wisdom: '#345c63',
+  focus: '#3e8a6c',
+  nature: '#78b256',
+  love: '#99225b',
+  wonder: '#d78534',
+  hope: '#52b2d9',
+  purity: '#472759',
+};
+
 const logos = {
   wisdom: wisdomLogo,
   focus: focusLogo,
@@ -73,7 +83,7 @@ const ChallengeAccepted = ({ challenge, changedCurrentChallengeAt, dispatch }) =
 
   return (
     <>
-      <ImageBackground style={{height: '100%'}} source={backgrounds[challenge.topic]} resizeMode="cover">
+      <ImageBackground style={{height: '100%', backgroundColor: backgroundColors[challenge.topic]}} source={backgrounds[challenge.topic]} resizeMode="cover">
         <TopBar withoutHomeRedirect invertColors />
         <ContentContainer>
           <ScrollView contentContainerStyle={styles.self} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
