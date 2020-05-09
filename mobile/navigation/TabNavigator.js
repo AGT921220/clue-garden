@@ -31,7 +31,8 @@ const TabNavigator = createBottomTabNavigator({
           borderTopColor: 'transparent',
           style: {
             borderTopWidth: 0,
-            backgroundColor: tabBarColor,
+            backgroundColor: 'transparent',
+            position: 'absolute',
             paddingBottom: scale(30),
             height: scale(80),
             justifyContent: 'center'
@@ -83,8 +84,9 @@ const TabNavigator = createBottomTabNavigator({
     borderTopColor: 'transparent',
     style: {
       borderTopWidth: 0,
-      backgroundColor: Colors.BG_BEIGE,
+      backgroundColor: 'transparent',
       paddingBottom: scale(30),
+      position: 'absolute',
       height: scale(80),
       justifyContent: 'center'
     }

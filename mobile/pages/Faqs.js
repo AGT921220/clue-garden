@@ -1,11 +1,12 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, Dimensions, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 import { faqsSelectors } from '@clue-garden/core';
 
 import SingleFaq from './faqs/SingleFaq';
+import ContentContainer from '../components/ContentContainer';
 import Accordion from '../components/Accordion';
 import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
@@ -15,11 +16,13 @@ const Faqs = ({ faqs }) => {
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
-      <Accordion
-        HeaderComponent={<Text style={styles.title}>{t('FAQs')}</Text>}
-        data={faqs}
-        renderItem={SingleFaq}
-      />
+      <ContentContainer>
+        <Accordion
+          HeaderComponent={<Text style={styles.title}>{t('FAQs')}</Text>}
+          data={faqs}
+          renderItem={SingleFaq}
+        />
+      </ContentContainer>
     </LinearGradient>
   );
 }

@@ -1,0 +1,25 @@
+import React from 'react'
+import { StyleSheet, Dimensions, View, Platform } from 'react-native';
+import { scale } from 'react-native-size-matters';
+
+const ContentContainer = ({children}) => {
+  return (
+    <View style={styles.self}>
+      {children}
+    </View>
+  )
+}
+
+const windowHeight = Dimensions.get('window').height
+
+const hasNotch = Platform.OS === "ios" && (windowHeight > 800)
+const minus = hasNotch ? scale(260) : scale(200);
+
+const styles = StyleSheet.create({
+  self: {
+    height: scale(windowHeight - minus),
+    overflow: "hidden",
+  },
+});
+
+export default ContentContainer

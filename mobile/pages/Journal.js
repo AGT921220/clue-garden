@@ -7,6 +7,7 @@ import { scale } from 'react-native-size-matters';
 import { FlatList } from 'react-native';
 
 import TopBar from '../components/TopBar';
+import ContentContainer from '../components/ContentContainer';
 import Button from '../components/Button';
 import Icon from '../components/Icon';
 import JournalTile from './journal/JournalTile';
@@ -22,25 +23,26 @@ const Journal = ({ entries, dispatch }) => {
     dispatch(RoutingCreators.goBack());
   }, [dispatch]);
 
-
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
-      <FlatList
-        ListHeaderComponent={<View style={styles.title}>
-            <Button type="flat" onPress={goBack}>
-              <Icon color={Colors.PRIMARY_TEXT} name="chevron-left" size={scale(28)} />
-            </Button>
-            <Text style={styles.titleText}>{t('My Journal')}</Text>
-            <Text />
-          </View>
-        }
-        style={styles.list}
-        data={entries}
-        keyExtractor={(item) => `entry-${item.id}`}
-        renderItem={({item, index}) => <JournalTile entry={item} index={index} />}
-        scrollEnabled
-      />
+      <ContentContainer>
+        <FlatList
+          ListHeaderComponent={<View style={styles.title}>
+              <Button type="flat" onPress={goBack}>
+                <Icon color={Colors.PRIMARY_TEXT} name="chevron-left" size={scale(28)} />
+              </Button>
+              <Text style={styles.titleText}>{t('My Journal')}</Text>
+              <Text />
+            </View>
+          }
+          style={styles.list}
+          data={entries}
+          keyExtractor={(item) => `entry-${item.id}`}
+          renderItem={({item, index}) => <JournalTile entry={item} index={index} />}
+          scrollEnabled
+        />
+      </ContentContainer>
     </LinearGradient>
   );
 };
