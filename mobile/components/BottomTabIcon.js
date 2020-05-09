@@ -10,21 +10,21 @@ import aboutIcon from '../assets/icons/about-icon.png';
 import aboutIconWhite from '../assets/icons/about-icon-white.png';
 import faqsIcon from '../assets/icons/faqs-icon.png';
 import faqsIconWhite from '../assets/icons/faqs-icon-white.png';
-import settingsIcon from '../assets/icons/settings-icon.png';
-import settingsIconWhite from '../assets/icons/settings-icon-white.png';
+import tutorialIcon from '../assets/icons/tutorial-icon.png';
+import tutorialIconWhite from '../assets/icons/settings-icon-white.png'; // TODO: Needs to be updated
 
 const normalIcons = {
   home: homeIcon,
   about: aboutIcon,
   faqs: faqsIcon,
-  settings: settingsIcon,
+  tutorial: tutorialIcon,
 }
 
 const whiteIcons = {
   home: homeIconWhite,
   about: aboutIconWhite,
   faqs: faqsIconWhite,
-  settings: settingsIconWhite,
+  tutorial: tutorialIconWhite,
 }
 
 const BottomTabIcon = ({ type, navigation }) => {
@@ -42,8 +42,8 @@ const BottomTabIcon = ({ type, navigation }) => {
 
 const styles = StyleSheet.create({
   icon: {
-    height: scale(64),
-    width: scale(64),
+    height: scale(36),
+    width: scale(36),
     position: 'relative',
     top: scale(15)
   },

@@ -8,6 +8,7 @@ import Drawer from '../components/Drawer';
 import TabNavigator from './TabNavigator';
 import Profile from './ProfileNavigator';
 import ContactForm from '../pages/ContactForm';
+import Tutorial from '../pages/Tutorial';
 import Terms from '../pages/Terms';
 import Privacy from '../pages/Privacy';
 
@@ -28,6 +29,9 @@ export default createDrawerNavigator({
   },
   Profile: {
     screen: Profile,
+  },
+  Tutorial: {
+    screen: Tutorial,
   },
 }, {
   drawerWidth: DEVICE_WIDTH - scale(100),

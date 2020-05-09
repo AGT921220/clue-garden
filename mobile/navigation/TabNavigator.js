@@ -10,7 +10,7 @@ import HomeNavigator from './HomeNavigator';
 import ProgressNavigator from './ProgressNavigator';
 import Faqs from '../pages/Faqs';
 import ProgressIcon from '../components/ProgressIcon';
-import Settings from '../pages/Settings';
+import Tutorial from '../pages/Tutorial';
 import About from '../pages/About';
 import BottomTabIcon from '../components/BottomTabIcon';
 
@@ -69,11 +69,16 @@ const TabNavigator = createBottomTabNavigator({
       tabBarIcon: () => (<BottomTabIcon type="faqs" />)
     }
   },
-  Settings: {
-    screen: Settings,
-    path: 'settings',
+  Tutorial: {
+    screen: Tutorial,
+    path: 'tutorial',
     navigationOptions: {
-      tabBarIcon: () => (<BottomTabIcon type="settings" />)
+      tabBarIcon: () => (<BottomTabIcon type="tutorial" />),
+      tabBarOptions: {
+        style: {
+          display: 'none'
+        }
+      },
     }
   },
 },

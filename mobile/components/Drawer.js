@@ -15,8 +15,10 @@ import aboutIcon from '../assets/icons/drawer/about-icon.png';
 import progressIcon from '../assets/icons/drawer/progress-icon.png';
 import journalIcon from '../assets/icons/drawer/journal-icon.png';
 import faqsIcon from '../assets/icons/drawer/faqs-icon.png';
+import tutorialIcon from '../assets/icons/drawer/tutorial-icon.png';
 import contactIcon from '../assets/icons/drawer/contact-icon.png';
 import logoutIcon from '../assets/icons/drawer/logout-icon.png';
+import appLogoH from '../assets/app_logo_h.png';
 
 const Drawer = ({ navigation, dispatch, activeChallenge }) => {
   const closeDrawer = React.useCallback(() => {
@@ -41,6 +43,13 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
               <Button type="flat" style={{ width: scale(32), marginTop: scale(34) }} onPress={closeDrawer}>
                 <Image resizeMode="contain" style={styles.exit} source={exitIcon} />
               </Button>
+              <TouchableOpacity style={styles.appLogoContainer} onPress={navigateTo('Home')}>
+                <Image
+                  style={styles.appLogo}
+                  source={appLogoH}
+                  resizeMode="contain"
+                />
+              </TouchableOpacity>
               <View style={styles.links}>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('About')}>
                   <Image resizeMode="contain" style={styles.icon} source={aboutIcon} />
@@ -57,6 +66,10 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Faqs')}>
                   <Image resizeMode="contain" style={styles.icon} source={faqsIcon} />
                   <Text style={styles.text}>{t('FAQs')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.item} onPress={navigateTo('Tutorial')}>
+                  <Image resizeMode="contain" style={styles.icon} source={tutorialIcon} />
+                  <Text style={styles.text}>{t('Tutorial')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Contact')}>
                   <Image resizeMode="contain" style={styles.icon} source={contactIcon} />
@@ -117,16 +130,26 @@ const styles = StyleSheet.create({
   },
   content: {
     height: DEVICE_HEIGHT,
-    paddingTop: scale(40),
+    paddingTop: scale(10),
     paddingLeft: scale(20),
     transform: [{ scaleY: 0.25 }],
+  },
+  appLogoContainer: {
+    marginLeft: scale(25),
+    width: '60%',
+    height: scale(64),
+    padding: 0
+  },
+  appLogo: {
+    height: scale(64),
+    width: '100%',
   },
   scroll: {
     marginBottom: scale(100)
   },
   exit: {
-    width: scale(20),
-    height: scale(20),
+    width: scale(16),
+    height: scale(16),
   },
   pages: {
     display: 'flex',
@@ -151,7 +174,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'flex-start',
     paddingLeft: scale(25),
-    paddingTop: scale(50),
+    paddingTop: scale(20),
   },
   item: {
     paddingBottom: scale(30),
