@@ -3,7 +3,7 @@ import { AppAction } from '../typings';
 
 export interface NavigationPayload {
   route: string;
-  params?: { [key: string]: string };
+  params?: { [key: string]: any };
 }
 
 interface ActionTypes {

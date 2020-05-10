@@ -26,7 +26,6 @@ function* sendFeedback(): SagaIterator {
     });
 
     if (cancel) {
-      yield put(RoutingCreators.navigate({ route: 'Progress' }));
       continue;
     }
 

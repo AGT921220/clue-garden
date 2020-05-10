@@ -14,10 +14,11 @@ import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 import LongTextInput from '../components/LongTextInput';
 
-const ChallengeFeedback = ({ dispatch }) => {
+const ChallengeFeedback = ({ dispatch, navigation }) => {
   const inputAccessoryViewId = 'f019f5e4-91c9-4cf8-a87e-bfb4ae9365e0';
   const [feedback, setFeedback] = React.useState('');
   const [sent, setSent] = React.useState(false);
+  const levelUp = navigation.getParam('levelUp', false);
 
   const sendFeedback = React.useCallback(() => {
     if (feedback.length) {
@@ -34,10 +35,19 @@ const ChallengeFeedback = ({ dispatch }) => {
 
   const skip = React.useCallback(() => {
     dispatch(FeedbackCreators.cancelFeedback());
+    if (levelUp) {
+      dispatch(RoutingCreators.navigate({ route: 'LevelCompleted' }));
+    } else {
+      dispatch(RoutingCreators.navigate({ route: 'Progress' }));
+    }
   }, [dispatch]);
 
   const goToProgress = React.useCallback(() => {
-    dispatch(RoutingCreators.navigate({ route: 'Progress' }));
+    if (levelUp) {
+      dispatch(RoutingCreators.navigate({ route: 'LevelCompleted' }));
+    } else {
+      dispatch(RoutingCreators.navigate({ route: 'Progress' }));
+    }
   }, [dispatch]);
 
   return (

@@ -107,7 +107,7 @@ function* finishChallenge(): SagaIterator {
 
       yield put(ChallengesCreators.finishChallenge({ topic }));
       yield put(FeedbackCreators.prepareFeedback({ id }));
-      yield put(RoutingCreators.navigate({ route: 'Feedback' }));
+      yield put(RoutingCreators.navigate({ route: 'Feedback', params: { levelUp } }));
 
       const user: User = yield select(authSelectors.selectActiveUser);
 
