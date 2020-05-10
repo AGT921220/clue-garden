@@ -25,7 +25,7 @@ const TabNavigator = createBottomTabNavigator({
       }
 
       return({
-        tabBarIcon: () => (<BottomTabIcon type="home"/>),
+        tabBarIcon: ({ focused }) => (<BottomTabIcon active={focused} type="home"/>),
         tabBarOptions: {
           showLabel: false,
           borderTopColor: 'transparent',
@@ -45,7 +45,7 @@ const TabNavigator = createBottomTabNavigator({
     screen: About,
     path: 'about',
     navigationOptions: {
-      tabBarIcon: () => (<BottomTabIcon type="about" />)
+      tabBarIcon: ({ focused }) => (<BottomTabIcon active={focused} type="about" />)
     }
   },
   Progress: {
@@ -66,14 +66,14 @@ const TabNavigator = createBottomTabNavigator({
     screen: Faqs,
     path: 'faqs',
     navigationOptions: {
-      tabBarIcon: () => (<BottomTabIcon type="faqs" />)
+      tabBarIcon: ({ focused }) => (<BottomTabIcon active={focused} type="faqs" />)
     }
   },
   Tutorial: {
     screen: TutorialNavigator,
     path: 'tutorial',
     navigationOptions: {
-      tabBarIcon: () => (<BottomTabIcon type="tutorial" />),
+      tabBarIcon: ({ focused }) => (<BottomTabIcon active={focused} type="tutorial" />),
       tabBarOptions: {
         style: {
           display: 'none'
