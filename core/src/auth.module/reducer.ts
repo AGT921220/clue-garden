@@ -38,6 +38,9 @@ interface ActionTypes {
   REQUEST_EDIT_PROFILE: string;
   EDIT_PROFILE_SUCCESS: string;
   COMPLETE_TUTORIAL: string;
+  START_SYNC_USER_DATA: string;
+  CANCEL_SYNC_USER_DATA: string;
+  RECEIVE_SYNC_USER_DATA: string;
 }
 
 interface ActionCreators {
@@ -54,6 +57,9 @@ interface ActionCreators {
   requestEditProfile: (payload: SignupPayload) => AppAction<SignupPayload>;
   editProfileSuccess: () => AppAction;
   completeTutorial: () => AppAction;
+  startSyncUserData: () => AppAction;
+  cancelSyncUserData: () => AppAction;
+  receiveSyncUserData: (payload: any) => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -70,6 +76,9 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   requestEditProfile: ['payload'],
   editProfileSuccess: [],
   completeTutorial: [],
+  startSyncUserData: [],
+  cancelSyncUserData: [],
+  receiveSyncUserData: ['payload'],
 });
 
 export interface AuthState {

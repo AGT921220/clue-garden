@@ -21,12 +21,13 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
   const rouletteWidth = height < 700 ? height / 2 - scale(30) : width - scale(30);
 
   React.useEffect(() => {
-    if (!activeUser.completedTutorial) {
+    if (activeUser && !activeUser.completedTutorial) {
       dispatch(RoutingCreators.navigate({ route: 'Tutorial' }));
-    } else if (activeChallenge) {
+    } else if (activeUser && activeChallenge) {
+      dispatch(RoutingCreators.navigate({ route: 'Home' }));
       dispatch(RoutingCreators.resetStack({ route: 'Challenge' }));
     }
-  }, []);
+  }, [activeUser, activeChallenge]);
 
   const availableTopics = React.useMemo(() => progressPerTopic.filter(progress => progress.done < progress.total).map(progress => progress.name), [progressPerTopic]);
 

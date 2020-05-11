@@ -2,9 +2,9 @@ import * as firebase from 'firebase';
 import pickBy from 'lodash/pickBy';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, delay, getContext, put, select, take } from 'redux-saga/effects';
+import { call, cancel, delay, fork, getContext, put, race, select, take } from 'redux-saga/effects';
 
-import { Creators as ChallengesCreators } from '../challenges.module';
+import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
 import { Creators as LevelCreators } from '../level.module';
 import { Creators as LoadingCreators } from '../loading.module';
@@ -15,13 +15,58 @@ import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 import { selectors as authSelectors } from './selectors';
 
+function* syncUserData(): SagaIterator {
+  while (true) {
+    const { payload }: { payload: firebase.firestore.DocumentSnapshot} = yield take(AuthTypes.RECEIVE_SYNC_USER_DATA);
+    const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo }: any = payload.data();
+
+    yield put(AuthCreators.syncUser({
+      ...userInfo,
+    } as User));
+
+    if (active) {
+      yield put(ChallengesCreators.startChallenge({ id: active }));
+    } else {
+      const challenge = yield select(challengesSelectors.selectActiveChallenge);
+      if (challenge) {
+        yield put(ChallengesCreators.cancelChallenge());
+      }
+    }
+
+    yield put(LevelCreators.syncLevel({ level }));
+    yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
+    yield put(ProgressCreators.syncProgress(progress));
+  }
+}
+
+function* startSyncUserData(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (yield take(AuthTypes.START_SYNC_USER_DATA)) {
+    const user: User = yield select(authSelectors.selectActiveUser);
+    const syncDocumentTask = yield fork(
+      rsf.firestore.syncDocument,
+      `users/${user.id}`,
+      {
+        successActionCreator: AuthCreators.receiveSyncUserData,
+      },
+    );
+
+    yield race({
+      logout: take(AuthTypes.REQUEST_LOGOUT),
+      cancel: take(AuthTypes.CANCEL_SYNC_USER_DATA),
+    });
+
+    yield cancel(syncDocumentTask);
+  }
+}
+
 function* syncUser(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
   const channel = yield call(rsf.auth.channel);
 
   while (true) {
     const { error, user }: { error: any; user: firebase.User } = yield take(channel);
-
     if (error) {
       continue;
     }
@@ -39,28 +84,32 @@ function* syncUser(): SagaIterator {
           snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
         }
 
-        const { activeChallenge, progress, changedCurrentChallengeAt, level, token, ...userInfo } = snap.data()!;
+        const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo } = snap.data()!;
+
         yield put(AuthCreators.syncUser({
           ...userInfo,
           id: user.uid,
           displayName: user.displayName!,
           email: user.email!,
+          providerId: user.providerData[0]?.providerId!,
         } as User));
 
-        if (activeChallenge) {
-          yield put(ChallengesCreators.requestStartChallenge({ id: activeChallenge }));
+        if (active) {
+          yield put(ChallengesCreators.startChallenge({ id: active }));
         }
 
         yield put(LevelCreators.syncLevel({ level }));
         yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
         yield put(ProgressCreators.syncProgress(progress));
         yield put(AuthCreators.authSuccess());
+        yield put(AuthCreators.startSyncUserData());
       } catch {
         yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
       } finally {
         yield put(LoadingCreators.finishLoading());
       }
     } else {
+      yield put(AuthCreators.cancelSyncUserData());
       yield put(AuthCreators.logoutSuccess());
     }
   }
@@ -289,6 +338,8 @@ function* completeTutorial(): SagaIterator {
 
 export const sagas = [
   syncUser,
+  startSyncUserData,
+  syncUserData,
   loginWithEmailAndPassword,
   loginWithProvider(firebase.auth.FacebookAuthProvider, AuthTypes.REQUEST_AUTH_FACEBOOK),
   loginWithProvider(firebase.auth.GoogleAuthProvider, AuthTypes.REQUEST_AUTH_GOOGLE),

@@ -7,4 +7,5 @@ export interface User {
   country: string;
   zipCode: string;
   completedTutorial: boolean;
+  providerId: string;
 }

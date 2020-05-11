@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, ScrollView, View, StyleSheet, Dimensions, ImageBackground, Image } from 'react-native';
 import { connect } from 'react-redux';
 import { scale, moderateScale } from 'react-native-size-matters';
-import { challengesSelectors, ChallengesCreators, progressSelectors } from '@clue-garden/core';
+import { challengesSelectors, ChallengesCreators, RoutingCreators, progressSelectors } from '@clue-garden/core';
 import moment from 'moment'
 import capitalize from 'lodash/capitalize';
 
@@ -59,7 +59,7 @@ const logos = {
   purity: purityLogo,
 };
 
-const ChallengeAccepted = ({ challenge, changedCurrentChallengeAt, dispatch }) => {
+const ChallengeAccepted = ({ challenge, activeUser, changedCurrentChallengeAt, dispatch }) => {
   const [openDecisionModal, setOpenDecisionModal] = React.useState(false);
   const changedCurrentChallengeAtDate = changedCurrentChallengeAt && changedCurrentChallengeAt.toDate();
 
@@ -78,6 +78,13 @@ const ChallengeAccepted = ({ challenge, changedCurrentChallengeAt, dispatch }) =
   const complete = React.useCallback(() => {
     dispatch(ChallengesCreators.requestFinishChallenge());
   }, [dispatch]);
+
+  React.useEffect(() => {
+    if (activeUser && !challenge) {
+      dispatch(RoutingCreators.navigate({ route: 'Home' }));
+      dispatch(RoutingCreators.resetStack({ route: 'Home' }));
+    }
+  }, [activeUser, challenge]);
 
   if (!challenge) { return null }
 

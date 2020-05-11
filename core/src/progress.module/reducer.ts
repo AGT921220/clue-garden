@@ -54,7 +54,7 @@ const INITIAL_STATE = {
 export const reducer = createReducer<ProgressState, any>(INITIAL_STATE, {
   [Types.CLEAR_PROGRESS]: (state) => ({...state, progress: {}}),
   [Types.SYNC_PROGRESS]: (state, action: AppAction<SyncProgressPayload>) =>
-    ({ ...state, progress: { ...state.progress, ...action.payload } }),
+    ({ ...state, progress: { ...action.payload } }),
   [Types.UPDATE_PROGRESS]: (state, action: AppAction<UpdateProgressPayload>) =>
     ({
       ...state,

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Text, View, StyleSheet } from 'react-native';
 import { scale } from 'react-native-size-matters';
+import capitalize from 'lodash/capitalize';
 
 import { translate as t } from '../../intl';
 import Button from '../../components/Button';
@@ -14,6 +15,7 @@ import DateTimeInput from '../../components/DateTimeInput';
 import formDefinition from './formDefinition';
 
 const EditProfileForm = ({
+  user,
   values,
   errors,
   touched,
@@ -106,27 +108,33 @@ const EditProfileForm = ({
         />
       </FieldWrapper>
 
-      <FieldWrapper error={errors.password} touched={touched.password}>
-        <Input
-          style={styles.input}
-          secure
-          value={values.password}
-          onChangeText={onChange('password')}
-          onBlur={onBlur('password')}
-          placeholder={t('Password')}
-        />
-      </FieldWrapper>
+      {
+        user.providerId === 'password'
+        ? <>
+          <FieldWrapper error={errors.password} touched={touched.password}>
+            <Input
+              style={styles.input}
+              secure
+              value={values.password}
+              onChangeText={onChange('password')}
+              onBlur={onBlur('password')}
+              placeholder={t('Password')}
+              />
+          </FieldWrapper>
 
-      <FieldWrapper error={errors.passwordRepeat} touched={touched.passwordRepeat}>
-        <Input
-          style={styles.input}
-          secure
-          value={values.passwordRepeat}
-          onChangeText={onChange('passwordRepeat')}
-          onBlur={onBlur('passwordRepeat')}
-          placeholder={t('Repeat password')}
-        />
-      </FieldWrapper>
+          <FieldWrapper error={errors.passwordRepeat} touched={touched.passwordRepeat}>
+            <Input
+              style={styles.input}
+              secure
+              value={values.passwordRepeat}
+              onChangeText={onChange('passwordRepeat')}
+              onBlur={onBlur('passwordRepeat')}
+              placeholder={t('Repeat password')}
+              />
+          </FieldWrapper>
+        </>
+        : <Text>{t(`Your authentication provider is ${capitalize(user.providerId)}. You can't change password`)}</Text>
+      }
 
       <Button type="primary" style={styles.button} onPress={handleSubmit}>
         <Text style={styles.signupBtn}>{t('Save')}</Text>
