@@ -1,7 +1,7 @@
 import React from 'react'
 import { connect } from 'react-redux';
 import { Image, ImageBackground, Text, SafeAreaView, View, StyleSheet } from 'react-native';
-import { RoutingCreators, AuthCreators } from '@clue-garden/core';
+import { RoutingCreators, AuthCreators, authSelectors } from '@clue-garden/core';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { scale } from 'react-native-size-matters';
 
@@ -11,10 +11,14 @@ import Button from '../components/Button';
 import { translate as t } from '../intl';
 import { Colors, Fonts } from '../constants';
 
-const Tutorial = ({ dispatch }) => {
+const Tutorial = ({ dispatch, activeUser }) => {
   const goBack = React.useCallback(() => {
-    dispatch(AuthCreators.completeTutorial());
-    dispatch(RoutingCreators.goBack());
+    if (!activeUser.completedTutorial) {
+      dispatch(AuthCreators.completeTutorial());
+      dispatch(RoutingCreators.navigate({ route: 'WelcomeLevel' }));
+    } else {
+      dispatch(RoutingCreators.goBack());
+    }
   }, [dispatch]);
 
   const goToCarousel = React.useCallback(() => {
@@ -96,5 +100,9 @@ const styles = StyleSheet.create({
   },
 });
 
+const mapStateToProps = state => ({
+  activeUser: authSelectors.selectActiveUser(state),
+});
+
 const mapDispatchToProps = dispatch => ({ dispatch });
-export default connect(null, mapDispatchToProps)(Tutorial);
+export default connect(mapStateToProps, mapDispatchToProps)(Tutorial);

@@ -17,11 +17,11 @@ import linkedin from '../assets/icons/linkedin.png';
 const LevelCompleted = ({ dispatch, level, navigation }) => {
   const noMoreLevels = navigation.getParam('noMoreLevels', false);
 
-  const goToProgress = React.useCallback(() => {
+  const nextScreen = React.useCallback(() => {
     if (noMoreLevels) {
       dispatch(RoutingCreators.navigate({ route: 'AllLevelsCompleted' }));
     } else {
-      dispatch(RoutingCreators.navigate({ route: 'Progress' }));
+      dispatch(RoutingCreators.navigate({ route: 'WelcomeLevel' }));
     }
   }, [dispatch]);
 
@@ -37,7 +37,7 @@ const LevelCompleted = ({ dispatch, level, navigation }) => {
               <Text style={styles.levelLabel}>{t('level')}</Text>
               <Text style={styles.levelNumber}>{level - (noMoreLevels ? 0 : 1)}</Text>
             </View>
-            <Button type="secondary" style={styles.button} onPress={goToProgress}>
+            <Button type="secondary" style={styles.button} onPress={nextScreen}>
               <Text style={styles.btnText}>{t('Continue')}</Text>
             </Button>
             <Text style={styles.socialText}>{t('Share the good news:')}</Text>

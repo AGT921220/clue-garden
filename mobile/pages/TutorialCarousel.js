@@ -1,7 +1,7 @@
 import React from 'react'
 import { connect } from 'react-redux';
 import { Image, ImageBackground, Text, Dimensions, SafeAreaView, View, StyleSheet } from 'react-native';
-import { RoutingCreators, AuthCreators } from '@clue-garden/core';
+import { RoutingCreators, AuthCreators, authSelectors } from '@clue-garden/core';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { scale } from 'react-native-size-matters';
 import Carousel, { Pagination } from 'react-native-snap-carousel';
@@ -29,19 +29,28 @@ const steps = [
 const DEVICE_HEIGHT = Dimensions.get('window').height;
 const DEVICE_WIDTH = Dimensions.get('window').width;
 
-const Tutorial = ({ dispatch }) => {
+const Tutorial = ({ dispatch, activeUser }) => {
   const [activeStep, setActiveStep] = React.useState(0);
   const carouselRef = React.useRef(null);
+
   const goBack = React.useCallback(() => {
-    dispatch(AuthCreators.completeTutorial());
     dispatch(RoutingCreators.goBack());
-    dispatch(RoutingCreators.navigate({ route: 'Home' }));
+    if (!activeUser.completedTutorial) {
+      dispatch(AuthCreators.completeTutorial());
+      dispatch(RoutingCreators.navigate({ route: 'WelcomeLevel' }));
+    } else {
+      dispatch(RoutingCreators.navigate({ route: 'Home' }));
+    }
   }, [dispatch]);
 
   const goHome = React.useCallback(() => {
-    dispatch(AuthCreators.completeTutorial());
     dispatch(RoutingCreators.goBack());
-    dispatch(RoutingCreators.navigate({ route: 'Home' }));
+    if (!activeUser.completedTutorial) {
+      dispatch(AuthCreators.completeTutorial());
+      dispatch(RoutingCreators.navigate({ route: 'WelcomeLevel' }));
+    } else {
+      dispatch(RoutingCreators.navigate({ route: 'Home' }));
+    }
   }, [dispatch]);
 
   return (
@@ -154,5 +163,9 @@ const styles = StyleSheet.create({
   },
 });
 
+const mapStateToProps = state => ({
+  activeUser: authSelectors.selectActiveUser(state),
+});
+
 const mapDispatchToProps = dispatch => ({ dispatch });
-export default connect(null, mapDispatchToProps)(Tutorial);
+export default connect(mapStateToProps, mapDispatchToProps)(Tutorial);

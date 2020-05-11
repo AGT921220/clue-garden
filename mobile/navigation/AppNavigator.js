@@ -6,6 +6,7 @@ import AuthNavigator from './AuthNavigator';
 import ChallengeFeedback from '../pages/ChallengeFeedback';
 import LevelCompleted from '../pages/LevelCompleted';
 import AllLevelsCompleted from '../pages/AllLevelsCompleted';
+import WelcomeLevel from '../pages/WelcomeLevel';
 
 const AppNavigator = createSwitchNavigator({
   AuthLoading: ActivityIndicator,
@@ -13,6 +14,7 @@ const AppNavigator = createSwitchNavigator({
   App: DrawerNavigator,
   Feedback: ChallengeFeedback,
   LevelCompleted: LevelCompleted,
+  WelcomeLevel: WelcomeLevel,
   AllLevelsCompleted: AllLevelsCompleted,
 }, {
   initialRouteName: 'AuthLoading',
