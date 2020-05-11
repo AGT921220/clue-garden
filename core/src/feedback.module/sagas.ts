@@ -7,7 +7,6 @@ import { selectors as challengesSelectors } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
 import { Challenge } from '../models/Challenge';
 import { User } from '../models/User';
-import { Creators as RoutingCreators } from '../routing.module';
 import { Types as FeedbackTypes } from './reducer';
 
 import 'firebase/firestore';

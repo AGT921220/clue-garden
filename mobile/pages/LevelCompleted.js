@@ -14,9 +14,15 @@ import facebook from '../assets/icons/facebook.png';
 import twitter from '../assets/icons/twitter.png';
 import linkedin from '../assets/icons/linkedin.png';
 
-const LevelCompleted = ({ dispatch, level }) => {
+const LevelCompleted = ({ dispatch, level, navigation }) => {
+  const noMoreLevels = navigation.getParam('noMoreLevels', false);
+
   const goToProgress = React.useCallback(() => {
-    dispatch(RoutingCreators.navigate({ route: 'Progress' }));
+    if (noMoreLevels) {
+      dispatch(RoutingCreators.navigate({ route: 'AllLevelsCompleted' }));
+    } else {
+      dispatch(RoutingCreators.navigate({ route: 'Progress' }));
+    }
   }, [dispatch]);
 
   return (
@@ -29,7 +35,7 @@ const LevelCompleted = ({ dispatch, level }) => {
             <Text style={styles.text}>{t('You have completed')}</Text>
             <View style={styles.levelContainer}>
               <Text style={styles.levelLabel}>{t('level')}</Text>
-              <Text style={styles.levelNumber}>{level - 1}</Text>
+              <Text style={styles.levelNumber}>{level - (noMoreLevels ? 0 : 1)}</Text>
             </View>
             <Button type="secondary" style={styles.button} onPress={goToProgress}>
               <Text style={styles.btnText}>{t('Continue')}</Text>
@@ -55,6 +61,7 @@ const styles = StyleSheet.create({
   background: {
     height: '100%',
     width: '100%',
+    backgroundColor: '#78b464',
   },
   self: {
     flex: 1,
@@ -73,7 +80,7 @@ const styles = StyleSheet.create({
   text: {
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT - adjustment,
+    fontSize: customScale(Dimen.FONT_SIZE_DEFAULT),
     marginBottom: customScale(20),
   },
   levelContainer: {
@@ -104,7 +111,7 @@ const styles = StyleSheet.create({
   },
   btnText: {
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT - adjustment,
+    fontSize: customScale(Dimen.FONT_SIZE_DEFAULT),
     color: '#78b464',
   },
   socialText: {

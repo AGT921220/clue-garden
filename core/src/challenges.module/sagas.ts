@@ -94,10 +94,11 @@ function* finishChallenge(): SagaIterator {
 
   while (yield take(ChallengesTypes.REQUEST_FINISH_CHALLENGE)) {
     const activeChallenge: Challenge = yield select(challengeSelectors.selectActiveChallenge);
+    const level: number = yield select(levelSelectors.selectCurrentLevel);
 
     if (activeChallenge) {
       const { id, topic } = activeChallenge;
-      const levelUp: boolean = yield call(shouldLevelUp);
+      const { levelUp, noMoreLevels } = yield call(shouldLevelUp, level);
 
       if (levelUp) {
         yield put(ProgressCreators.clearProgress());
@@ -107,7 +108,7 @@ function* finishChallenge(): SagaIterator {
 
       yield put(ChallengesCreators.finishChallenge({ topic }));
       yield put(FeedbackCreators.prepareFeedback({ id }));
-      yield put(RoutingCreators.navigate({ route: 'Feedback', params: { levelUp } }));
+      yield put(RoutingCreators.navigate({ route: 'Feedback', params: { levelUp, noMoreLevels } }));
 
       const user: User = yield select(authSelectors.selectActiveUser);
 
@@ -150,16 +151,27 @@ function* changeCurrentChallenge(): SagaIterator {
   }
 }
 
-function* shouldLevelUp(): SagaIterator {
+function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreLevels: boolean }> {
   const { done, total } = yield select(progressSelectors.selectProgress);
 
   if (total - done === 1) {
-    yield put(LevelCreators.levelUp());
-    yield put(ChallengesCreators.requestSyncChallenges());
-    return true;
+    const rsf: ReduxSagaFirebase = yield getContext('rsf');
+    const ref = firebase.firestore().collection('challenges');
+    const snap: firebase.firestore.QuerySnapshot = yield call(
+      rsf.firestore.getCollection,
+      ref.where('level', '==', level + 1) as firebase.firestore.CollectionReference,
+    );
+
+    if (snap.docs.length > 0) {
+      yield put(LevelCreators.levelUp());
+      yield put(ChallengesCreators.requestSyncChallenges());
+      return { levelUp: true, noMoreLevels: false };
+    } else {
+      return { levelUp: false, noMoreLevels: true };
+    }
   }
 
-  return false;
+  return { levelUp: false, noMoreLevels: false };
 }
 
 export const sagas = [
