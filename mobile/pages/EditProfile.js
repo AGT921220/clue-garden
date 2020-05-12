@@ -1,14 +1,16 @@
 import React from 'react'
 import { connect } from 'react-redux';
-import { KeyboardAvoidingView, SafeAreaView, ScrollView, StyleSheet, View, ImageBackground, Image } from 'react-native';
-import { scale, moderateScale } from 'react-native-size-matters';
+import { KeyboardAvoidingView, SafeAreaView, ScrollView, StyleSheet, Text, View, ImageBackground, Image } from 'react-native';
+import { scale } from 'react-native-size-matters';
 import { RoutingCreators, authSelectors } from '@clue-garden/core';
 
+import { translate as t } from '../intl';
 import EditProfileForm from './editProfile/EditProfileForm';
 import background from '../assets/login-background.png';
 import { Colors, Fonts } from '../constants';
 import Button from '../components/Button';
 import exitIcon from '../assets/icons/drawer/times.png';
+import appLogoH from '../assets/app_logo_h.png';
 
 const EditProfile = ({ dispatch, user }) => {
   const goBack = React.useCallback(() => {
@@ -24,9 +26,19 @@ const EditProfile = ({ dispatch, user }) => {
         <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
           <KeyboardAvoidingView behavior="padding" contentContainerStyle={styles.topCol}>
             <View style={styles.topBar}>
-              <Button type="flat" onPress={goBack}>
+              <Button style={styles.exitContainer} type="flat" onPress={goBack}>
                 <Image resizeMode="contain" style={styles.exit} source={exitIcon} />
               </Button>
+              <View style={styles.logoContainer}>
+                <Image
+                  style={styles.appLogo}
+                  source={appLogoH}
+                  resizeMode="contain"
+                />
+              </View>
+            </View>
+            <View style={styles.titleContainer}>
+              <Text style={styles.title}>{t('Edit Profile')}</Text>
             </View>
             <EditProfileForm user={user} />
           </KeyboardAvoidingView>
@@ -48,11 +60,17 @@ const styles = StyleSheet.create({
     height: scale(56),
     width: '100%',
     paddingHorizontal: scale(8),
-    paddingVertical: scale(4),
     display: 'flex',
     flexDirection: 'row',
-    justifyContent: 'flex-start',
+    justifyContent: 'center',
     alignItems: 'center'
+  },
+  logoContainer: {
+    width: '40%',
+  },
+  appLogo: {
+    height: scale(64),
+    width: '100%',
   },
   topCol: {
     display: 'flex',
@@ -60,37 +78,30 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'stretch'
   },
+  exitContainer: {
+    position: 'absolute',
+    left: scale(20),
+  },
   exit: {
-    width: scale(20),
-    height: scale(20),
+    width: scale(14),
+    height: scale(14),
   },
   background: {
     width: '100%',
     height: '100%'
   },
-  logo: {
-    height: scale(128),
-    width: scale(128),
-    marginTop: scale(86),
-    marginBottom: scale(64),
-    alignSelf: 'center'
+  titleContainer: {
+    paddingBottom: scale(8),
+    marginHorizontal: scale(20),
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.SEPARATOR,
+    marginBottom: scale(12),
   },
-  row: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginHorizontal: scale(36),
-  },
-  dontHaveAccount: {
-    color: Colors.LIGHT_GREEN_TEXT,
-    fontFamily: Fonts.REGULAR,
-    fontSize: moderateScale(14)
-  },
-  register: {
-    color: Colors.DARK_GREEN_TEXT,
+  title: {
+    color: Colors.TITLES,
     fontFamily: Fonts.BOLD,
-    fontSize: moderateScale(14)
+    fontSize: scale(24),
+    alignSelf: 'center',
   },
 });
 

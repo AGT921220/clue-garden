@@ -41,6 +41,7 @@ interface ActionTypes {
   START_SYNC_USER_DATA: string;
   CANCEL_SYNC_USER_DATA: string;
   RECEIVE_SYNC_USER_DATA: string;
+  ALL_LEVELS_COMPLETED: string;
 }
 
 interface ActionCreators {
@@ -60,6 +61,7 @@ interface ActionCreators {
   startSyncUserData: () => AppAction;
   cancelSyncUserData: () => AppAction;
   receiveSyncUserData: (payload: any) => AppAction;
+  allLevelsCompleted: () => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -79,6 +81,7 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   startSyncUserData: [],
   cancelSyncUserData: [],
   receiveSyncUserData: ['payload'],
+  allLevelsCompleted: [],
 });
 
 export interface AuthState {

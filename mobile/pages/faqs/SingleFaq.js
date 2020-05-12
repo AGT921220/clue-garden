@@ -15,7 +15,6 @@ const SingleFaq = ({ item, expanded, toggleFn }) => {
       <TouchableOpacity style={styles.titleContainer} onPress={toggleFn}>
         {expanded && <Image resizeMode="contain" style={styles.separator} source={separator} />}
         <View style={[styles.title, expanded ? null : styles.greenBorder]}>
-          <View style={styles.circle}></View>
           <Text style={styles.titleText}>{t(item.question)}</Text>
           <Image resizeMode="contain" style={styles.chevron} source={expanded ? chevronUp : chevronDown} />
         </View>
@@ -59,7 +58,6 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.BOLD,
     fontSize: Dimen.FONT_SIZE_MEDIUM,
     paddingHorizontal: scale(10),
-    textAlign: 'center',
     flex: 1,
   },
   circle: {

@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.TEXT_INPUT_BG,
     borderRadius: scale(32),
     paddingHorizontal: scale(16),
-    paddingVertical: scale(4),
+    paddingVertical: scale(8),
     marginBottom: scale(8),
     display: 'flex',
     flexDirection: 'row',
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   text: {
     color: Colors.TEXT_INPUT_COLOR,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: scale(14),
   },
 });
 

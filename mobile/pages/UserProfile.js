@@ -27,7 +27,7 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
 
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
-      <TopBar hideLogo hideUserIcon />
+      <TopBar hideUserIcon />
       <ScrollView contentContainerStyle={styles.self}>
         <Text style={styles.displayName}>{user.displayName && user.displayName.replace('/', ' ')}</Text>
         <Text style={styles.email}>{user.email}</Text>
@@ -39,15 +39,34 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
           </View>
           <View style={styles.separator}></View>
           <View style={styles.boxCol}>
+            <Text style={styles.boxColMainContent}>{user.journalEntriesCount}</Text>
+            <Text style={styles.boxColSecondaryContent}>{t('moodlog entries')}</Text>
+          </View>
+          <View style={styles.separator}></View>
+          <View style={styles.boxCol}>
             <Text style={styles.boxColMainContent}>{levelsCompleted}</Text>
             <Text style={styles.boxColSecondaryContent}>{t('levels completed')}</Text>
           </View>
         </View>
 
         <TouchableOpacity style={styles.optionRow} onPress={goToEditProfile}>
-          <Text style={styles.optionText}>{t('Edit profile')}</Text>
+          <Text style={styles.optionText}>{t('Edit profile information')}</Text>
           <Image style={styles.chevron} resizeMode="contain" source={chevronRight}></Image>
         </TouchableOpacity>
+
+        {
+          user.allLevelsCompleted && <>
+            <View style={styles.divisor}>
+              <View style={styles.divisorLine}></View>
+              <Text style={styles.divisorText}>{t('All levels complete')}</Text>
+              <View style={styles.divisorLine}></View>
+            </View>
+
+            <Button type="primary" style={styles.btnCompletion}>
+              <Text style={styles.btnCompletionText}>{t('View completion certificate')}</Text>
+            </Button>
+          </>
+        }
 
         <View style={styles.divisor}>
           <View style={styles.divisorLine}></View>
@@ -85,13 +104,13 @@ const styles = StyleSheet.create({
   displayName: {
     color: Colors.BTN_PRIMARY,
     fontFamily: Fonts.BOLD,
-    fontSize: scale(36),
+    fontSize: scale(28),
     marginTop: scale(8),
   },
   email: {
     color: Colors.LIGHT_GREEN_TEXT,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(18),
   },
   box: {
     display: 'flex',
@@ -107,20 +126,21 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'space-around',
     alignItems: 'center',
-    width: '40%',
-    padding: scale(16),
+    width: '30%',
+    paddingHorizontal: scale(8),
+    paddingVertical: scale(16),
   },
   boxColMainContent: {
     color: Colors.WHITE,
     fontFamily: Fonts.BOLD,
-    fontSize: scale(48),
+    fontSize: scale(32),
   },
   boxColSecondaryContent: {
     color: Colors.WHITE,
-    fontFamily: Fonts.LIGHT,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontFamily: Fonts.REGULAR,
+    fontSize: scale(14),
     textAlign: 'center',
-    lineHeight: Dimen.FONT_SIZE_DEFAULT,
+    lineHeight: scale(14),
   },
   separator: {
     marginVertical: scale(16),
@@ -128,7 +148,7 @@ const styles = StyleSheet.create({
     width: 1,
   },
   optionRow: {
-    paddingHorizontal: scale(48),
+    paddingHorizontal: scale(16),
     paddingVertical: scale(32),
     display: 'flex',
     flexDirection: 'row',
@@ -137,9 +157,9 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
   },
   optionText: {
-    color: Colors.PRIMARY_TEXT,
+    color: '#ADA572',
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: scale(16),
   },
   chevron: {
     height: scale(20),
@@ -160,7 +180,18 @@ const styles = StyleSheet.create({
   divisorText: {
     color: Colors.BTN_PRIMARY,
     fontFamily: Fonts.BOLD,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: scale(14),
+  },
+  btnCompletion: {
+    marginTop: scale(8),
+    marginBottom: scale(40),
+    paddingVertical: scale(4),
+    paddingHorizontal: scale(32)
+  },
+  btnCompletionText: {
+    color: Colors.BTN_PRIMARY_TEXT,
+    fontFamily: Fonts.REGULAR,
+    fontSize: scale(12),
   },
   btn: {
     marginTop: scale(16),

@@ -8,4 +8,6 @@ export interface User {
   zipCode: string;
   completedTutorial: boolean;
   providerId: string;
+  allLevelsCompleted: boolean;
+  journalEntriesCount: number;
 }

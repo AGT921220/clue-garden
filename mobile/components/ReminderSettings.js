@@ -11,14 +11,19 @@ const ReminderSettings = ({ style, settings, updateSetting }) => {
   return (
     <View style={style}>
       <View style={styles.row}>
-        <Text style={styles.option}>{t('Allow notifications')}</Text>
-        <Switch value={settings.notifications} onValueChange={updateSetting('notifications')} />
+        <Text style={styles.option}>{t('Enable daily reminders')}</Text>
+        <Switch
+          ios_backgroundColor="grey"
+          trackColor={{false:"grey", true: Colors.TITLES}}
+          value={settings.notifications}
+          onValueChange={updateSetting('notifications')}
+        />
       </View>
 
       {
         settings.notifications ?
           <View style={styles.row}>
-            <Text style={styles.option}>{t('When do you want to get notified?')}</Text>
+            <Text style={styles.option}>{t('Set reminders to')}</Text>
             <TimeInput value={settings.hour} onChangeValue={updateSetting('hour')} />
           </View> :
           null
@@ -34,12 +39,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     width: '100%',
-    marginVertical: scale(16),
+    marginVertical: scale(4),
   },
   option: {
-    color: Colors.PRIMARY_TEXT,
+    color: '#ADA572',
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: scale(14),
     width: '75%'
   },
 });

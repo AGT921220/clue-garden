@@ -36,10 +36,10 @@ const styles = StyleSheet.create({
     marginHorizontal: '5%',
   },
   title: {
-    color: Colors.LIGHT_GREEN_TEXT,
+    color: Colors.TITLES,
     fontFamily: Fonts.BOLD,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
-    marginVertical: scale(24),
+    fontSize: scale(24),
+    marginVertical: scale(8),
     flex: 1,
     textAlign: 'center',
   },

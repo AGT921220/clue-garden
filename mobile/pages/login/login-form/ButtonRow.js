@@ -11,11 +11,11 @@ import { translate as t } from '../../../intl';
 const ButtonRow = ({ onPressEmail, onPressFacebook, onPressGoogle }) => {
   return (
     <View style={styles.self}>
-      <Button type="outline" onPress={onPressFacebook}>
-        <Icon name="facebook-f" size={scale(28)} color={Colors.BTN_PRIMARY} />
+      <Button type="outline" onPress={onPressFacebook} style={styles.socialBtn}>
+        <Icon name="facebook-f" size={scale(18)} color={Colors.BTN_PRIMARY} />
       </Button>
-      <Button type="outline" onPress={onPressGoogle}>
-        <Icon name="google" size={scale(28)} color={Colors.BTN_PRIMARY} />
+      <Button type="outline" onPress={onPressGoogle} style={styles.socialBtn}>
+        <Icon name="google" size={scale(18)} color={Colors.BTN_PRIMARY} />
       </Button>
       <Button type="primary" onPress={onPressEmail}>
         <Text style={styles.loginBtn}>{t('Log in')}</Text>
@@ -31,10 +31,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'stretch'
   },
+  socialBtn: {
+    height: scale(36),
+    width: scale(36),
+  },
   loginBtn: {
     color: Colors.BTN_PRIMARY_TEXT,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(14),
   }
 });
 

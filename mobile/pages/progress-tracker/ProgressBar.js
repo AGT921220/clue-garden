@@ -3,9 +3,8 @@ import { Text, View, StyleSheet, Animated, Image } from 'react-native';
 import PropTypes from 'prop-types';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
-import capitalize from 'lodash/capitalize';
 
-import { Colors, Dimen, Fonts } from '../../constants';
+import { Colors, Fonts } from '../../constants';
 import { translate as t } from '../../intl';
 import wisdom from '../../assets/icons/progress/wisdom.png';
 import focus from '../../assets/icons/progress/focus.png';
@@ -54,18 +53,18 @@ const ProgressBar = ({ style, done, total, name, color }) => {
             style={[{
               width: '100%',
               height: '100%',
-              borderRadius: scale(21),
+              borderRadius: scale(12),
             }]}
             colors={color}
             start={[0, 1]}
             end={[1, 0]}
-            ></LinearGradient>
+          />
         </Animated.View>
         <View style={{
           flex: 1 - progress
         }}></View>
         <View style={styles.overlay}>
-          <Text style={styles.text}>{capitalize(t(name))}</Text>
+          <Text style={styles.text}>{t(name)}</Text>
           <Text style={styles.text}>{done}/{total}</Text>
         </View>
       </View>
@@ -80,7 +79,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     width: '100%',
-    height: scale(58),
+    height: scale(32),
   },
   bar: {
     display: 'flex',
@@ -89,14 +88,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Colors.TEXT_INPUT_BG,
     borderRadius: scale(32),
-    height: scale(58),
-    width: '80%',
-    padding: scale(8),
+    height: scale(32),
+    width: '85%',
+    padding: scale(4),
   },
   iconContainer: {
     height: '100%',
     padding: 5,
-    width: '20%',
+    width: '15%',
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center'
@@ -107,14 +106,13 @@ const styles = StyleSheet.create({
   },
   progressIndicator: {
     height: '100%',
-    borderRadius: scale(21),
   },
   overlay: {
     position: 'absolute',
-    top: scale(8),
-    left: scale(8),
-    bottom: scale(8),
-    right: scale(8),
+    top: scale(1),
+    left: scale(1),
+    bottom: scale(1),
+    right: scale(1),
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -125,7 +123,7 @@ const styles = StyleSheet.create({
   text: {
     color: Colors.TEXT_LIGHT,
     fontFamily: Fonts.BOLD,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: scale(12),
   },
 });
 

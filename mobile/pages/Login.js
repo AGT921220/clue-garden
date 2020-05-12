@@ -73,6 +73,8 @@ const Login = ({ dispatch }) => {
             resizeMode="contain"
           />
 
+          <Text style={styles.title}>{t('Log in to ClueGarden')}</Text>
+
           <LoginForm
             onPressEmail={loginWithEmailPassword}
             onPressFacebook={loginWithFacebook}
@@ -83,7 +85,7 @@ const Login = ({ dispatch }) => {
 
         <View style={styles.row}>
           <Text style={styles.dontHaveAccount}>{t('Don\'t have an account?')}</Text>
-          <Button type="flat" onPress={signup}>
+          <Button type="primary" style={styles.registerButton} onPress={signup}>
             <Text style={styles.register}>{t('Register Here')}</Text>
           </Button>
         </View>
@@ -111,28 +113,40 @@ const styles = StyleSheet.create({
     height: '100%'
   },
   logo: {
-    height: scale(128),
-    width: scale(128),
+    height: scale(80),
+    width: scale(80),
     marginTop: scale(64),
     marginBottom: scale(64),
     alignSelf: 'center'
   },
+  title: {
+    color: Colors.TITLES,
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(24),
+    textAlign: 'center',
+    marginBottom: scale(32)
+  },
   row: {
     display: 'flex',
-    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: scale(36),
+    marginBottom: scale(36),
   },
   dontHaveAccount: {
-    color: Colors.LIGHT_GREEN_TEXT,
+    color: Colors.DARKER_TEXT,
     fontFamily: Fonts.REGULAR,
-    fontSize: moderateScale(14)
+    fontSize: moderateScale(16)
+  },
+  registerButton: {
+    minWidth: 'auto',
+    paddingVertical: scale(2),
+    paddingHorizontal: scale(12),
+    marginTop: scale(8)
   },
   register: {
-    color: Colors.DARK_GREEN_TEXT,
+    color: Colors.WHITE,
     fontFamily: Fonts.BOLD,
-    fontSize: moderateScale(14)
+    fontSize: moderateScale(12)
   },
 });
 

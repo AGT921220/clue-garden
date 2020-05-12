@@ -36,6 +36,7 @@ const LoginForm = ({
       <FieldWrapper error={errors.email} touched={touched.email} required>
         <Input
           value={values.email}
+          style={{ marginBottom: scale(20) }}
           onChangeText={onChange('email')}
           onBlurText={onBlur('email')}
           placeholder={t('Email')}
@@ -76,7 +77,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'stretch',
     backgroundColor: 'transparent',
-    marginHorizontal: scale(64)
+    marginHorizontal: scale(58)
   },
   row: {
     display: 'flex',
@@ -87,7 +88,7 @@ const styles = StyleSheet.create({
   forgotPwd: {
     color: Colors.DARKER_TEXT,
     fontFamily: Fonts.REGULAR,
-    fontSize: scale(16),
+    fontSize: scale(14),
     marginBottom: scale(24)
   }
 });

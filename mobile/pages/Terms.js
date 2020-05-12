@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, ScrollView, StyleSheet } from 'react-native';
+import { Text, ScrollView, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 
@@ -12,7 +12,9 @@ const Terms = () => {
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
       <ScrollView contentContainerStyle={styles.self}>
-        <Text style={styles.title}>{t('Terms & Conditions')}</Text>
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>{t('Terms & Conditions')}</Text>
+        </View>
 
         <Text style={styles.paragraph}>{t('Welcome to ClueGarden! Please only use this service if you agree with the following terms and conditions.')}</Text>
 
@@ -92,7 +94,7 @@ const Terms = () => {
         <Text style={styles.subtitle}>{t('Contact Us')}</Text>
         <Text style={styles.paragraph}>{t('If you have any questions about these terms and conditions, please contact us.')}</Text>
 
-        <Text style={styles.paragraph}>{t('Thank you. And now, enjoy ClueGarden!')}</Text>
+        <Text style={styles.subtitle}>{t('Thank you. And now, enjoy ClueGarden!')}</Text>
       </ScrollView>
     </LinearGradient>
   );
@@ -108,28 +110,32 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
     paddingBottom: scale(100),
+    paddingHorizontal: scale(20),
+  },
+  titleContainer: {
+    paddingBottom: scale(8),
+    borderBottomWidth: 1,
+    width: '100%',
+    borderBottomColor: Colors.SEPARATOR,
+    marginBottom: scale(12),
   },
   title: {
+    color: Colors.TITLES,
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(24),
     alignSelf: 'center',
-    color: Colors.PRIMARY_TEXT,
-    fontFamily: Fonts.EXTRA_BOLD,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
-    marginTop: scale(8),
-    marginBottom: scale(20),
   },
   subtitle: {
-    color: Colors.PRIMARY_TEXT,
+    color: Colors.DARK_TEXT,
     fontFamily: Fonts.BOLD,
-    fontSize: Dimen.FONT_SIZE_MEDIUM,
-    marginHorizontal: scale(16),
+    fontSize: scale(16),
     marginVertical: scale(8),
     marginBottom: scale(6),
   },
   paragraph: {
-    color: Colors.PRIMARY_TEXT,
+    color: Colors.DARK_TEXT,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_MEDIUM,
-    marginHorizontal: scale(16),
+    fontSize: scale(16),
     marginVertical: scale(8),
   },
 });

@@ -3,7 +3,7 @@ import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
 import { call, getContext, put, select, take } from 'redux-saga/effects';
 
-import { selectors as authSelectors } from '../auth.module';
+import { Creators as AuthCreators, selectors as authSelectors } from '../auth.module';
 import { Creators as FeedbackCreators } from '../feedback.module';
 import { Creators as LevelCreators, selectors as levelSelectors } from '../level.module';
 import { Challenge } from '../models/Challenge';
@@ -104,6 +104,10 @@ function* finishChallenge(): SagaIterator {
         yield put(ProgressCreators.clearProgress());
       } else {
         yield put(ProgressCreators.updateProgress({ id, topic }));
+
+        if (noMoreLevels) {
+          yield put(AuthCreators.allLevelsCompleted());
+        }
       }
 
       yield put(ChallengesCreators.finishChallenge({ topic }));

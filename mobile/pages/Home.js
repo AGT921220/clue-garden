@@ -10,6 +10,7 @@ import DecisionModal from '../components/DecisionModal';
 import Roulette from './home/Roulette';
 import TopBar from '../components/TopBar';
 import Button from '../components/Button';
+import ContentContainer from '../components/ContentContainer';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
@@ -68,15 +69,17 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
       <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
         <TopBar />
         <SafeAreaView style={styles.self}>
+          <ContentContainer>
           <Text
             style={[
               styles.prompt,
               {
-                marginBottom: scale(8),
+                marginBottom: scale(16),
+                alignSelf: 'center'
               }
             ]}
           >
-            {t('Choose your topic for today')}
+            {t('What do you want to explore today?')}
           </Text>
           <Roulette
             width={rouletteWidth}
@@ -85,11 +88,11 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
             progressPerTopic={progressPerTopic}
           />
           <View style={styles.row}>
-            <Text style={styles.prompt}>{t('or')}</Text>
             <Button type="primary" style={styles.btn} onPress={chooseOne}>
-              <Text style={styles.btnText}>{t('Let us choose one for you')}</Text>
+              <Text style={styles.btnText}>{t('or let us choose one for you')}</Text>
             </Button>
           </View>
+          </ContentContainer>
         </SafeAreaView>
       </LinearGradient>
       <AlertModal
@@ -135,9 +138,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   prompt: {
-    color: Colors.PRIMARY_TEXT,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT - scale(2),
+    color: Colors.TITLES,
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(14),
   },
   promptSmall: {
     color: Colors.PRIMARY_TEXT,
@@ -154,11 +157,12 @@ const styles = StyleSheet.create({
   },
   btn: {
     marginLeft: scale(8),
+    paddingVertical: scale(4)
   },
   btnText: {
     color: Colors.BTN_PRIMARY_TEXT,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT - scale(8),
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(12),
   },
 });
 

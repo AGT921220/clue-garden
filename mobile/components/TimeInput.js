@@ -23,7 +23,7 @@ const TimeInput = ({ style, value, onChangeValue }) => {
     <>
       <TouchableOpacity style={[styles.self, style]} onPress={show}>
         <Text style={styles.text}>
-          {moment(`${value}`, 'h').format('ha').toUpperCase()}
+          {moment(`${value}`, 'h').format('h:mm a').toUpperCase()}
         </Text>
       </TouchableOpacity>
       <DropdownModal
@@ -40,14 +40,10 @@ const TimeInput = ({ style, value, onChangeValue }) => {
 }
 
 const styles = StyleSheet.create({
-  self: {
-    paddingHorizontal: scale(8),
-    paddingVertical: scale(8),
-  },
   text: {
     color: Colors.PRIMARY_TEXT,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(14),
   },
 });
 

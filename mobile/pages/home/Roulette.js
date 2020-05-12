@@ -36,7 +36,7 @@ const Roulette = ({ width, items, onPress, style, progressPerTopic }) => {
       return;
     }
 
-    const tapped = items[idx];
+    const tapped = items[(idx + 1) % items.length];
     onPress(tapped);
   }, [params, onPress]);
 

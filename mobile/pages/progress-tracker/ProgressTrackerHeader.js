@@ -3,7 +3,7 @@ import { Text, View, StyleSheet } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 
-import { Colors, Dimen, Fonts } from '../../constants';
+import { Colors, Fonts } from '../../constants';
 import { translate as t } from '../../intl';
 
 const ProgressTrackerHeader = ({ level, done, total }) => {
@@ -13,11 +13,9 @@ const ProgressTrackerHeader = ({ level, done, total }) => {
       <Text style={styles.progress}>{t('Level')} {level}</Text>
 
       <View style={styles.row}>
-        <Text style={styles.challenges}>{t('Challenges')}</Text>
-        <Text style={styles.fraction}>{done}/{total} {t('completed')}</Text>
+        <Text style={styles.challenges}>{t('Challenges completed:')}</Text>
+        <Text style={styles.fraction}>{done}/{total}</Text>
       </View>
-
-      <View style={styles.separator} />
     </View>
   );
 }
@@ -28,42 +26,40 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'flex-start',
     alignItems: 'stretch',
-    marginTop: scale(16),
+    marginTop: scale(8),
   },
   row: {
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: scale(32),
+    marginTop: scale(24),
+    paddingHorizontal: scale(8),
+    paddingBottom: scale(4),
+    borderBottomColor: Colors.SEPARATOR,
+    borderBottomWidth: 1,
   },
   title: {
-    color: Colors.LIGHT_GREEN_TEXT,
-    fontFamily: Fonts.LIGHT,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(24),
     textAlign: 'center',
+    color: Colors.TITLES,
   },
   progress: {
-    color: Colors.DARK_GREEN_TEXT,
-    fontFamily: Fonts.BOLD,
-    fontSize: scale(36),
+    color: Colors.LIGHT_GREEN_TEXT,
+    fontFamily: Fonts.REGULAR,
+    fontSize: scale(16),
     textAlign: 'center',
   },
   challenges: {
-    color: Colors.LIGHT_GREEN_TEXT,
-    fontFamily: Fonts.LIGHT,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    color: Colors.TITLES,
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(16),
   },
   fraction: {
-    color: Colors.LIGHT_GREEN_TEXT,
+    color: Colors.TITLES,
     fontFamily: Fonts.BOLD,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
-  },
-  separator: {
-    marginTop: scale(16),
-    height: .5,
-    width: '100%',
-    backgroundColor: Colors.LIGHT_GREEN_TEXT,
+    fontSize: scale(16),
   },
 });
 

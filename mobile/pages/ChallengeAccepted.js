@@ -105,7 +105,7 @@ const ChallengeAccepted = ({ challenge, activeUser, changedCurrentChallengeAt, d
             </View>
 
             <Button style={styles.complete} type="secondary" onPress={complete}>
-              <Text style={styles.btnText}>{t('I\'ve completed this challenge')}</Text>
+              <Text style={[styles.btnText, { color: backgroundColors[challenge.topic] }]}>{t('I\'ve completed this challenge')}</Text>
             </Button>
             <View style={styles.row}>
               {

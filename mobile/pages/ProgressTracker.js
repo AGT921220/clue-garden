@@ -22,7 +22,7 @@ const ProgressTracker = ({ navigation, level, progress: { done, total }, progres
           renderItem={({ item, index }) =>
             <ProgressBar
               style={{
-                marginVertical: scale(8),
+                marginVertical: scale(16),
                 marginTop: index === 0 ? scale(16) : 0,
               }}
               {...item}

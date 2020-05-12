@@ -1,36 +1,29 @@
 import React from 'react';
-import { Dimensions, Text, ScrollView, View, StyleSheet } from 'react-native';
+import { Dimensions, Text, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { connect } from 'react-redux';
 import { challengesSelectors, ChallengesCreators, RoutingCreators, progressSelectors } from '@clue-garden/core';
 import { scale } from 'react-native-size-matters';
+import Carousel, { Pagination } from 'react-native-snap-carousel';
 
-import Accordion from '../components/Accordion';
 import InspiringQuote from './challenge-detail/InspiringQuote';
 import Button from '../components/Button';
 import TopBar from '../components/TopBar';
-import AlertModal from '../components/AlertModal';
 import ContentContainer from '../components/ContentContainer';
 import { Colors, Dimen, Fonts } from '../constants';
 import ChallengeDetailHeader from './challenge-detail/ChallengeDetailHeader';
 import { translate as t } from '../intl';
 
-const ChallengeDetail = ({ challenge, dispatch, progress: { done, total }, navigation }) => {
-  const [openAlertModal, setOpenAlertModal] = React.useState(false);
-  const [selected, setSelected] = React.useState({});
-  const selectionCallback = React.useCallback((index) => {
-    if (index >= 0) {
-      setSelected({ ...selected, [index]: true });
-    }
-  }, [setSelected, selected]);
+const DEVICE_WIDTH = Dimensions.get('window').width;
+const DEVICE_HEIGHT = Dimensions.get('window').height;
+
+const ChallengeDetail = ({ challenge, dispatch, navigation }) => {
+  const [activeStep, setActiveStep] = React.useState(0);
+  const carouselRef = React.useRef(null);
 
   const goToChallenge = React.useCallback(() => {
-    if (Object.keys(selected).length === challenge.quotes.length) {
-      dispatch(ChallengesCreators.requestStartChallenge({ id: challenge.id }));
-    } else {
-      setOpenAlertModal(true)
-    }
-  }, [dispatch, selected, challenge]);
+    dispatch(ChallengesCreators.requestStartChallenge({ id: challenge.id }));
+  }, [dispatch, challenge]);
 
   const goBack = React.useCallback(() => {
     dispatch(RoutingCreators.goBack());
@@ -39,42 +32,61 @@ const ChallengeDetail = ({ challenge, dispatch, progress: { done, total }, navig
   return (
     <>
       <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
-        <TopBar hideLogo />
+        <TopBar />
         <ContentContainer>
+          <ChallengeDetailHeader style={{ marginHorizontal: scale(32) }} goBack={goBack} topic={navigation.getParam('topic')} />
           {
-            challenge ?
-              <Accordion
-                selectionCallback={selectionCallback}
-                style={{ marginHorizontal: scale(32) }}
+            challenge
+            ? <>
+              <Carousel
+                ref={(c) => { carouselRef.current = c; }}
+                layout={"default"}
                 data={challenge.quotes}
-                renderItem={InspiringQuote}
-                HeaderComponent={<ChallengeDetailHeader goBack={goBack} topic={navigation.getParam('topic')} done={done} total={total} />}
-                FooterComponent={
-                  <View style={styles.footer}>
-                    <Button type="primary" style={styles.btn} onPress={goToChallenge}>
-                      <Text style={styles.btnTextPrimary}>{t('See challenge')}</Text>
-                    </Button>
-                  </View>
-                }
-              /> :
-              <ScrollView>
-                <ChallengeDetailHeader style={{ marginHorizontal: scale(32) }} goBack={goBack} topic={navigation.getParam('topic')} done={done} total={total} />
-                <Text style={styles.placeholder}>{t('You\'ve completed all challenges in this level for')} {t(navigation.getParam('topic'))}!</Text>
+                renderItem={({item, index}) => (
+                  <>
+                    <InspiringQuote item={item} />
+                    {
+                      index === 2 && <View style={styles.footer}>
+                        <Button type="primary" style={styles.btn} onPress={goToChallenge}>
+                          <Text style={styles.btnTextPrimary}>{t('View challenge')}</Text>
+                        </Button>
+                      </View>
+                    }
+                  </>
+                )}
+                sliderHeight={DEVICE_HEIGHT * 0.5}
+                sliderWidth={DEVICE_WIDTH}
+                itemWidth={DEVICE_WIDTH}
+                onSnapToItem={(index) => setActiveStep(index)}
+              />
+              <Pagination
+                dotsLength={challenge.quotes.length}
+                containerStyle={{position: "absolute", bottom: scale(0), alignSelf: 'center'}}
+                activeDotIndex={activeStep}
+                dotColor={'#C5BD83'}
+                dotStyle={{
+                  width: 12,
+                  height: 12,
+                  borderRadius: 12
+                }}
+                carouselRef={carouselRef.current}
+                inactiveDotColor={"transparent"}
+                inactiveDotScale={1}
+                inactiveDotStyle={{ borderColor: '#C5BD83', borderWidth: 1 }}
+                animatedDuration={0}
+                tappableDots
+              />
+            </>
+            : <>
+              <Text style={styles.placeholder}>{t('You\'ve completed all challenges in this level for')} {t(navigation.getParam('topic'))}!</Text>
 
-                <Button type="primary" style={styles.placeholderBtn} onPress={goBack}>
-                  <Text style={styles.btnTextPrimary}>{t('Choose another')}</Text>
-                </Button>
-              </ScrollView>
+              <Button type="primary" style={styles.placeholderBtn} onPress={goBack}>
+                <Text style={styles.btnTextPrimary}>{t('Choose another')}</Text>
+              </Button>
+            </>
           }
         </ContentContainer>
       </LinearGradient>
-      <AlertModal
-        open={openAlertModal}
-        title={t('Attention,')}
-        subtitle={t('Please read through each quote to continue')}
-        okLabel={t('Ok')}
-        close={() => setOpenAlertModal(false)}
-      />
     </>
   );
 }

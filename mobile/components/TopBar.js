@@ -50,8 +50,8 @@ const TopBar = ({ invertColors, hideLogo, hideUserIcon, level, navigation, onlyL
         onPress={goToHome}
       >
         <Image
-        style={styles.appLogo}
-        source={invertColors ? appLogoInverted : appLogoH}
+          style={styles.appLogo}
+          source={invertColors ? appLogoInverted : appLogoH}
           resizeMode="contain"
         />
       </TouchableOpacity>
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     marginLeft: scale(24)
   },
   appLogoWrapper: {
-    width: '50%',
+    width: '40%',
     marginTop: scale(10),
   },
   appLogo: {

@@ -31,6 +31,11 @@ function* sendFeedback(): SagaIterator {
     const { body } = send.payload;
     try {
       yield call(
+        rsf.firestore.updateDocument,
+        `users/${user.id}`,
+        { journalEntriesCount: (user.journalEntriesCount || 0) + 1 },
+      );
+      yield call(
         rsf.firestore.addDocument,
         `journal/${user.id}/entries`,
         {

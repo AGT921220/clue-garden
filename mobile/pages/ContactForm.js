@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions, ImageBackground, Keyboard, Text, View, SafeAreaView, ScrollView, StyleSheet } from 'react-native';
+import { ImageBackground, Keyboard, Text, View, SafeAreaView, ScrollView, StyleSheet } from 'react-native';
 import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
 import { ContactCreators, ErrorCreators, AppError } from '@clue-garden/core';
@@ -15,7 +15,6 @@ import { translate as t } from '../intl';
 
 const ContactForm = ({ dispatch }) => {
   const inputAccessoryViewId = '731b7925-ac6a-4055-8721-c6b079cfc5ba';
-  const { height } = Dimensions.get('window');
   const [message, setMessage] = React.useState('');
   const [sent, setSent] = React.useState(false);
 
@@ -45,18 +44,15 @@ const ContactForm = ({ dispatch }) => {
         <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
           <KeyboardAvoidingViewIos behavior="position">
             <View style={styles.self}>
-              <Text
-                style={[
-                  styles.welcome,
-                  {
-                    marginVertical: height < 600 ?
-                      scale(8) :
-                      scale(32),
-                  }
-                ]}
-              >
-                {t('How can we help you?')}
+              <Text style={styles.at}>@</Text>
+              <Text style={styles.welcome}>
+                {t('Contact Us')}
               </Text>
+
+              <View style={styles.reflectContainer}>
+                <Text style={styles.reflectTitle}>{t('We’d love to hear from you')}</Text>
+                <Text style={styles.reflectBody}>{t('Please tell us how we can assist you. We’ll get back to you as soon as possible.')}</Text>
+              </View>
 
               <KeyboardAvoidingViewAndroid
                 behavior="padding"
@@ -85,13 +81,13 @@ const ContactForm = ({ dispatch }) => {
                 {
                   sent ?
                     <View style={styles.thankYouContainer}>
-                      <Text style={styles.thankYou}>{t('Thank you for your time!')}</Text>
+                      <Text style={styles.thankYou}>{t('Thank you for contacting us!')}</Text>
                       <Button type="outline" style={styles.outlineBtn} onPress={resetForm}>
                         <Text style={styles.outlineBtnText}>{t('Send us another message')}</Text>
                       </Button>
                     </View> :
                     <Button type="secondary" onPress={sendMessage}>
-                      <Text style={styles.btnText}>{t('Send')}</Text>
+                      <Text style={styles.btnText}>{t('Submit')}</Text>
                     </Button>
                 }
               </View>
@@ -116,10 +112,35 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  welcome: {
+  at: {
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
+    fontSize: scale(60),
+  },
+  welcome: {
+    color: Colors.WHITE,
+    fontFamily: Fonts.BOLD,
     fontSize: Dimen.FONT_SIZE_DEFAULT,
+    marginBottom: scale(16),
+  },
+  reflectContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+    alignItems: 'stretch',
+    alignSelf: 'stretch',
+    marginVertical: scale(8),
+    paddingHorizontal: scale(16),
+  },
+  reflectTitle: {
+    color: Colors.WHITE,
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(20),
+  },
+  reflectBody: {
+    color: Colors.WHITE,
+    fontFamily: Fonts.REGULAR,
+    fontSize: scale(14),
   },
   row: {
     alignSelf: 'stretch',
@@ -132,7 +153,7 @@ const styles = StyleSheet.create({
   btnText: {
     color: Colors.DARK_GREEN_TEXT,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: scale(16),
   },
   thankYouContainer: {
     display: 'flex',
@@ -143,7 +164,7 @@ const styles = StyleSheet.create({
   thankYou: {
     color: Colors.WHITE,
     fontFamily: Fonts.BOLD,
-    fontSize: scale(28),
+    fontSize: scale(16),
     marginBottom: scale(16),
   },
   outlineBtn: {
@@ -154,7 +175,7 @@ const styles = StyleSheet.create({
   outlineBtnText: {
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: scale(16),
   },
 });
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TextInput, StyleSheet } from 'react-native';
+import { TextInput, StyleSheet, Platform } from 'react-native';
 import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 
@@ -28,10 +28,10 @@ const styles = StyleSheet.create({
     borderRadius: scale(32),
     color: Colors.TEXT_INPUT_COLOR,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: scale(14),
     paddingHorizontal: scale(16),
-    paddingVertical: scale(4),
-    marginBottom: scale(8)
+    paddingVertical: scale(Platform.select({ ios: 8, android: 4 })),
+    marginBottom: scale(8),
   }
 });
 

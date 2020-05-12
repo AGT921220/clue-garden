@@ -34,7 +34,6 @@ const styles = StyleSheet.create({
   self: {
     marginHorizontal: scale(16),
     marginTop: scale(8 - adjustment),
-    marginBottom: scale(24 - adjustment),
     paddingHorizontal: scale(16),
     paddingVertical: scale(32),
     display: 'flex',

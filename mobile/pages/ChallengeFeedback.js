@@ -10,7 +10,7 @@ import InputAccessoryView from '../components/InputAccessoryView';
 import Button from '../components/Button';
 import { KeyboardAvoidingViewAndroid, KeyboardAvoidingViewIos } from '../components/PlatformSpecificKeyboardAvoidingViews';
 import TopBar from '../components/TopBar';
-import { Colors, Dimen, Fonts } from '../constants';
+import { Colors, Fonts } from '../constants';
 import { translate as t } from '../intl';
 import LongTextInput from '../components/LongTextInput';
 
@@ -68,7 +68,7 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
 
               <View style={styles.reflectContainer}>
                 <Text style={styles.reflectTitle}>{t('Reflect on this challenge')}</Text>
-                <Text style={styles.reflectBody}>{t('Record any thoughts or feeling related to this experience.')}</Text>
+                <Text style={styles.reflectBody}>{t('Record any thoughts or feelings you experienced. Your journal is personal and private!')}</Text>
               </View>
 
               <KeyboardAvoidingViewAndroid
@@ -98,20 +98,20 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
               {
                 sent ?
                   <>
-                    <Text style={[styles.reflectTitle, { marginBottom: scale(16) }]}>{t('thanks!')}</Text>
+                    <Text style={[styles.reflectTitle, { fontSize: scale(16), marginBottom: scale(16) }]}>{t('Your entry has been submitted.')}</Text>
 
                     <Button type="outline" style={styles.outlineBtn} onPress={goToProgress}>
-                      <Text style={styles.altBtnText}>{t('view my progress')}</Text>
+                      <Text style={[styles.altBtnText, { fontFamily: Fonts.REGULAR, fontSize: scale(14) }]}>{t('View my progress')}</Text>
                     </Button>
                   </> :
                   <>
                     <Button type="secondary" onPress={sendFeedback} style={styles.button}>
-                      <Text style={styles.btnText}>{t('Submit')}</Text>
+                      <Text style={styles.btnText}>{t('Submit journal entry')}</Text>
                     </Button>
 
                     <View style={styles.row}>
                       <Button type="flat" style={{ paddingHorizontal: 0, marginLeft: scale(4) }} onPress={skip}>
-                        <Text style={styles.altBtnText}>{t('or Skip')}</Text>
+                        <Text style={styles.altBtnText}>{t('or skip')}</Text>
                       </Button>
                     </View>
                   </>
@@ -164,20 +164,20 @@ const styles = StyleSheet.create({
   reflectTitle: {
     color: Colors.WHITE,
     fontFamily: Fonts.BOLD,
-    fontSize: scale(28 - adjustment),
+    fontSize: scale(20),
   },
   reflectBody: {
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT - adjustment,
+    fontSize: scale(14),
   },
   button: {
     paddingVertical: scale(8 - adjustment),
   },
   btnText: {
-    color: Colors.TEXT_BLUE,
+    color: Colors.TITLES,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT - adjustment,
+    fontSize: scale(16),
   },
   row: {
     display: 'flex',
@@ -187,8 +187,8 @@ const styles = StyleSheet.create({
   },
   altBtnText: {
     color: Colors.WHITE,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT - adjustment,
+    fontFamily: Fonts.BOLD,
+    fontSize: scale(12),
   },
   outlineBtn: {
     borderColor: Colors.WHITE,

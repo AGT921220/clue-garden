@@ -159,6 +159,7 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
           `users/${user.uid}`,
           {
             level: 1,
+            journalEntriesCount: 0,
             progress: {},
             settings: { notifications: false },
           },
@@ -249,6 +250,7 @@ function* signup(): SagaIterator {
           country: payload.country,
           zipCode: payload.zipCode,
           level: 1,
+          journalEntriesCount: 0,
           progress: {},
           settings: { notifications: false },
         }),
@@ -336,6 +338,26 @@ function* completeTutorial(): SagaIterator {
   }
 }
 
+function* allLevelsCompleted(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  while (yield take(AuthTypes.ALL_LEVELS_COMPLETED)) {
+    try {
+      yield put(LoadingCreators.startLoading());
+      const user: User = yield select(authSelectors.selectActiveUser);
+
+      yield call(
+        rsf.firestore.updateDocument,
+        `users/${user.id}`,
+        { allLevelsCompleted: true },
+      );
+    } catch (error) {
+      yield put(LoadingCreators.finishLoading());
+    } finally {
+      yield put(LoadingCreators.finishLoading());
+    }
+  }
+}
+
 export const sagas = [
   syncUser,
   startSyncUserData,
@@ -350,4 +372,5 @@ export const sagas = [
   signup,
   editProfile,
   completeTutorial,
+  allLevelsCompleted,
 ];

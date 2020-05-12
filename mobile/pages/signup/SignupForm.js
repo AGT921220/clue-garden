@@ -31,7 +31,6 @@ const SignupForm = ({
 
   return (
     <View style={styles.self}>
-      <Text style={styles.title}>Sign Up</Text>
       <FieldWrapper error={errors.email} touched={touched.email} required>
         <Input
           style={styles.input}
@@ -145,24 +144,17 @@ const styles = StyleSheet.create({
     marginHorizontal: scale(48),
     paddingBottom: scale(200),
   },
-  title: {
-    color: Colors.PRIMARY_TEXT,
-    fontFamily: Fonts.BOLD,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
-    marginBottom: scale(24),
-    alignSelf: 'center',
-  },
   input: {
     marginBottom: scale(16)
   },
   button: {
     width: '50%',
-    marginTop: scale(12),
+    marginTop: scale(8),
   },
   signupBtn: {
     color: Colors.BTN_PRIMARY_TEXT,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: scale(16),
   },
 });
 
