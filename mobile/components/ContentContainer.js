@@ -13,7 +13,7 @@ const ContentContainer = ({children}) => {
 const windowHeight = Dimensions.get('window').height
 
 const hasNotch = Platform.OS === "ios" && (windowHeight > 800)
-const minus = hasNotch ? scale(260) : scale(200);
+const minus = hasNotch ? scale(290) : scale(200);
 
 const styles = StyleSheet.create({
   self: {

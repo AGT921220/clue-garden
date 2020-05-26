@@ -42,9 +42,9 @@ const LevelCompleted = ({ dispatch, level, navigation }) => {
             </Button>
             <Text style={styles.socialText}>{t('Share the good news:')}</Text>
             <View style={styles.socialContainer}>
-              <Image style={styles.socialLogo} source={facebook} resizeMode="contain" />
-              <Image style={styles.socialLogo} source={twitter} resizeMode="contain" />
-              <Image style={styles.socialLogo} source={linkedin} resizeMode="contain" />
+              <Button type="outline" style={[styles.button, styles.shareButton]}>
+                <Text style={[styles.btnText, {color: 'white', fontSize: customScale(16)}]}>{t('Share with friends!')}</Text>
+              </Button>
             </View>
           </View>
         </ScrollView>
@@ -109,6 +109,11 @@ const styles = StyleSheet.create({
   button: {
     marginBottom: customScale(40)
   },
+  shareButton:  {
+    borderColor: 'white',
+    paddingVertical: customScale(6),
+    paddingHorizontal: customScale(16),
+  },
   btnText: {
     fontFamily: Fonts.REGULAR,
     fontSize: customScale(Dimen.FONT_SIZE_DEFAULT),
@@ -122,13 +127,8 @@ const styles = StyleSheet.create({
   },
   socialContainer: {
     flexDirection: 'row',
-    width: customScale(120),
-    justifyContent: 'space-between',
+    justifyContent: 'center',
   },
-  socialLogo: {
-    height: customScale(32),
-    width: customScale(32),
-  }
 });
 
 const mapStateToProps = state => ({

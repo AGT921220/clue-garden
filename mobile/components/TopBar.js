@@ -29,6 +29,7 @@ const TopBar = ({ invertColors, hideLogo, hideUserIcon, level, navigation, onlyL
   return (
     <SafeAreaView style={styles.self}>
       <TouchableOpacity
+        disabled={onlyLogo}
         style={[
           { padding: scale(8) },
           hideLogo ? { paddingTop: scale(52)} : null,
@@ -46,6 +47,7 @@ const TopBar = ({ invertColors, hideLogo, hideUserIcon, level, navigation, onlyL
         />
       </TouchableOpacity>
       <TouchableOpacity
+        disabled={onlyLogo || hideUserIcon}
         style={[styles.appLogoWrapper, hideLogo ? { opacity: 0, height: 0 } : {}]}
         onPress={goToHome}
       >

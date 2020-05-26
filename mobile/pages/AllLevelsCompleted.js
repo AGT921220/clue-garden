@@ -3,6 +3,8 @@ import { Image, ImageBackground, Text, Dimensions, SafeAreaView, ScrollView, Vie
 import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
 import { levelSelectors, RoutingCreators, ProgressCreators } from '@clue-garden/core';
+import * as FileSystem from 'expo-file-system';
+import * as Sharing from 'expo-sharing';
 
 import background from '../assets/all-completed-bg.png';
 import Button from '../components/Button';
@@ -12,9 +14,7 @@ import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
 import trophy from '../assets/trophy.png';
-import facebook from '../assets/icons/facebook.png';
-import twitter from '../assets/icons/twitter.png';
-import linkedin from '../assets/icons/linkedin.png';
+const image_source = 'https://images.unsplash.com/photo-1508138221679-760a23a2285b?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&w=1000&q=80';
 
 const AllLevelsCompleted = ({ dispatch }) => {
   const [openStartOverModal, setOpenStartOverModal] = React.useState(false);
@@ -32,6 +32,21 @@ const AllLevelsCompleted = ({ dispatch }) => {
     dispatch(ProgressCreators.startOver());
     dispatch(RoutingCreators.navigate({ route: 'Home' }));
   }, [])
+
+  const share = React.useCallback(() => {
+    FileSystem.downloadAsync(
+      image_source,
+      FileSystem.documentDirectory  + '.jpeg'
+    )
+      .then(({ uri }) => {
+          console.log('Finished downloading to ', uri);
+
+          Sharing.shareAsync(uri, { dialogTitle: 're loco'});
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  }, []);
 
   return (
     <>
@@ -59,9 +74,9 @@ const AllLevelsCompleted = ({ dispatch }) => {
                 </Button>
               </View>
               <View style={styles.socialContainer}>
-                <Image style={styles.socialLogo} source={facebook} resizeMode="contain" />
-                <Image style={styles.socialLogo} source={twitter} resizeMode="contain" />
-                <Image style={styles.socialLogo} source={linkedin} resizeMode="contain" />
+                <Button type="outline" style={[styles.button, styles.shareButton]} onPress={share}>
+                  <Text style={[styles.btnText, {color: 'white'}]}>{t('Share with friends!')}</Text>
+                </Button>
               </View>
             </View>
           </ScrollView>
@@ -139,6 +154,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: customScale(2),
     minWidth: '40%'
   },
+  shareButton:  {
+    borderColor: 'white',
+    paddingHorizontal: customScale(16),
+  },
   btnText: {
     fontFamily: Fonts.REGULAR,
     fontSize: customScale(16),
@@ -152,13 +171,8 @@ const styles = StyleSheet.create({
   },
   socialContainer: {
     flexDirection: 'row',
-    width: customScale(120),
-    justifyContent: 'space-between',
+    justifyContent: 'center',
   },
-  socialLogo: {
-    height: customScale(32),
-    width: customScale(32),
-  }
 });
 
 const mapStateToProps = state => ({

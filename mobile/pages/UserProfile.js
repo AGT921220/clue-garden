@@ -21,6 +21,10 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
     dispatch(RoutingCreators.navigate({ route: 'EditProfile' }));
   }, [dispatch]);
 
+  const goToCompletionCertificate = React.useCallback(() => {
+    dispatch(RoutingCreators.navigate({ route: 'AllLevelsCompleted' }));
+  }, [dispatch]);
+
   const logout = React.useCallback(() => {
     dispatch(AuthCreators.requestLogout());
   }, [dispatch]);
@@ -62,7 +66,7 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
               <View style={styles.divisorLine}></View>
             </View>
 
-            <Button type="primary" style={styles.btnCompletion}>
+            <Button type="primary" style={styles.btnCompletion} onPress={goToCompletionCertificate}>
               <Text style={styles.btnCompletionText}>{t('View completion certificate')}</Text>
             </Button>
           </>
