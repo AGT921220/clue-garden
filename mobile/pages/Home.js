@@ -14,12 +14,13 @@ import ContentContainer from '../components/ContentContainer';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
+const { height, width } = Dimensions.get('window');
+
 const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic }) => {
   const [openAlertModal, setOpenAlertModal] = React.useState(false);
   const [openDecisionModal, setOpenDecisionModal] = React.useState(false);
   const [openStartOverModal, setOpenStartOverModal] = React.useState(false);
-  const { height, width } = Dimensions.get('window');
-  const rouletteWidth = height < 700 ? height / 2 - scale(30) : width - scale(30);
+  const rouletteWidth = height < 700 ? height / 1.8 - scale(20) : width - scale(20);
 
   React.useEffect(() => {
     if (activeUser && !activeUser.completedTutorial) {
@@ -69,29 +70,29 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
       <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
         <TopBar />
         <SafeAreaView style={styles.self}>
-          <ContentContainer>
-          <Text
-            style={[
-              styles.prompt,
-              {
-                marginBottom: scale(16),
-                alignSelf: 'center'
-              }
-            ]}
-          >
-            {t('What do you want to explore today?')}
-          </Text>
-          <Roulette
-            width={rouletteWidth}
-            items={topics}
-            onPress={goToChallenge}
-            progressPerTopic={progressPerTopic}
-          />
-          <View style={styles.row}>
-            <Button type="primary" style={styles.btn} onPress={chooseOne}>
-              <Text style={styles.btnText}>{t('or let us choose one for you')}</Text>
-            </Button>
-          </View>
+          <ContentContainer style={styles.content}>
+            <Text
+              style={[
+                styles.prompt,
+                {
+                  marginBottom: scale(16),
+                  alignSelf: 'center'
+                }
+              ]}
+              >
+              {t('What do you want to explore today?')}
+            </Text>
+            <Roulette
+              width={rouletteWidth}
+              items={topics}
+              onPress={goToChallenge}
+              progressPerTopic={progressPerTopic}
+              />
+            <View style={styles.row}>
+              <Button type="primary" style={styles.btn} onPress={chooseOne}>
+                <Text style={styles.btnText}>{t('or let us choose one for you')}</Text>
+              </Button>
+            </View>
           </ContentContainer>
         </SafeAreaView>
       </LinearGradient>
@@ -126,6 +127,8 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
   );
 }
 
+const smallDevice = height < 700;
+
 const styles = StyleSheet.create({
   background: {
     flex: 1,
@@ -134,19 +137,17 @@ const styles = StyleSheet.create({
     flex: 1,
     display: 'flex',
     flexDirection: 'column',
+    alignItems: 'center',
+  },
+  content: {
     justifyContent: 'center',
     alignItems: 'center',
+    width: '100%'
   },
   prompt: {
     color: Colors.TITLES,
     fontFamily: Fonts.BOLD,
-    fontSize: scale(14),
-  },
-  promptSmall: {
-    color: Colors.PRIMARY_TEXT,
-    fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT - scale(8),
-    marginBottom: scale(32),
+    fontSize: scale(smallDevice ? 14 : 16),
   },
   row: {
     display: 'flex',
@@ -162,7 +163,7 @@ const styles = StyleSheet.create({
   btnText: {
     color: Colors.BTN_PRIMARY_TEXT,
     fontFamily: Fonts.BOLD,
-    fontSize: scale(12),
+    fontSize: scale(smallDevice ? 12 : 16),
   },
 });
 

@@ -1,6 +1,7 @@
 import React from 'react'
 import { connect } from 'react-redux';
 import { Image, ImageBackground, Text, Dimensions, SafeAreaView, View, StyleSheet } from 'react-native';
+import { useSafeArea } from 'react-native-safe-area-context';
 import { RoutingCreators, AuthCreators, authSelectors } from '@clue-garden/core';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { scale } from 'react-native-size-matters';
@@ -30,6 +31,7 @@ const DEVICE_HEIGHT = Dimensions.get('window').height;
 const DEVICE_WIDTH = Dimensions.get('window').width;
 
 const Tutorial = ({ dispatch, activeUser }) => {
+  const insets = useSafeArea();
   const [activeStep, setActiveStep] = React.useState(0);
   const carouselRef = React.useRef(null);
 
@@ -54,66 +56,64 @@ const Tutorial = ({ dispatch, activeUser }) => {
   }, [dispatch]);
 
   return (
-    <ImageBackground style={styles.background} source={background} resizeMode="cover">
-      <SafeAreaView style={{flex: 1}} >
-        <View style={styles.self}>
-          <View View style={styles.exitContainer}>
-            <Button type="flat" onPress={goBack}>
-              <FontAwesome5
-                name="times"
-                size={32}
-                color="#FFFFFF"
-              />
-            </Button>
-          </View>
-          <Carousel
-            ref={(c) => { carouselRef.current = c; }}
-            layout={"default"}
-            data={[...steps, null]}
-            renderItem={({item}) => (
-              item
-              ? <Image style={styles.background} source={item} resizeMode="stretch" />
-              : <View style={styles.self}>
-                <View style={styles.logoContainer}>
-                  <Image style={styles.logo} source={finalLogo} resizeMode="contain" />
-                </View>
-                <View style={styles.content}>
-                  <Text style={styles.text}>{t('For the next 3 weeks you’ll have full, unrestricted access to ClueGarden.')}</Text>
-                  <Text style={styles.text}>{t('Be curious, have fun and trust the instinct that led you to this expedition...')}</Text>
-                  <Text style={styles.text}>{t('It will guide you to its goal!')}</Text>
-                </View>
-                <Button style={styles.continue} type="secondary" onPress={goHome}>
-                  <Text style={styles.btnText}>{t('Continue')}</Text>
-                </Button>
-              </View>
-            )}
-            sliderWidth={DEVICE_WIDTH}
-            sliderHeight={DEVICE_HEIGHT}
-            itemWidth={DEVICE_WIDTH}
-            itemHeight={DEVICE_HEIGHT}
-            onSnapToItem={(index) => setActiveStep(index)}
-          />
-          { activeStep !== steps.length &&
-            <Pagination
-              dotsLength={steps.length}
-              containerStyle={{position: "absolute", bottom: scale(68)}}
-              activeDotIndex={activeStep}
-              dotColor={Colors.WHITE}
-              dotStyle={{
-                width: 12,
-                height: 12,
-                borderRadius: 12
-              }}
-              carouselRef={carouselRef.current}
-              inactiveDotColor={"transparent"}
-              inactiveDotScale={1}
-              inactiveDotStyle={{ borderColor: Colors.WHITE, borderWidth: 1 }}
-              animatedDuration={0}
-              tappableDots
+    <ImageBackground style={[styles.background, {marginTop: insets.top, height: (DEVICE_HEIGHT - insets.top)}]} source={background} resizeMode="cover">
+      <View style={styles.self}>
+        <View View style={styles.exitContainer}>
+          <Button type="flat" onPress={goBack}>
+            <FontAwesome5
+              name="times"
+              size={32}
+              color="#FFFFFF"
             />
-          }
+          </Button>
         </View>
-      </SafeAreaView>
+        <Carousel
+          ref={(c) => { carouselRef.current = c; }}
+          layout={"default"}
+          data={[...steps, null]}
+          renderItem={({item}) => (
+            item
+            ? <Image style={styles.background} source={item} resizeMode="cover" />
+            : <View style={styles.self}>
+              <View style={styles.logoContainer}>
+                <Image style={styles.logo} source={finalLogo} resizeMode="contain" />
+              </View>
+              <View style={styles.content}>
+                <Text style={styles.text}>{t('For the next 3 weeks you’ll have full, unrestricted access to ClueGarden.')}</Text>
+                <Text style={styles.text}>{t('Be curious, have fun and trust the instinct that led you to this expedition...')}</Text>
+                <Text style={styles.text}>{t('It will guide you to its goal!')}</Text>
+              </View>
+              <Button style={styles.continue} type="secondary" onPress={goHome}>
+                <Text style={styles.btnText}>{t('Continue')}</Text>
+              </Button>
+            </View>
+          )}
+          sliderWidth={DEVICE_WIDTH}
+          sliderHeight={DEVICE_HEIGHT}
+          itemWidth={DEVICE_WIDTH}
+          itemHeight={DEVICE_HEIGHT}
+          onSnapToItem={(index) => setActiveStep(index)}
+        />
+        { activeStep !== steps.length &&
+          <Pagination
+            dotsLength={steps.length}
+            containerStyle={{position: "absolute", bottom: scale(68)}}
+            activeDotIndex={activeStep}
+            dotColor={Colors.WHITE}
+            dotStyle={{
+              width: 12,
+              height: 12,
+              borderRadius: 12
+            }}
+            carouselRef={carouselRef.current}
+            inactiveDotColor={"transparent"}
+            inactiveDotScale={1}
+            inactiveDotStyle={{ borderColor: Colors.WHITE, borderWidth: 1 }}
+            animatedDuration={0}
+            tappableDots
+          />
+        }
+      </View>
     </ImageBackground>
   )
 }

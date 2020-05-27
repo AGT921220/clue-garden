@@ -5,6 +5,7 @@ import { AppLoading, Linking, SplashScreen } from 'expo';
 import * as Font from 'expo-font';
 import { Asset } from 'expo-asset';
 import { PersistGate } from 'redux-persist/integration/react'
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import AppLoadingIndicator from './components/AppLoadingIndicator';
 import AppErrorModal from './components/AppErrorModal';
@@ -59,20 +60,22 @@ export default function App() {
 
   return ready ? (
     <Provider store={store}>
-      <PersistGate loading={<AppLoadingIndicator />} persistor={persistor}>
-        <View style={styles.self}>
-          <StatusBar barStyle="dark-content" />
-          <AppLoadingIndicator />
-          <AppErrorModal />
-          <AppNavigator
-            ref={navigatorRef => {
-              NavigationService.setTopLevelNavigator(navigatorRef);
-              store.dispatch({ type: 'INIT' });
-            }}
-            uriPrefix={Linking.makeUrl('/')}
-          />
-        </View>
-      </PersistGate>
+      <SafeAreaProvider>
+        <PersistGate loading={<AppLoadingIndicator />} persistor={persistor}>
+          <View style={styles.self}>
+            <StatusBar barStyle="dark-content" />
+            <AppLoadingIndicator />
+            <AppErrorModal />
+            <AppNavigator
+              ref={navigatorRef => {
+                NavigationService.setTopLevelNavigator(navigatorRef);
+                store.dispatch({ type: 'INIT' });
+              }}
+              uriPrefix={Linking.makeUrl('/')}
+            />
+          </View>
+        </PersistGate>
+      </SafeAreaProvider>
     </Provider>
   ) : (
     <AppLoading

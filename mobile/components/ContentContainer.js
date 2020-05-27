@@ -2,9 +2,9 @@ import React from 'react'
 import { StyleSheet, Dimensions, View, Platform } from 'react-native';
 import { scale } from 'react-native-size-matters';
 
-const ContentContainer = ({children}) => {
+const ContentContainer = ({children, style}) => {
   return (
-    <View style={styles.self}>
+    <View style={[styles.self, style]}>
       {children}
     </View>
   )
