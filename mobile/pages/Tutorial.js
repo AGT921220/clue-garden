@@ -91,7 +91,8 @@ const styles = StyleSheet.create({
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
     marginBottom: scale(12),
-    fontSize: scale(20)
+    fontSize: scale(18),
+    textAlign: 'center'
   },
   btnText: {
     color: Colors.DARK_GREEN_TWO_TEXT,

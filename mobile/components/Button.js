@@ -5,11 +5,12 @@ import { scale } from 'react-native-size-matters';
 
 import { Colors } from '../constants';
 
-const Button = ({ children, type, onPress, style }) => {
+const Button = ({ children, type, onPress, style, ...props }) => {
   return (
     <TouchableOpacity
       style={[styles.self, styles[type], style]}
       onPress={onPress}
+      {...props}
     >
       {children}
     </TouchableOpacity>

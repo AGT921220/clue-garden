@@ -90,7 +90,7 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
               />
             <View style={styles.row}>
               <Button type="primary" style={styles.btn} onPress={chooseOne}>
-                <Text style={styles.btnText}>{t('or let us choose one for you')}</Text>
+                <Text style={styles.btnText}>{t('or let us choose for you')}</Text>
               </Button>
             </View>
           </ContentContainer>

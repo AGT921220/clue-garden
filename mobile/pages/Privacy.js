@@ -4,7 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 
 import TopBar from '../components/TopBar';
-import { Colors, Dimen, Fonts } from '../constants';
+import { Colors, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
 const Privacy = () => {
@@ -23,8 +23,8 @@ const Privacy = () => {
         <Text style={styles.paragraph}>{t('We don\'t use your data to show you ads, and we only store the data that we need to make ClueGarden function as a secure and feature-rich application.')}</Text>
 
         <Text style={styles.subtitle}>{t('Information We Collect')}</Text>
-        <Text style={styles.paragraph}>{t('When you register for a ClueGarden account, we only ask for your name, email, and birthdate. We do that to make sure that users who use ClueGarden are real people.')}</Text>
-        <Text style={styles.paragraph}>{t('You have the option to provide more information, if you want, such as your main interest in using ClueGarden. We use that information to tailor your ClueGarden experience to your personal goal.')}</Text>
+        <Text style={styles.paragraph}>{t('When you register for a ClueGarden account, we only ask for your name, email, and country. We do that to make sure that ClueGarden users are real people.')}</Text>
+        <Text style={styles.paragraph}>{t('You have the option to provide more information, if you want, such as birthdate, gender, and zip code. We use that information to tailor your ClueGarden experience to you.')}</Text>
         <Text style={styles.paragraph}>{t('If you log into ClueGarden using your Facebook account, Facebook may send us some information about you. That information helps us identify you correctly.')}</Text>
         <Text style={styles.paragraph}>{t('In order to keep improving ClueGarden, we collect analytics data that measures traffic and usage trends. This data is completely anonymous.')}</Text>
 

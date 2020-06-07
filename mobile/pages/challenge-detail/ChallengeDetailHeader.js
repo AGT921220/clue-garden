@@ -30,7 +30,7 @@ const ChallengeDetailHeader = ({ style, goBack, topic, hideBack }) => {
   return (
     <View style={style}>
       <View style={styles.self}>
-        <Button style={styles.back} type="flat" onPress={goBack}>
+        <Button style={styles.back} type="flat" onPress={goBack} disabled={hideBack}>
           {!hideBack && <Icon color={Colors.PRIMARY_TEXT} name="chevron-left" size={scale(20)} />}
         </Button>
 
@@ -104,8 +104,6 @@ ChallengeDetailHeader.propTypes = {
   style: PropTypes.oneOfType([PropTypes.object, PropTypes.arrayOf(PropTypes.object)]),
   goBack: PropTypes.func.isRequired,
   topic: PropTypes.string.isRequired,
-  done: PropTypes.number.isRequired,
-  total: PropTypes.number.isRequired,
   hideBack: PropTypes.bool,
 };
 

@@ -14,7 +14,7 @@ import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
 import trophy from '../assets/trophy.png';
-const image_source = 'https://images.unsplash.com/photo-1508138221679-760a23a2285b?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&w=1000&q=80';
+const image_source = 'https://firebasestorage.googleapis.com/v0/b/clue-garden.appspot.com/o/fb-share-01.jpg?alt=media&token=c3338073-ed0e-4861-a7a2-e2cade0c2c9b';
 
 const AllLevelsCompleted = ({ dispatch }) => {
   const [openStartOverModal, setOpenStartOverModal] = React.useState(false);
@@ -36,7 +36,7 @@ const AllLevelsCompleted = ({ dispatch }) => {
   const share = React.useCallback(() => {
     FileSystem.downloadAsync(
       image_source,
-      FileSystem.documentDirectory  + '.jpeg'
+      FileSystem.documentDirectory  + 'cluegarden.jpeg'
     )
       .then(({ uri }) => {
           console.log('Finished downloading to ', uri);
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     color: Colors.WHITE,
     fontFamily: Fonts.BOLD,
     fontSize: customScale(32),
-    marginBottom: customScale(20),
+    marginBottom: customScale(8),
   },
   text: {
     color: Colors.WHITE,
@@ -125,9 +125,9 @@ const styles = StyleSheet.create({
     marginBottom: customScale(20),
   },
   trophyContainer: {
-    width: customScale(150),
-    height: customScale(150),
-    marginBottom: customScale(40),
+    width: customScale(130),
+    height: customScale(130),
+    marginBottom: customScale(30),
   },
   trophy: {
     width: '100%',
@@ -142,6 +142,7 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.REGULAR,
     fontSize: customScale(16),
     marginBottom: customScale(8),
+    textAlign: 'center'
   },
   buttons: {
     flexDirection: 'row',
@@ -159,7 +160,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: customScale(16),
   },
   btnText: {
-    fontFamily: Fonts.REGULAR,
+    fontFamily: Fonts.BOLD,
     fontSize: customScale(16),
     color: '#5d92bd',
   },
