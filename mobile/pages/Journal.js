@@ -8,8 +8,6 @@ import { FlatList } from 'react-native';
 
 import TopBar from '../components/TopBar';
 import ContentContainer from '../components/ContentContainer';
-import Button from '../components/Button';
-import Icon from '../components/Icon';
 import JournalTile from './journal/JournalTile';
 import { Colors, Fonts } from '../constants';
 import { translate as t } from '../intl';
@@ -19,21 +17,13 @@ const Journal = ({ entries, dispatch }) => {
     dispatch(JournalCreators.requestSyncJournal());
   }, []);
 
-  const goBack = React.useCallback(() => {
-    dispatch(RoutingCreators.goBack());
-  }, [dispatch]);
-
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
       <ContentContainer>
         <FlatList
           ListHeaderComponent={<View style={styles.title}>
-              <Button type="flat" onPress={goBack}>
-                <Icon color={Colors.PRIMARY_TEXT} name="chevron-left" size={scale(28)} />
-              </Button>
               <Text style={styles.titleText}>{t('My Journal')}</Text>
-              <Text />
             </View>
           }
           style={styles.list}
@@ -63,17 +53,16 @@ const styles = StyleSheet.create({
   title: {
     display: 'flex',
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
+    justifyContent: 'center',
     borderBottomWidth: 1,
     borderBottomColor: Colors.GREEN_TWO,
+    paddingBottom: scale(8),
     marginBottom: scale(16)
   },
   titleText: {
-    color: Colors.BTN_PRIMARY,
+    color: Colors.TITLES,
     fontFamily: Fonts.BOLD,
-    fontSize: scale(36),
-    marginTop: scale(8),
+    fontSize: scale(24),
   },
   list: {
     marginHorizontal: scale(16),

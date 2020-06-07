@@ -33,6 +33,7 @@ async function loadAssets() {
     "ConfigRounded-Light": require('./assets/fonts/ConfigRounded-Light.otf'),
     "ConfigRounded-Regular": require('./assets/fonts/ConfigRounded-Regular.otf'),
     "ConfigRounded-Bold": require('./assets/fonts/ConfigRounded-Bold.otf'),
+    "ConfigRounded-BoldItalic": require('./assets/fonts/ConfigRounded-BoldItalic.otf'),
     "ConfigRounded-ExtraBold": require('./assets/fonts/ConfigRounded-ExtraBold.otf'),
     "ConfigRounded-Black": require('./assets/fonts/ConfigRounded-Black.otf'),
   });

@@ -7,8 +7,15 @@ import { scale } from 'react-native-size-matters';
 import { translate as t } from '../../intl';
 import { Colors, Fonts, Dimen } from '../../constants';
 
+const NUM_OF_LINES = 5;
+
 const JournalTile = ({ entry, index }) => {
   const [seeMore, setSeeMore] = React.useState(false);
+  const [showMore, setShowMore] = React.useState(false);
+
+  const onTextLayout = React.useCallback(e => {
+    return setShowMore(e.nativeEvent.lines.length >= NUM_OF_LINES)
+  }, [setShowMore]);
 
   return (
     <View style={styles.self}>
@@ -25,10 +32,15 @@ const JournalTile = ({ entry, index }) => {
       <View style={{flex: 1}}>
         <View style={[styles.tile, (index % 2 !== 0) ? styles.pairTile : null]}>
           <Text style={styles.title}>{`Level ${entry.level}: ${capitalize(entry.topic)}`}</Text>
-          <Text style={[styles.body, seeMore ? null : styles.bodyLimited]}>{entry.body}</Text>
-          <TouchableOpacity onPress={() => setSeeMore(!seeMore)}>
+          <Text
+            onTextLayout={onTextLayout}
+            style={[styles.body, seeMore ? null : styles.bodyLimited]}
+          >
+            {entry.body}
+          </Text>
+          {showMore && <TouchableOpacity onPress={() => setSeeMore(!seeMore)}>
             <Text style={styles.seeMore}>{seeMore ? t('See less -') : t('See more +')}</Text>
-          </TouchableOpacity>
+          </TouchableOpacity>}
         </View>
           <View style={{ flex: 1, height: scale(16) }} />
       </View>
@@ -80,7 +92,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: Colors.WHITE,
-    fontFamily: Fonts.EXTRA_BOLD,
+    fontFamily: Fonts.BOLD_ITALIC,
     fontSize: Dimen.FONT_SIZE_MEDIUM,
     marginBottom: scale(4)
   },
@@ -88,7 +100,6 @@ const styles = StyleSheet.create({
     color: Colors.GREEN_FOUR,
     fontFamily: Fonts.REGULAR,
     fontSize: scale(12),
-    minHeight: scale(80),
   },
   bodyLimited: {
     maxHeight: scale(80),
