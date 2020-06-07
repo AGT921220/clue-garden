@@ -1,10 +1,11 @@
 import React from 'react';
-import { Dimensions, Text, StyleSheet, View } from 'react-native';
+import { Dimensions, Text, StyleSheet, View, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { connect } from 'react-redux';
 import { challengesSelectors, ChallengesCreators, RoutingCreators, progressSelectors } from '@clue-garden/core';
 import { scale } from 'react-native-size-matters';
 import Carousel, { Pagination } from 'react-native-snap-carousel';
+import { AntDesign } from '@expo/vector-icons';
 
 import InspiringQuote from './challenge-detail/InspiringQuote';
 import Button from '../components/Button';
@@ -19,7 +20,7 @@ const DEVICE_HEIGHT = Dimensions.get('window').height;
 
 const ChallengeDetail = ({ challenge, dispatch, navigation }) => {
   const [activeStep, setActiveStep] = React.useState(0);
-  const carouselRef = React.useRef(null);
+  let carouselRef = React.useRef(null).current;
 
   const goToChallenge = React.useCallback(() => {
     dispatch(ChallengesCreators.requestStartChallenge({ id: challenge.id }));
@@ -34,16 +35,16 @@ const ChallengeDetail = ({ challenge, dispatch, navigation }) => {
       <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
         <TopBar />
         <ContentContainer>
-          <ChallengeDetailHeader style={{ marginHorizontal: scale(32) }} goBack={goBack} topic={navigation.getParam('topic')} />
+          <ChallengeDetailHeader style={{ marginHorizontal: scale(32) }} goBack={goBack} hideBack topic={navigation.getParam('topic')} />
           {
             challenge
             ? <>
               <Carousel
-                ref={(c) => { carouselRef.current = c; }}
+                ref={(c) => { carouselRef = c; }}
                 layout={"default"}
                 data={challenge.quotes}
                 renderItem={({item, index}) => (
-                  <>
+                  <View style={{height: '100%', justifyContent: 'center'}}>
                     <InspiringQuote item={item} />
                     {
                       index === 2 && <View style={styles.footer}>
@@ -52,13 +53,37 @@ const ChallengeDetail = ({ challenge, dispatch, navigation }) => {
                         </Button>
                       </View>
                     }
-                  </>
+                  </View>
                 )}
                 sliderHeight={DEVICE_HEIGHT * 0.5}
                 sliderWidth={DEVICE_WIDTH}
                 itemWidth={DEVICE_WIDTH}
                 onSnapToItem={(index) => setActiveStep(index)}
               />
+              {activeStep !== 0 && <View style={{position: 'absolute', top: '50%', left: 8 }}>
+                <TouchableOpacity onPress={() => {
+                  const step = activeStep - 1;
+                  carouselRef._snapToItem(step)
+                }}>
+                  <AntDesign
+                    name="leftcircle"
+                    size={24}
+                    color={Colors.LIGHT_GREEN_TEXT}
+                    />
+                </TouchableOpacity>
+              </View>}
+              {activeStep < (challenge.quotes.length - 1) && <View style={{position: 'absolute', top: '50%', right: 8 }}>
+                <TouchableOpacity onPress={() => {
+                  const step = activeStep + 1;
+                  carouselRef._snapToItem(step)
+                }}>
+                  <AntDesign
+                    name="rightcircle"
+                    size={24}
+                    color={Colors.LIGHT_GREEN_TEXT}
+                  />
+                </TouchableOpacity>
+              </View>}
               <Pagination
                 dotsLength={challenge.quotes.length}
                 containerStyle={{position: "absolute", bottom: scale(0), alignSelf: 'center'}}
@@ -69,7 +94,7 @@ const ChallengeDetail = ({ challenge, dispatch, navigation }) => {
                   height: 12,
                   borderRadius: 12
                 }}
-                carouselRef={carouselRef.current}
+                carouselRef={carouselRef}
                 inactiveDotColor={"transparent"}
                 inactiveDotScale={1}
                 inactiveDotStyle={{ borderColor: '#C5BD83', borderWidth: 1 }}
