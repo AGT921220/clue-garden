@@ -20,6 +20,7 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
   const [sent, setSent] = React.useState(false);
   const levelUp = navigation.getParam('levelUp', false);
   const noMoreLevels = navigation.getParam('noMoreLevels', false);
+  const withPlan = navigation.getParam('withPlan', false);
 
   const sendFeedback = React.useCallback(() => {
     if (feedback.length) {
@@ -36,7 +37,9 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
 
   const skip = React.useCallback(() => {
     dispatch(FeedbackCreators.cancelFeedback());
-    if (levelUp || noMoreLevels) {
+    if (levelUp && !withPlan) {
+      dispatch(RoutingCreators.navigate({ route: 'NeedsPlan'}))
+    } else if (levelUp || noMoreLevels) {
       dispatch(RoutingCreators.navigate({ route: 'LevelCompleted', params: { noMoreLevels } }));
     } else {
       dispatch(RoutingCreators.navigate({ route: 'Progress' }));
@@ -44,7 +47,9 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
   }, [dispatch]);
 
   const goToProgress = React.useCallback(() => {
-    if (levelUp || noMoreLevels) {
+    if (levelUp && !withPlan) {
+      dispatch(RoutingCreators.navigate({ route: 'NeedsPlan'}))
+    } else if (levelUp || noMoreLevels) {
       dispatch(RoutingCreators.navigate({ route: 'LevelCompleted', params: { noMoreLevels } }));
     } else {
       dispatch(RoutingCreators.navigate({ route: 'Progress' }));

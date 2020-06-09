@@ -98,9 +98,9 @@ function* finishChallenge(): SagaIterator {
 
     if (activeChallenge) {
       const { id, topic } = activeChallenge;
-      const { levelUp, noMoreLevels } = yield call(shouldLevelUp, level);
+      const { levelUp, noMoreLevels, withPlan } = yield call(shouldLevelUp, level);
 
-      if (levelUp) {
+      if (levelUp && withPlan) {
         yield put(ProgressCreators.clearProgress());
       } else {
         yield put(ProgressCreators.updateProgress({ id, topic }));
@@ -112,7 +112,7 @@ function* finishChallenge(): SagaIterator {
 
       yield put(ChallengesCreators.finishChallenge({ topic }));
       yield put(FeedbackCreators.prepareFeedback({ id }));
-      yield put(RoutingCreators.navigate({ route: 'Feedback', params: { levelUp, noMoreLevels } }));
+      yield put(RoutingCreators.navigate({ route: 'Feedback', params: { levelUp, noMoreLevels, withPlan } }));
 
       const user: User = yield select(authSelectors.selectActiveUser);
 
@@ -122,7 +122,7 @@ function* finishChallenge(): SagaIterator {
         {
           active: firebase.firestore.FieldValue.delete(),
           ...(
-            levelUp ?
+            (levelUp && withPlan) ?
               {
                 level: firebase.firestore.FieldValue.increment(1),
                 progress: {},
@@ -155,8 +155,10 @@ function* changeCurrentChallenge(): SagaIterator {
   }
 }
 
-function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreLevels: boolean }> {
+function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreLevels: boolean, withPlan: boolean }> {
   const { done, total } = yield select(progressSelectors.selectProgress);
+
+  const withPlan = false;
 
   if (total - done === 1) {
     const rsf: ReduxSagaFirebase = yield getContext('rsf');
@@ -167,15 +169,17 @@ function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreL
     );
 
     if (snap.docs.length > 0) {
-      yield put(LevelCreators.levelUp());
-      yield put(ChallengesCreators.requestSyncChallenges());
-      return { levelUp: true, noMoreLevels: false };
+      if (withPlan) {
+        yield put(LevelCreators.levelUp());
+        yield put(ChallengesCreators.requestSyncChallenges());
+      }
+      return { levelUp: true, noMoreLevels: false, withPlan };
     } else {
-      return { levelUp: false, noMoreLevels: true };
+      return { levelUp: false, noMoreLevels: true, withPlan };
     }
   }
 
-  return { levelUp: false, noMoreLevels: false };
+  return { levelUp: false, noMoreLevels: false, withPlan };
 }
 
 export const sagas = [

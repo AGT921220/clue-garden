@@ -47,7 +47,7 @@ const TopBar = ({ invertColors, hideLogo, hideUserIcon, level, navigation, onlyL
         />
       </TouchableOpacity>
       <TouchableOpacity
-        disabled={onlyLogo || hideUserIcon}
+        disabled={onlyLogo}
         style={[styles.appLogoWrapper, hideLogo ? { opacity: 0, height: 0 } : {}]}
         onPress={goToHome}
       >

@@ -9,10 +9,7 @@ import Button from '../components/Button';
 import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
-
-import facebook from '../assets/icons/facebook.png';
-import twitter from '../assets/icons/twitter.png';
-import linkedin from '../assets/icons/linkedin.png';
+import useShare from '../hooks/useShare'
 
 const LevelCompleted = ({ dispatch, level, navigation }) => {
   const noMoreLevels = navigation.getParam('noMoreLevels', false);
@@ -24,6 +21,8 @@ const LevelCompleted = ({ dispatch, level, navigation }) => {
       dispatch(RoutingCreators.navigate({ route: 'WelcomeLevel' }));
     }
   }, [dispatch]);
+
+  const share = useShare();
 
   return (
     <ImageBackground style={styles.background} source={background} resizeMode="cover">
@@ -42,7 +41,7 @@ const LevelCompleted = ({ dispatch, level, navigation }) => {
             </Button>
             <Text style={styles.socialText}>{t('Share the good news:')}</Text>
             <View style={styles.socialContainer}>
-              <Button type="outline" style={[styles.button, styles.shareButton]}>
+              <Button type="outline" style={[styles.button, styles.shareButton]} onPress={share}>
                 <Text style={[styles.btnText, {color: 'white', fontSize: customScale(16)}]}>{t('Share with friends!')}</Text>
               </Button>
             </View>

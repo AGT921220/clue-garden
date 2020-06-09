@@ -37,6 +37,7 @@ const DropdownModal = ({ visible, hide, value, options, onChangeValue, iconName,
             {
               options.map(op =>
                 <Picker.Item
+                  key={`drop-${labelFormatter}`}
                   label={labelFormatter ? labelFormatter(op) : op}
                   value={op}
                 />)

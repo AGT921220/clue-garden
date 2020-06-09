@@ -44,6 +44,19 @@ async function loadAssets() {
     require('./assets/roulette.png'),
     require('./assets/feedback-background.png'),
     require('./assets/text-input-bg.png'),
+    require('./assets/tutorial-background.png'),
+    require('./assets/icons/home-icon.png'),
+    require('./assets/icons/home-icon-active.png'),
+    require('./assets/icons/home-icon-white.png'),
+    require('./assets/icons/about-icon.png'),
+    require('./assets/icons/about-icon-active.png'),
+    require('./assets/icons/about-icon-white.png'),
+    require('./assets/icons/faqs-icon.png'),
+    require('./assets/icons/faqs-icon-active.png'),
+    require('./assets/icons/faqs-icon-white.png'),
+    require('./assets/icons/tutorial-icon.png'),
+    require('./assets/icons/tutorial-icon-active.png'),
+    require('./assets/icons/settings-icon-white.png'),
   ]));
 }
 

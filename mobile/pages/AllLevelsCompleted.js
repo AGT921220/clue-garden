@@ -3,9 +3,8 @@ import { Image, ImageBackground, Text, Dimensions, SafeAreaView, ScrollView, Vie
 import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
 import { levelSelectors, RoutingCreators, ProgressCreators } from '@clue-garden/core';
-import * as FileSystem from 'expo-file-system';
-import * as Sharing from 'expo-sharing';
 
+import useShare from '../hooks/useShare'
 import background from '../assets/all-completed-bg.png';
 import Button from '../components/Button';
 import TopBar from '../components/TopBar';
@@ -14,7 +13,6 @@ import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
 import trophy from '../assets/trophy.png';
-const image_source = 'https://firebasestorage.googleapis.com/v0/b/clue-garden.appspot.com/o/fb-share-01.jpg?alt=media&token=c3338073-ed0e-4861-a7a2-e2cade0c2c9b';
 
 const AllLevelsCompleted = ({ dispatch }) => {
   const [openStartOverModal, setOpenStartOverModal] = React.useState(false);
@@ -33,20 +31,7 @@ const AllLevelsCompleted = ({ dispatch }) => {
     dispatch(RoutingCreators.navigate({ route: 'Home' }));
   }, [])
 
-  const share = React.useCallback(() => {
-    FileSystem.downloadAsync(
-      image_source,
-      FileSystem.documentDirectory  + 'cluegarden.jpeg'
-    )
-      .then(({ uri }) => {
-          console.log('Finished downloading to ', uri);
-
-          Sharing.shareAsync(uri, { dialogTitle: 're loco'});
-      })
-      .catch(error => {
-        console.error(error);
-      });
-  }, []);
+  const share = useShare();
 
   return (
     <>
