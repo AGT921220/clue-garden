@@ -1,5 +1,7 @@
 import * as firebase from 'firebase';
 import { SagaIterator } from 'redux-saga';
+import flatten from 'lodash/flatten';
+import groupBy from 'lodash/groupBy';
 import ReduxSagaFirebase from 'redux-saga-firebase';
 import { call, getContext, put, select, take } from 'redux-saga/effects';
 
@@ -16,8 +18,7 @@ import { selectors as challengeSelectors } from './selectors';
 import 'firebase/firestore';
 
 function* syncChallenges(): SagaIterator {
-  const rsf: ReduxSagaFirebase = yield getContext('rsf');
-  const ref = firebase.firestore().collection('challenges');
+  const api = yield getContext('apiClient');
 
   while (true) {
     const { payload } = yield take(ChallengesTypes.REQUEST_SYNC_CHALLENGES);
@@ -28,16 +29,28 @@ function* syncChallenges(): SagaIterator {
       try {
         const currentLevel: number = yield select(levelSelectors.selectCurrentLevel);
 
-        const snap: firebase.firestore.QuerySnapshot = yield call(
-          rsf.firestore.getCollection,
-          ref.where('level', '==', currentLevel) as firebase.firestore.CollectionReference,
-        );
+        const {data} = yield call(api.getChallenges, currentLevel);
+        const {challenges} = data[0];
+
+        const groupedChallenges = groupBy(challenges, 'topic');
+        const parsedChallenges = flatten(Object.keys(groupedChallenges).map((topic: string) => {
+          const parsed = groupedChallenges[topic].map((c: Challenge, index) => ({
+            ...c,
+            id: `${c.topic}-${index}`,
+            previous: index ? `${c.topic}-${index - 1}` : '',
+            level: currentLevel,
+            topic: c.topic.toLowerCase(),
+          }) as Challenge);
+          return parsed;
+        }));
 
         yield put(ChallengesCreators.syncChallenges({
-          challenges: snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Challenge)),
+          challenges: parsedChallenges,
           level: currentLevel,
         }));
-      } catch {
+
+      } catch(error) {
+        console.log({error})
         // Do nothing for now.
       }
     }

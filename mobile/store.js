@@ -9,6 +9,8 @@ import { AsyncStorage } from 'react-native'
 
 import { environment as env } from './environment';
 import NavigationService from './navigation/NavigationService';
+import ApiClient from './libs/ApiClient';
+import LocalStorage from './libs/LocalStorage';
 import { registerForPushNotifications } from './registerForPushNotifications';
 
 const firebaseApp = firebase.initializeApp(env.firebaseConfig);
@@ -18,6 +20,8 @@ const sagaMiddleware = createSagaMiddleware({
     rsf: new ReduxSagaFirebase(firebaseApp),
     navigation: NavigationService,
     notifications: { registerForPushNotifications },
+    apiClient: ApiClient,
+    localStorage: LocalStorage,
   }
 });
 

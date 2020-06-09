@@ -94,6 +94,15 @@ function* syncUser(): SagaIterator {
           providerId: user.providerData[0]?.providerId!,
         } as User));
 
+        const LS = yield getContext('localStorage');
+        const api = yield getContext('apiClient');
+        const tokenResponse = yield call(api.getToken);
+
+        yield LS.setSecureStorage({
+          key: LS.STORE_KEY.SESSION_TOKEN,
+          value: tokenResponse,
+        });
+
         if (active) {
           yield put(ChallengesCreators.startChallenge({ id: active }));
         }
@@ -103,7 +112,7 @@ function* syncUser(): SagaIterator {
         yield put(ProgressCreators.syncProgress(progress));
         yield put(AuthCreators.authSuccess());
         yield put(AuthCreators.startSyncUserData());
-      } catch {
+      } catch (e) {
         yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
       } finally {
         yield put(LoadingCreators.finishLoading());
@@ -197,6 +206,12 @@ function* logout(): SagaIterator {
     try {
       yield put(LoadingCreators.startLoading());
       yield put(NotificationsCreators.revokePermission());
+
+      const LS = yield getContext('localStorage');
+      yield LS.removeSecureStorage({
+        key: LS.STORE_KEY.SESSION_TOKEN,
+      });
+
       yield take(NotificationsTypes.UNBLOCK_PERMISSIONS);
       yield call(rsf.auth.signOut);
     } catch {
