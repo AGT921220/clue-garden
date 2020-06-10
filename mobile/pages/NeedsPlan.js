@@ -10,7 +10,7 @@ import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 import useShare from '../hooks/useShare'
-import welcomeLogo from '../assets/welcome-tutorial-logo.png';
+import welcomeLogo from '../assets/logo-and-name.png';
 
 const NeedsPlan = ({ dispatch, level, navigation }) => {
   const nextScreen = React.useCallback(() => {
