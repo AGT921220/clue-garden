@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "clue-garden"
+    "default": "clue-garden",
+    "staging": "cluegarden-app"
   }
 }
