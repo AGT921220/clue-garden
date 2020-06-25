@@ -6,6 +6,7 @@ import * as Font from 'expo-font';
 import { Asset } from 'expo-asset';
 import { PersistGate } from 'redux-persist/integration/react'
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import * as Analytics from 'expo-firebase-analytics';
 
 import AppLoadingIndicator from './components/AppLoadingIndicator';
 import AppErrorModal from './components/AppErrorModal';
@@ -62,6 +63,16 @@ async function loadAssets() {
 
 const { store, persistor } = configureStore();
 
+
+// Get the current screen from the navigation state
+function getActiveRouteName(navigationState) {
+  if (!navigationState) return null;
+  const route = navigationState.routes[navigationState.index];
+  // Parse the nested navigators
+  if (route.routes) return getActiveRouteName(route);
+  return route.routeName;
+}
+
 export default function App() {
   const [ready, setReady] = React.useState(false);
 
@@ -86,6 +97,14 @@ export default function App() {
                 store.dispatch({ type: 'INIT' });
               }}
               uriPrefix={Linking.makeUrl('/')}
+              onNavigationStateChange={async (prevState, currentState) => {
+                const currentScreen = getActiveRouteName(currentState);
+                const prevScreen = getActiveRouteName(prevState);
+                if (prevScreen !== currentScreen) {
+                  // Update Firebase with the name of your screen
+                  await Analytics.setCurrentScreen(currentScreen);
+                }
+              }}
             />
           </View>
         </PersistGate>

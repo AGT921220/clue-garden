@@ -13,6 +13,7 @@ import 'firebase/firestore';
 
 function* sendFeedback(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  const ga = yield getContext('analytics');
 
   while (true) {
     const { payload: { id } } = yield take(FeedbackTypes.PREPARE_FEEDBACK);
@@ -47,6 +48,8 @@ function* sendFeedback(): SagaIterator {
           date: new Date(),
         },
       );
+      yield call(ga.logEvent, 'journal_entry_success');
+      yield call(ga.logEvent, 'journal_entry_character_lenght', {length: body.length});
     } catch {
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     }

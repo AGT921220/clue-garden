@@ -6,8 +6,26 @@ import { scale } from 'react-native-size-matters';
 import TimeInput from '../components/TimeInput';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
+import AnalyticsClient from '../libs/AnalyticsClient';
 
 const ReminderSettings = ({ style, settings, updateSetting }) => {
+  const updateNotifications = React.useMemo(() => updateSetting('notifications'), [updateSetting]);
+  const updateHour = React.useMemo(() => updateSetting('hour'), [updateSetting]);
+
+  const onSwitchChange = React.useCallback(async (value) => {
+    if (value) {
+      await AnalyticsClient.logEvent('enable_daily_reminders_true');
+    }
+    updateNotifications(value);
+  }, [updateNotifications]);
+
+  const onHourChange = React.useCallback(async (value) => {
+    if (value) {
+      await AnalyticsClient.logEvent('reminder_time_value', {value});
+    }
+    updateHour(value);
+  }, [updateHour]);
+
   return (
     <View style={style}>
       <View style={styles.row}>
@@ -16,7 +34,7 @@ const ReminderSettings = ({ style, settings, updateSetting }) => {
           ios_backgroundColor="grey"
           trackColor={{false:"grey", true: Colors.TITLES}}
           value={settings.notifications}
-          onValueChange={updateSetting('notifications')}
+          onValueChange={onSwitchChange}
         />
       </View>
 
@@ -24,7 +42,7 @@ const ReminderSettings = ({ style, settings, updateSetting }) => {
         settings.notifications ?
           <View style={styles.row}>
             <Text style={styles.option}>{t('Set reminders to')}</Text>
-            <TimeInput value={settings.hour} onChangeValue={updateSetting('hour')} />
+            <TimeInput value={settings.hour} onChangeValue={onHourChange} />
           </View> :
           null
       }

@@ -11,6 +11,7 @@ import { environment as env } from './environment';
 import NavigationService from './navigation/NavigationService';
 import ApiClient from './libs/ApiClient';
 import LocalStorage from './libs/LocalStorage';
+import AnalyticsClient from './libs/AnalyticsClient';
 import { registerForPushNotifications } from './registerForPushNotifications';
 
 const firebaseApp = firebase.initializeApp(env.firebaseConfig);
@@ -22,6 +23,7 @@ const sagaMiddleware = createSagaMiddleware({
     notifications: { registerForPushNotifications },
     apiClient: ApiClient,
     localStorage: LocalStorage,
+    analytics: AnalyticsClient,
   }
 });
 

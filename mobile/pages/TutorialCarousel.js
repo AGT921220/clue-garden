@@ -12,6 +12,7 @@ import finalLogo from '../assets/tutorial/final-logo.png';
 import Button from '../components/Button';
 import { translate as t } from '../intl';
 import { Colors, Fonts } from '../constants';
+import AnalyticsClient from '../libs/AnalyticsClient';
 
 import step1 from '../assets/tutorial/tutorial-1.png';
 import step2 from '../assets/tutorial/tutorial-2.png';
@@ -35,9 +36,10 @@ const Tutorial = ({ dispatch, activeUser }) => {
   const [activeStep, setActiveStep] = React.useState(0);
   const carouselRef = React.useRef(null);
 
-  const goBack = React.useCallback(() => {
+  const goBack = React.useCallback(async () => {
     dispatch(RoutingCreators.goBack());
     if (!activeUser.completedTutorial) {
+      await AnalyticsClient.logEvent('completed_tutorial');
       dispatch(AuthCreators.completeTutorial());
       dispatch(RoutingCreators.navigate({ route: 'WelcomeLevel' }));
     } else {

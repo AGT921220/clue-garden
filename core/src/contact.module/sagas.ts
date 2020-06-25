@@ -12,13 +12,14 @@ import 'firebase/firestore';
 import 'firebase/functions';
 
 function* contactUs(): SagaIterator {
+  const ga = yield getContext('analytics');
   while (true) {
+    const { payload: { message } } = yield take(ContactTypes.REQUEST_SEND_MESSAGE);
+    const user: User = yield select(authSelectors.selectActiveUser);
 
-      const { payload: { message } } = yield take(ContactTypes.REQUEST_SEND_MESSAGE);
-      const user: User = yield select(authSelectors.selectActiveUser);
-
-      yield spawn(sendMail, user.email, message);
-      yield spawn(saveFeedbackInFirestore, user.id, message);
+    yield spawn(sendMail, user.email, message);
+    yield spawn(saveFeedbackInFirestore, user.id, message);
+    yield call(ga.logEvent, 'contact_us_sent');
   }
 }
 

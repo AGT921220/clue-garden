@@ -1,0 +1,42 @@
+{
+  "project_info": {
+    "project_number": "1333008692",
+    "firebase_url": "https://cluegarden-app.firebaseio.com",
+    "project_id": "cluegarden-app",
+    "storage_bucket": "cluegarden-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1333008692:android:5320d261f6185f3302ed61",
+        "android_client_info": {
+          "package_name": "com.cluegarden.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxi3z9s8QgwZDyqbdA5JWuP0YyQdVcInU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1333008692-vt3blu032fegduebop48hmiau60k9k6d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1333008692-pv8uboemlm45a6htme3n39q20v7bcoa3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.cluegarden.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

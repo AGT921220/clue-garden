@@ -8,11 +8,19 @@ import { Colors, Dimen, Fonts } from '../../constants';
 import chevronUp from '../../assets/icons/chevron-up.png';
 import chevronDown from '../../assets/icons/chevron-down.png';
 import separator from '../../assets/line-arrow.png';
+import AnalyticsClient from '../../libs/AnalyticsClient';
 
 const SingleFaq = ({ item, expanded, toggleFn }) => {
+  const onPress = async () => {
+    if (!expanded) {
+      await AnalyticsClient.logEvent('faq_question_id_view', {id: item.id});
+    }
+    toggleFn();
+  }
+
   return (
     <>
-      <TouchableOpacity style={styles.titleContainer} onPress={toggleFn}>
+      <TouchableOpacity style={styles.titleContainer} onPress={onPress}>
         {expanded && <Image resizeMode="contain" style={styles.separator} source={separator} />}
         <View style={[styles.title, expanded ? null : styles.greenBorder]}>
           <Text style={styles.titleText}>{t(item.question)}</Text>

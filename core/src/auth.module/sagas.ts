@@ -63,6 +63,7 @@ function* startSyncUserData(): SagaIterator {
 
 function* syncUser(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  const ga = yield getContext('analytics');
   const channel = yield call(rsf.auth.channel);
 
   while (true) {
@@ -110,6 +111,10 @@ function* syncUser(): SagaIterator {
         yield put(LevelCreators.syncLevel({ level }));
         yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
         yield put(ProgressCreators.syncProgress(progress));
+        yield call(ga.setUserId, user.uid);
+        yield call(ga.logEvent, 'authentication');
+        const timestamp = new Date().getTime();
+        yield call(ga.logEvent, 'session_start', {timestamp});
         yield put(AuthCreators.authSuccess());
         yield put(AuthCreators.startSyncUserData());
       } catch (e) {
@@ -201,6 +206,7 @@ function* afterLogin(): SagaIterator {
 
 function* logout(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  const ga = yield getContext('analytics');
 
   while (yield take(AuthTypes.REQUEST_LOGOUT)) {
     try {
@@ -214,6 +220,7 @@ function* logout(): SagaIterator {
 
       yield take(NotificationsTypes.UNBLOCK_PERMISSIONS);
       yield call(rsf.auth.signOut);
+      yield call(ga.setUserId, null);
     } catch {
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong...')));
     } finally {
@@ -224,6 +231,9 @@ function* logout(): SagaIterator {
 
 function* afterLogout(): SagaIterator {
   while (yield take(AuthTypes.LOGOUT_SUCCESS)) {
+    const ga = yield getContext('analytics');
+    const timestamp = new Date().getTime();
+    yield call(ga.logEvent, 'session_end', {timestamp});
     yield put(RoutingCreators.navigate({ route: 'Auth' }));
   }
 }
@@ -283,6 +293,7 @@ function* signup(): SagaIterator {
 
 function* editProfile(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  const ga = yield getContext('analytics');
 
   while (true) {
     const {
@@ -324,6 +335,7 @@ function* editProfile(): SagaIterator {
       } as User));
 
       yield put(AuthCreators.editProfileSuccess());
+      yield call(ga.logEvent, 'edit_profile_success');
       yield put(RoutingCreators.goBack());
     } catch (error) {
       yield put(ErrorCreators.error(new AppError(`${error}`)));

@@ -104,6 +104,7 @@ function* cancelChallenge(): SagaIterator {
 
 function* finishChallenge(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  const ga = yield getContext('analytics');
 
   while (yield take(ChallengesTypes.REQUEST_FINISH_CHALLENGE)) {
     const activeChallenge: Challenge = yield select(challengeSelectors.selectActiveChallenge);
@@ -147,6 +148,7 @@ function* finishChallenge(): SagaIterator {
           ),
         },
       );
+      yield call(ga.logEvent, 'challenge_completed');
     }
   }
 }
