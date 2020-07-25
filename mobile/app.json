@@ -29,6 +29,7 @@
     "assetBundlePatterns": [
       "**/*"
     ],
+    "scheme": "cluegarden",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.cluegarden.app",
@@ -38,7 +39,7 @@
     "android": {
       "package": "com.cluegarden.app",
       "googleServicesFile": "./google-services.json",
-      "versionCode": 2
+      "versionCode": 3
     },
     "web": {
       "config": {
