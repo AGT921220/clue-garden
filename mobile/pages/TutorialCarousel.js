@@ -58,9 +58,9 @@ const Tutorial = ({ dispatch, activeUser }) => {
   }, [dispatch]);
 
   return (
-    <ImageBackground style={[styles.background, {marginTop: insets.top, height: (DEVICE_HEIGHT - insets.top)}]} source={background} resizeMode="cover">
+    <ImageBackground style={styles.background} source={background} resizeMode="cover">
       <View style={styles.self}>
-        <View View style={styles.exitContainer}>
+        <View View style={[styles.exitContainer, { top: insets.top + scale(12) }]}>
           <Button type="flat" onPress={goBack}>
             <FontAwesome5
               name="times"
@@ -73,6 +73,7 @@ const Tutorial = ({ dispatch, activeUser }) => {
           ref={(c) => { carouselRef.current = c; }}
           layout={"default"}
           data={[...steps, null]}
+          keyExtractor={(item, index) => `tutorial-carousel-${index}`}
           renderItem={({item}) => (
             item
             ? <Image style={styles.background} source={item} resizeMode="cover" />
