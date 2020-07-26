@@ -84,6 +84,7 @@ function* syncUser(): SagaIterator {
           yield delay(100);
           snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
         }
+        yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
 
         const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo } = snap.data()!;
 
