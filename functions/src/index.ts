@@ -52,7 +52,7 @@ export const sendNotificationsBatch = functions.https
     const tokens = await getPushTokensForCurrentBatch();
     const messageChunks = expo.chunkPushNotifications(tokens.map(to => ({
       to,
-      body: 'Good morning! Ready to choose your challenge for today?',
+      body: 'Time to complete your daily challenge. What will it be today?',
     })));
 
     await Promise.all(

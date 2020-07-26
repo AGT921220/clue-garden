@@ -44,7 +44,7 @@ const Tutorial = ({ dispatch, activeUser }) => {
           <View style={styles.content}>
             <Text style={styles.text}>{t('Here you’ll find clues for your self-discovery adventure.')}</Text>
             <Text style={styles.text}>{t('We curate the wisdom of the ages to help you navigate life in these modern times.')}</Text>
-            <Text style={styles.text}>{t('Use the app everyday, take it one challenge at a time, and have fun!')}</Text>
+            <Text style={styles.text}>{t('Use the app every day, take it one challenge at a time, and have fun!')}</Text>
           </View>
           <Button style={styles.continue} type="secondary" onPress={goToCarousel}>
             <Text style={styles.btnText}>{t('Show me how')}</Text>

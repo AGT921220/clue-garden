@@ -44,7 +44,7 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
           <View style={styles.separator}></View>
           <View style={styles.boxCol}>
             <Text style={styles.boxColMainContent}>{user.journalEntriesCount}</Text>
-            <Text style={styles.boxColSecondaryContent}>{t('journal entries')}</Text>
+            <Text style={styles.boxColSecondaryContent}>{t("journal\nentries")}</Text>
           </View>
           <View style={styles.separator}></View>
           <View style={styles.boxCol}>
