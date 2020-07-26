@@ -74,6 +74,7 @@ const ContactForm = ({ dispatch }) => {
                   value={message}
                   onChangeText={setMessage}
                   editable={!sent}
+                  inputAccessoryViewId={inputAccessoryViewId}
                 />
               </KeyboardAvoidingViewAndroid>
 
