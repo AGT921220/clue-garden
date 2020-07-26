@@ -16,6 +16,12 @@ import { translate as t } from '../intl';
 
 const { height, width } = Dimensions.get('window');
 
+function getRandomInt(min, max) {
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic }) => {
   const [openAlertModal, setOpenAlertModal] = React.useState(false);
   const [openDecisionModal, setOpenDecisionModal] = React.useState(false);
@@ -31,7 +37,10 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
     }
   }, [activeUser, activeChallenge]);
 
-  const availableTopics = React.useMemo(() => progressPerTopic.filter(progress => progress.done < progress.total).map(progress => progress.name), [progressPerTopic]);
+  const availableTopics = React.useMemo(() =>
+    progressPerTopic.filter(progress => progress.done < progress.total).map(progress => progress.name),
+    [progressPerTopic]
+  );
 
   const goToChallenge = React.useCallback(topic => {
     if (availableTopics.length === 0) {
@@ -45,7 +54,7 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
   }, [availableTopics]);
 
   const chooseOne = React.useCallback(() => {
-    const idx = Math.trunc(Math.random() * (availableTopics.length - 1));
+    const idx = getRandomInt(0, (availableTopics.length - 1));
     const topic = availableTopics[idx];
     goToChallenge(topic);
   }, [availableTopics, dispatch]);
