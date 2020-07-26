@@ -40,29 +40,71 @@ async function loadAssets() {
   });
 
   await Promise.all(cacheImages([
+    // root
+    require('./assets/all-completed-bg.png'),
+    require('./assets/app_logo_h.png'),
+    require('./assets/feedback-background.png'),
+    require('./assets/line-arrow.png'),
     require('./assets/login-background.png'),
     require('./assets/login-logo.png'),
+    require('./assets/logo-and-name.png'),
+    require('./assets/logo-inverted.png'),
+    require('./assets/plus-ten.png'),
     require('./assets/roulette.png'),
-    require('./assets/feedback-background.png'),
+    require('./assets/science.png'),
+    require('./assets/splash.png'),
     require('./assets/text-input-bg.png'),
+    require('./assets/trophy.png'),
     require('./assets/tutorial-background.png'),
-    require('./assets/icons/home-icon.png'),
-    require('./assets/icons/home-icon-active.png'),
-    require('./assets/icons/home-icon-white.png'),
+    require('./assets/welcome-tutorial-logo.png'),
+    // icons
     require('./assets/icons/about-icon.png'),
     require('./assets/icons/about-icon-active.png'),
     require('./assets/icons/about-icon-white.png'),
+    require('./assets/icons/chevron-down.png'),
+    require('./assets/icons/chevron-right.png'),
+    require('./assets/icons/chevron-up.png'),
     require('./assets/icons/faqs-icon.png'),
     require('./assets/icons/faqs-icon-active.png'),
     require('./assets/icons/faqs-icon-white.png'),
+    require('./assets/icons/hamburger.png'),
+    require('./assets/icons/home-icon.png'),
+    require('./assets/icons/home-icon-active.png'),
+    require('./assets/icons/home-icon-white.png'),
+    require('./assets/icons/profile.png'),
+    require('./assets/icons/progress-icon.png'),
+    require('./assets/icons/progress-icon-white.png'),
+    require('./assets/icons/progress-icon-white-t.png'),
+    require('./assets/icons/settings-icon.png'),
+    require('./assets/icons/settings-icon-white.png'),
     require('./assets/icons/tutorial-icon.png'),
     require('./assets/icons/tutorial-icon-active.png'),
-    require('./assets/icons/settings-icon-white.png'),
+    // topics
+    require('./assets/topics/focus-bg.png'),
+    require('./assets/topics/focus-logo.png'),
+    require('./assets/topics/hope-bg.png'),
+    require('./assets/topics/hope-logo.png'),
+    require('./assets/topics/love-bg.png'),
+    require('./assets/topics/love-logo.png'),
+    require('./assets/topics/nature-bg.png'),
+    require('./assets/topics/nature-logo.png'),
+    require('./assets/topics/purity-bg.png'),
+    require('./assets/topics/purity-logo.png'),
+    require('./assets/topics/wisdom-bg.png'),
+    require('./assets/topics/wisdom-logo.png'),
+    require('./assets/topics/wonder-bg.png'),
+    require('./assets/topics/wonder-logo.png'),
+    // tutorial
+    require('./assets/tutorial/final-logo.png'),
+    require('./assets/tutorial/tutorial-1.png'),
+    require('./assets/tutorial/tutorial-2.png'),
+    require('./assets/tutorial/tutorial-3.png'),
+    require('./assets/tutorial/tutorial-4.png'),
+    require('./assets/tutorial/tutorial-5.png'),
   ]));
 }
 
 const { store, persistor } = configureStore();
-
 
 // Get the current screen from the navigation state
 function getActiveRouteName(navigationState) {
