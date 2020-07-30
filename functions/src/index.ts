@@ -78,13 +78,17 @@ export const contact = functions.https
       );
     }
 
-    const transporter = createTransport({
-      ...env.mailConfig,
-    }, {
-      from: data.sender,
-      to: 'contact@cluegarden.com',
-    });
-    await transporter.sendMail({ text: data.body });
+    try {
+      const transporter = createTransport({
+        ...env.mailConfig,
+      }, {
+        from: data.sender,
+        to: 'contact@cluegarden.com',
+      });
+      await transporter.sendMail({ text: data.body });
+    } catch (e) {
+      throw new functions.https.HttpsError('internal', 'An error has occurred');
+    }
 
     return 'OK';
   });
