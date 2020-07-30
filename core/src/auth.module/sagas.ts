@@ -176,7 +176,7 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
             level: 1,
             journalEntriesCount: 0,
             progress: {},
-            settings: { notifications: false },
+            settings: { notifications: true, hour: 10 },
           },
           {},
         );
@@ -278,7 +278,7 @@ function* signup(): SagaIterator {
           level: 1,
           journalEntriesCount: 0,
           progress: {},
-          settings: { notifications: false },
+          settings: { notifications: true, hour: 10 },
         }),
         {},
       );
