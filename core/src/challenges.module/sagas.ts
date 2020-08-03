@@ -14,7 +14,6 @@ import { Creators as ProgressCreators, selectors as progressSelectors } from '..
 import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as ChallengesCreators, Types as ChallengesTypes } from './reducer';
 import { selectors as challengeSelectors } from './selectors';
-import { Creators as LevelCreators } from '../level.module';
 
 import 'firebase/firestore';
 
@@ -31,26 +30,8 @@ function* syncChallenges(): SagaIterator {
         const currentLevel: number = yield select(levelSelectors.selectCurrentLevel);
 
         const {data} = yield call(api.getChallenges, currentLevel);
-        const {challenges, level} = data[0];
-
-        const groupedChallenges = groupBy(challenges, 'topic');
-        const parsedChallenges = flatten(Object.keys(groupedChallenges).map((topic: string) => {
-          const parsed = groupedChallenges[topic].map((c: Challenge, index) => ({
-            ...c,
-            id: `${c.topic}-${index}`,
-            previous: index ? `${c.topic}-${index - 1}` : '',
-            level: currentLevel,
-            topic: c.topic.toLowerCase(),
-          }) as Challenge);
-          return parsed;
-        }));
-
-        yield put(ChallengesCreators.syncChallenges({
-          challenges: parsedChallenges,
-          level: currentLevel,
-        }));
-        yield put(LevelCreators.syncLevel({level: level.id, description: level.description}));
-
+        yield put(ChallengesCreators.requestSyncChallenges());
+        yield call(storeChallengesAndLevelInfo, data[0]);
       } catch(error) {
         console.log({error});
         // Do nothing for now.
@@ -178,17 +159,14 @@ function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreL
   const withPlan = false;
 
   if (total - done === 1) {
-    const rsf: ReduxSagaFirebase = yield getContext('rsf');
-    const ref = firebase.firestore().collection('challenges');
-    const snap: firebase.firestore.QuerySnapshot = yield call(
-      rsf.firestore.getCollection,
-      ref.where('level', '==', level + 1) as firebase.firestore.CollectionReference,
-    );
+    const api = yield getContext('apiClient');
+    const {data} = yield call(api.getChallenges, level + 1);
+    const {challenges} = data[0];
 
-    if (snap.docs.length > 0) {
+    if (challenges.length > 0) {
       if (withPlan) {
         yield put(LevelCreators.levelUp());
-        yield put(ChallengesCreators.requestSyncChallenges());
+        yield call(storeChallengesAndLevelInfo, data[0]);
       }
       return { levelUp: true, noMoreLevels: false, withPlan };
     } else {
@@ -197,6 +175,27 @@ function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreL
   }
 
   return { levelUp: false, noMoreLevels: false, withPlan };
+}
+
+function* storeChallengesAndLevelInfo(data: any): SagaIterator {
+  const {challenges, level} = data;
+  const groupedChallenges = groupBy(challenges, 'topic');
+  const parsedChallenges = flatten(Object.keys(groupedChallenges).map((topic: string) => {
+    const parsed = groupedChallenges[topic].map((c: Challenge, index) => ({
+      ...c,
+      id: `${c.topic}-${index}`,
+      previous: index ? `${c.topic}-${index - 1}` : '',
+      level: level.id,
+      topic: c.topic.toLowerCase(),
+    }) as Challenge);
+    return parsed;
+  }));
+
+  yield put(ChallengesCreators.syncChallenges({
+    challenges: parsedChallenges,
+    level: level.id,
+  }));
+  yield put(LevelCreators.syncLevel({level: level.id, description: level.description}));
 }
 
 export const sagas = [
