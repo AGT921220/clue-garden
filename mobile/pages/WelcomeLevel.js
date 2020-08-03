@@ -10,7 +10,7 @@ import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
-const WelcomeLevel = ({ dispatch, level }) => {
+const WelcomeLevel = ({ dispatch, level, levelDescription }) => {
   const goHome = React.useCallback(() => {
     dispatch(RoutingCreators.navigate({ route: 'Home' }));
   }, [dispatch]);
@@ -28,18 +28,11 @@ const WelcomeLevel = ({ dispatch, level }) => {
             </View>
             <View style={styles.info}>
               <Text style={[styles.text, { fontFamily: Fonts.BOLD, fontSize: scale(20) }]}>{t('Here you will:')}</Text>
-              <Text style={styles.text}>{'\u2022 '}
-                <Text style={ styles.text }>{t('Challenge your ideas')}</Text>
-              </Text>
-              <Text style={styles.text}>{'\u2022 '}
-                <Text style={ styles.text }>{t('Reflect on your needs')}</Text>
-              </Text>
-              <Text style={styles.text}>{'\u2022 '}
-                <Text style={ styles.text }>{t('Set new goals')}</Text>
-              </Text>
-              <Text style={styles.text}>{'\u2022 '}
-                <Text style={ styles.text }>{t('Overcome fears')}</Text>
-              </Text>
+              {levelDescription.map((item) => (
+                <Text key={`level-item-${item}`} style={styles.text}>{'\u2022 '}
+                  <Text style={ styles.text }>{t(item)}</Text>
+                </Text>
+              ))}
             </View>
             <Button type="secondary" style={styles.button} onPress={goHome}>
               <Text style={styles.btnText}>{t('Begin')}</Text>
@@ -134,6 +127,7 @@ const styles = StyleSheet.create({
 
 const mapStateToProps = state => ({
   level: levelSelectors.selectCurrentLevel(state),
+  levelDescription: state.level.description,
 });
 
 const mapDispatchToProps = dispatch => ({ dispatch });

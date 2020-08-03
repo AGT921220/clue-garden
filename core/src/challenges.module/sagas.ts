@@ -14,6 +14,7 @@ import { Creators as ProgressCreators, selectors as progressSelectors } from '..
 import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as ChallengesCreators, Types as ChallengesTypes } from './reducer';
 import { selectors as challengeSelectors } from './selectors';
+import { Creators as LevelCreators } from '../level.module';
 
 import 'firebase/firestore';
 
@@ -30,7 +31,7 @@ function* syncChallenges(): SagaIterator {
         const currentLevel: number = yield select(levelSelectors.selectCurrentLevel);
 
         const {data} = yield call(api.getChallenges, currentLevel);
-        const {challenges} = data[0];
+        const {challenges, level} = data[0];
 
         const groupedChallenges = groupBy(challenges, 'topic');
         const parsedChallenges = flatten(Object.keys(groupedChallenges).map((topic: string) => {
@@ -48,9 +49,10 @@ function* syncChallenges(): SagaIterator {
           challenges: parsedChallenges,
           level: currentLevel,
         }));
+        yield put(LevelCreators.syncLevel({level: level.id, description: level.description}));
 
       } catch(error) {
-        console.log({error})
+        console.log({error});
         // Do nothing for now.
       }
     }

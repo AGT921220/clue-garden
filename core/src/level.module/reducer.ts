@@ -8,7 +8,7 @@ interface ActionTypes {
 }
 
 interface ActionCreators {
-  syncLevel: (payload: { level: number }) => AppAction<{ level: number }>;
+  syncLevel: (payload: SyncLevelPayload) => AppAction<SyncLevelPayload>;
   levelUp: () => AppAction;
   resetLevel: () => AppAction;
 }
@@ -19,10 +19,25 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   resetLevel: [],
 });
 
-export type LevelState = number;
+export interface LevelState {
+  level: number;
+  description?: string[];
+}
 
-export const reducer = createReducer<LevelState, any>(1, {
-  [Types.SYNC_LEVEL]: (_, action: AppAction<{ level: number }>) => action.payload.level,
-  [Types.LEVEL_UP]: state => state + 1,
-  [Types.RESET_LEVEL]: () => 1,
+const initialState = {
+  level: 1,
+  description: [],
+};
+
+interface SyncLevelPayload {
+  level: number;
+  description: string[];
+}
+
+export const reducer = createReducer<LevelState, any>(initialState, {
+  [Types.SYNC_LEVEL]: (state, action: AppAction<SyncLevelPayload>) => {
+    return ({...state, ...action.payload})
+  },
+  [Types.LEVEL_UP]: state => ({...state, level: state.level + 1}),
+  [Types.RESET_LEVEL]: () => ({...initialState}),
 });

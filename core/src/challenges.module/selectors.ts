@@ -10,7 +10,7 @@ export const selectors = {
     (state: AppState) => state.progress,
     selectNavigationParam('topic'),
     ({ challenges = [] }, level, progress, topic) => challenges.find(c => c.topic === topic &&
-      c.level === level &&
+      c.level === level.level &&
       c.previous === ((progress.progress[topic] || { lastCompletedChallengeId: '' }).lastCompletedChallengeId),
     ),
   ),
