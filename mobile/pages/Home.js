@@ -45,7 +45,7 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
   );
 
   const goToChallenge = React.useCallback(topic => {
-    if (moment(activeUser.lastCompletedChallengeDate.toDate()).isSame(moment(), 'day')) {
+    if (activeUser.lastCompletedChallengeDate && moment(activeUser.lastCompletedChallengeDate.toDate()).isSame(moment(), 'day')) {
       return setOpenDailyModal(true);
     }
     if (availableTopics.length === 0) {
