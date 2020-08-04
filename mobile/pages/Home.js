@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 import moment from 'moment';
-import { ProgressCreators, RoutingCreators, topicsSelectors, challengesSelectors, progressSelectors, authSelectors } from '@clue-garden/core';
+import { ProgressCreators, RoutingCreators, topicsSelectors, challengesSelectors, levelSelectors, progressSelectors, authSelectors } from '@clue-garden/core';
 
 import AlertModal from '../components/AlertModal';
 import DecisionModal from '../components/DecisionModal';
@@ -23,7 +23,7 @@ function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic }) => {
+const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic, level }) => {
   const [openAlertModal, setOpenAlertModal] = React.useState(false);
   const [openDailyModal, setOpenDailyModal] = React.useState(false);
   const [openDecisionModal, setOpenDecisionModal] = React.useState(false);
@@ -45,18 +45,23 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
   );
 
   const goToChallenge = React.useCallback(topic => {
-    if (activeUser.lastCompletedChallengeDate && moment(activeUser.lastCompletedChallengeDate.toDate()).isSame(moment(), 'day')) {
-      return setOpenDailyModal(true);
-    }
     if (availableTopics.length === 0) {
-      return setOpenDecisionModal(true);
+      if (level === 1) {
+        return dispatch(RoutingCreators.navigate({ route: 'NeedsPlan' }));
+      } else {
+        return setOpenDecisionModal(true);
+      }
     }
+
     if (availableTopics.includes(topic)) {
+      if (activeUser.lastCompletedChallengeDate && moment(activeUser.lastCompletedChallengeDate.toDate()).isSame(moment(), 'day')) {
+        return setOpenDailyModal(true);
+      }
       dispatch(RoutingCreators.navigate({ route: 'ChallengeDetail', params: { topic } }));
     } else {
       setOpenAlertModal(true);
     }
-  }, [availableTopics]);
+  }, [level, availableTopics]);
 
   const chooseOne = React.useCallback(() => {
     const idx = getRandomInt(0, (availableTopics.length - 1));
@@ -193,6 +198,7 @@ const mapStateToProps = state => ({
   progressPerTopic: progressSelectors.selectProgressPerTopic(state),
   topics: topicsSelectors.selectTopics(state),
   activeChallenge: challengesSelectors.selectActiveChallenge(state),
+  level: levelSelectors.selectCurrentLevel(state),
 });
 
 const mapDispatchToProps = dispatch => ({ dispatch })
