@@ -3,6 +3,7 @@ import { Dimensions, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
+import moment from 'moment';
 import { ProgressCreators, RoutingCreators, topicsSelectors, challengesSelectors, progressSelectors, authSelectors } from '@clue-garden/core';
 
 import AlertModal from '../components/AlertModal';
@@ -24,6 +25,7 @@ function getRandomInt(min, max) {
 
 const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic }) => {
   const [openAlertModal, setOpenAlertModal] = React.useState(false);
+  const [openDailyModal, setOpenDailyModal] = React.useState(false);
   const [openDecisionModal, setOpenDecisionModal] = React.useState(false);
   const [openStartOverModal, setOpenStartOverModal] = React.useState(false);
   const rouletteWidth = height < 700 ? height / 1.8 - scale(20) : width - scale(20);
@@ -43,6 +45,9 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
   );
 
   const goToChallenge = React.useCallback(topic => {
+    if (moment(activeUser.lastCompletedChallengeDate.toDate()).isSame(moment(), 'day')) {
+      return setOpenDailyModal(true);
+    }
     if (availableTopics.length === 0) {
       return setOpenDecisionModal(true);
     }
@@ -111,6 +116,13 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic 
         subtitle={t('You\'ve already completed all the challenges in this category.')}
         okLabel={t('Continue')}
         close={() => setOpenAlertModal(false)}
+      />
+      <AlertModal
+        open={openDailyModal}
+        title={t('One challenge per day')}
+        subtitle={t('Wait until tomorrow to choose your next challenge.')}
+        okLabel={t('Continue')}
+        close={() => setOpenDailyModal(false)}
       />
       <DecisionModal
         open={openDecisionModal}

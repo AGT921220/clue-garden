@@ -4,6 +4,7 @@ export interface User {
   email: string;
   gender: string;
   birthdate?: firebase.firestore.Timestamp;
+  lastCompletedChallengeDate?: firebase.firestore.Timestamp;
   country: string;
   zipCode: string;
   completedTutorial: boolean;

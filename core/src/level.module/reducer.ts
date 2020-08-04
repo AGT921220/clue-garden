@@ -31,12 +31,12 @@ const initialState = {
 
 interface SyncLevelPayload {
   level: number;
-  description: string[];
+  description?: string[];
 }
 
 export const reducer = createReducer<LevelState, any>(initialState, {
   [Types.SYNC_LEVEL]: (state, action: AppAction<SyncLevelPayload>) => {
-    return ({...state, ...action.payload})
+    return ({...state, ...action.payload});
   },
   [Types.LEVEL_UP]: state => ({...state, level: state.level + 1}),
   [Types.RESET_LEVEL]: () => ({...initialState}),

@@ -71,7 +71,7 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
             </Button>
           </>
         }
-
+{/*
         <View style={styles.divisor}>
           <View style={styles.divisorLine}></View>
           <Text style={styles.divisorText}>{t('Reminder settings')}</Text>
@@ -82,7 +82,7 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
           style={{ marginHorizontal: scale(32) }}
           settings={settings}
           updateSetting={updateSetting}
-        />
+        /> */}
 
         <Button type="primary" style={styles.btn} onPress={logout}>
           <Text style={styles.btnText}>{t('Log out')}</Text>

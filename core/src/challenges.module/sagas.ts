@@ -117,6 +117,7 @@ function* finishChallenge(): SagaIterator {
         rsf.firestore.updateDocument,
         `users/${user.id}`,
         {
+          lastCompletedChallengeDate: new Date(),
           active: firebase.firestore.FieldValue.delete(),
           ...(
             (levelUp && withPlan) ?
