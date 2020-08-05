@@ -32,5 +32,18 @@
 	<string>1:1333008692:ios:4845c58fd926258c02ed61</string>
 	<key>DATABASE_URL</key>
 	<string>https://cluegarden-app.firebaseio.com</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+		<key>CFBundleURLSchemes</key>
+		<array>
+			<string>fb1028846100831804</string>
+		</array>
+		</dict>
+	</array>
+	<key>FacebookAppID</key>
+	<string>1028846100831804</string>
+	<key>FacebookDisplayName</key>
+	<string>cluegarden-test</string>
 </dict>
 </plist>

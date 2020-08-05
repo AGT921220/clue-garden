@@ -84,8 +84,6 @@ function* syncUser(): SagaIterator {
           yield delay(100);
           snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
         }
-        yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
-
         const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo } = snap.data()!;
 
         yield put(AuthCreators.syncUser({
@@ -105,6 +103,8 @@ function* syncUser(): SagaIterator {
           value: tokenResponse,
         });
 
+        yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
+
         if (active) {
           yield put(ChallengesCreators.startChallenge({ id: active }));
         }
@@ -119,6 +119,7 @@ function* syncUser(): SagaIterator {
         yield put(AuthCreators.authSuccess());
         yield put(AuthCreators.startSyncUserData());
       } catch (e) {
+        // yield put(ErrorCreators.error(new AppError(e.message)));
         yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
       } finally {
         yield put(LoadingCreators.finishLoading());
@@ -147,6 +148,7 @@ function* loginWithEmailAndPassword(): SagaIterator {
             new AppError(
               'The email associated with your Facebook account is already in use. Did you forget your password?')));
       } else {
+        // yield put(ErrorCreators.error(new AppError(err.message)));
         yield put(ErrorCreators.error(new AppError('Wrong username or password')));
       }
     } finally {
@@ -190,6 +192,7 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
             new AppError(
               'The email associated with your account is already in use. Did you forget your password?')));
       } else {
+        // yield put(ErrorCreators.error(new AppError(err.message)));
         yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
       }
     } finally {
@@ -222,7 +225,8 @@ function* logout(): SagaIterator {
       yield take(NotificationsTypes.UNBLOCK_PERMISSIONS);
       yield call(rsf.auth.signOut);
       yield call(ga.setUserId, null);
-    } catch {
+    } catch (e) {
+      // yield put(ErrorCreators.error(new AppError(e.message)));
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong...')));
     } finally {
       yield put(LoadingCreators.finishLoading());
@@ -250,7 +254,8 @@ function* passwordRecovery(): SagaIterator {
       yield call(rsf.auth.sendPasswordResetEmail, email, { url });
 
       yield put(RoutingCreators.goBack());
-    } catch {
+    } catch (e) {
+      // yield put(ErrorCreators.error(new AppError(e.message)));
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     } finally {
       yield put(LoadingCreators.finishLoading());
@@ -284,8 +289,8 @@ function* signup(): SagaIterator {
       );
 
       yield put(AuthCreators.signupSuccess());
-    } catch {
-      yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+    } catch (e) {
+      yield put(ErrorCreators.error(new AppError(e.message)));
     } finally {
       yield put(LoadingCreators.finishLoading());
     }

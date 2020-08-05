@@ -50,7 +50,8 @@ function* sendFeedback(): SagaIterator {
       );
       yield call(ga.logEvent, 'journal_entry_success');
       yield call(ga.logEvent, 'journal_entry_character_lenght', {length: body.length});
-    } catch {
+    } catch (e) {
+      // yield put(ErrorCreators.error(new AppError(e.message)));
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     }
   }

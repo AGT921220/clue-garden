@@ -30,6 +30,9 @@
       "**/*"
     ],
     "scheme": "cluegarden",
+    "facebookScheme": "fb1028846100831804",
+    "facebookAppId": "1028846100831804",
+    "facebookDisplayName": "cluegarden-test",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.cluegarden.app",

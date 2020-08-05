@@ -29,7 +29,8 @@ function* startOver(): SagaIterator {
       yield put(ProgressCreators.clearProgress());
       yield put(LevelCreators.resetLevel());
       yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
-    } catch {
+    } catch (e) {
+      // yield put(ErrorCreators.error(new AppError(e.message)));
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     }
   }

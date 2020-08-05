@@ -25,12 +25,11 @@ const Login = ({ dispatch }) => {
       const { type, token } = await Facebook.logInWithReadPermissionsAsync(env.facebookAppId, { permissions: ['public_profile', 'email'] })
       if (type === 'success') {
         dispatch(AuthCreators.requestAuthFacebook({ token: [token] }));
-      } else {
-        dispatch(ErrorCreators.error(new AppError('Oops... Somethinggg went wrong!')));
       }
     } catch (e) {
       console.log({e})
-      dispatch(ErrorCreators.error(new AppError('Oops... Somethinggg went wrong!')));
+      // dispatch(ErrorCreators.error(new AppError(e.message)));
+      dispatch(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     }
   }, [dispatch]);
 
@@ -39,7 +38,9 @@ const Login = ({ dispatch }) => {
       .logInAsync({
         expoClientId: env.googleWebClientId,
         androidClientId: env.googleAndroidClientId,
+        androidStandaloneAppClientId: env.googleAndroidClientId,
         iosClientId: env.googleIosClientId,
+        iosStandaloneAppClientId: env.googleIosClientId,
         scopes: ['profile', 'email']
       })
       .then(({ type, idToken, accessToken }) => {
@@ -47,7 +48,8 @@ const Login = ({ dispatch }) => {
           dispatch(AuthCreators.requestAuthGoogle({ token: [idToken, accessToken] }));
         }
       })
-      .catch(() => {
+      .catch((e) => {
+        // dispatch(ErrorCreators.error(new AppError(e.message)));
         dispatch(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
       });
   }, [dispatch]);

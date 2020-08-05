@@ -29,6 +29,7 @@ function* sendMail(sender: string, body: string): SagaIterator {
     yield call(contact, { sender, body });
   } catch (e) {
     console.log({e})
+    // yield put(ErrorCreators.error(new AppError(e.message)));
     yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
   }
 }
