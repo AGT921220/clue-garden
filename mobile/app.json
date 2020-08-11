@@ -37,7 +37,7 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.cluegarden.app",
       "googleServicesFile": "./GoogleService-Info.plist",
-      "buildNumber": "1.0.0"
+      "buildNumber": "1.0.1"
     },
     "android": {
       "package": "com.cluegarden.app",
