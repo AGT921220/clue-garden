@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { StyleSheet, Text, Dimensions, View } from 'react-native';
+import { StyleSheet, Text, Linking } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 import { faqsSelectors } from '@clue-garden/core';
@@ -12,14 +12,43 @@ import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
+const pricingURL = 'https://cluegarden.com/#pricing';
+
 const Faqs = ({ faqs }) => {
+  const processedFaqs = React.useMemo(() => {
+    const newFaqs = [...faqs];
+    const last = {...newFaqs.pop()};
+    last.special = true;
+    last.renderContent = (styles) => {
+      const contents = last.answer.split('pricing page');
+      return (
+        <Text>
+          <Text style={styles}>{contents[0]}</Text>
+          <Text
+            style={[styles, {textDecorationLine: 'underline'}]}
+            onPress={async () => {
+              const supported = await Linking.canOpenURL(pricingURL);
+              if (supported) {
+                Linking.openURL(pricingURL);
+              }
+            }}
+          >
+            {t('pricing page')}
+          </Text>
+          <Text style={styles}>{contents[1]}</Text>
+        </Text>
+      );
+    }
+    newFaqs.push(last);
+    return newFaqs;
+  }, [faqs]);
   return (
     <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
       <TopBar />
       <ContentContainer>
         <Accordion
           HeaderComponent={<Text style={styles.title}>{t('FAQs')}</Text>}
-          data={faqs}
+          data={processedFaqs}
           renderItem={SingleFaq}
         />
       </ContentContainer>

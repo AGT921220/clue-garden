@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "@clue-garden/mobile",
-    "slug": "clue-garden",
+    "name": "ClueGarden",
+    "slug": "ClueGarden",
     "privacy": "public",
     "platforms": [
       "ios",
@@ -34,7 +34,7 @@
     "facebookAppId": "1028846100831804",
     "facebookDisplayName": "cluegarden-test",
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "com.cluegarden.app",
       "googleServicesFile": "./GoogleService-Info.plist",
       "buildNumber": "1.0.0"

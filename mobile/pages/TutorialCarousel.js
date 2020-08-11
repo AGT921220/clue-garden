@@ -82,7 +82,7 @@ const Tutorial = ({ dispatch, activeUser }) => {
                 <Image style={styles.logo} source={finalLogo} resizeMode="contain" />
               </View>
               <View style={styles.content}>
-                <Text style={styles.text}>{t('For the next 3 weeks you’ll have full, unrestricted access to ClueGarden.')}</Text>
+                <Text style={styles.text}>{t('For the next 3 weeks you’ll have full, unrestricted access.')}</Text>
                 <Text style={styles.text}>{t('Be curious, have fun and trust the instinct that led you to this expedition...')}</Text>
                 <Text style={styles.text}>{t('It will guide you to its goal!')}</Text>
               </View>
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     zIndex: 999,
   },
   logoContainer: {
-    marginTop: scale(60),
+    marginTop: scale(110),
     marginBottom: scale(24),
     width: '75%',
     height: scale(120),
@@ -157,7 +157,8 @@ const styles = StyleSheet.create({
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
     marginBottom: scale(12),
-    fontSize: scale(20)
+    fontSize: scale(20),
+    textAlign: 'center'
   },
   btnText: {
     color: Colors.DARK_GREEN_TWO_TEXT,

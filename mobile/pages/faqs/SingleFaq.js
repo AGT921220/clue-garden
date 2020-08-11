@@ -30,7 +30,7 @@ const SingleFaq = ({ item, expanded, toggleFn }) => {
       {
         expanded ?
           <View style={styles.content}>
-            <Text style={styles.contentText}>{t(item.answer)}</Text>
+            {item.special ? item.renderContent(styles.contentText) : <Text style={styles.contentText}>{t(item.answer)}</Text>}
           </View> :
           null
       }
