@@ -30,10 +30,11 @@ function* syncChallenges(): SagaIterator {
         const currentLevel: number = yield select(levelSelectors.selectCurrentLevel);
 
         const {data} = yield call(api.getChallenges, currentLevel);
-        yield put(ChallengesCreators.requestSyncChallenges());
+        // yield put(ChallengesCreators.requestSyncChallenges());
         yield call(storeChallengesAndLevelInfo, data[0]);
       } catch(error) {
         console.log({error});
+        yield put({type: 'ERROR_SYNC_CHALLENGES'});
         // Do nothing for now.
       }
     }

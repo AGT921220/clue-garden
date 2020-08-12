@@ -32,6 +32,7 @@ export default createDrawerNavigator({
 }, {
   drawerWidth: DEVICE_WIDTH - scale(100),
   drawerBackgroundColor: 'transparent',
+  initialRouteName: 'Home',
   contentComponent: props => (
     <Drawer {...props} />
   ),

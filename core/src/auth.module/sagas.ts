@@ -2,11 +2,11 @@ import * as firebase from 'firebase';
 import pickBy from 'lodash/pickBy';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, cancel, delay, fork, getContext, put, race, select, take } from 'redux-saga/effects';
+import { call, cancel, delay, fork, getContext, put, race, select, take, all, takeEvery } from 'redux-saga/effects';
 
 import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
-import { Creators as LevelCreators } from '../level.module';
+import { Creators as LevelCreators, Types as LevelTypes } from '../level.module';
 import { Creators as LoadingCreators } from '../loading.module';
 import { User } from '../models/User';
 import { Creators as NotificationsCreators, Types as NotificationsTypes } from '../notifications.module';
@@ -102,13 +102,16 @@ function* syncUser(): SagaIterator {
           key: LS.STORE_KEY.SESSION_TOKEN,
           value: tokenResponse,
         });
-
         yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
+
+        yield race({
+          syncLevel: take(LevelTypes.SYNC_LEVEL),
+          error: take('ERROR_SYNC_CHALLENGES'),
+        });
 
         if (active) {
           yield put(ChallengesCreators.startChallenge({ id: active }));
         }
-
         yield put(LevelCreators.syncLevel({ level }));
         yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
         yield put(ProgressCreators.syncProgress(progress));
@@ -116,8 +119,8 @@ function* syncUser(): SagaIterator {
         yield call(ga.logEvent, 'authentication');
         const timestamp = new Date().getTime();
         yield call(ga.logEvent, 'session_start', {timestamp});
-        yield put(AuthCreators.authSuccess());
         yield put(AuthCreators.startSyncUserData());
+        yield put(AuthCreators.authSuccess());
       } catch (e) {
         // yield put(ErrorCreators.error(new AppError(e.message)));
         yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
@@ -391,6 +394,17 @@ function* allLevelsCompleted(): SagaIterator {
   }
 }
 
+function* logActions(action: any) {
+  console.log('--------------------------------')
+  console.log({action})
+  console.log('--------------------------------')
+  yield;
+}
+
+function* sagaWatcher() {
+  yield all([takeEvery('*', logActions)]);
+}
+
 export const sagas = [
   syncUser,
   startSyncUserData,
@@ -406,4 +420,5 @@ export const sagas = [
   editProfile,
   completeTutorial,
   allLevelsCompleted,
+  // sagaWatcher,
 ];
