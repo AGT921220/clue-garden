@@ -254,7 +254,7 @@ function* passwordRecovery(): SagaIterator {
 
     try {
       yield put(LoadingCreators.startLoading());
-      yield call(rsf.auth.sendPasswordResetEmail, email, { url });
+      yield call(rsf.auth.sendPasswordResetEmail, email, { url: 'https://cluegarden.com/' });
 
       yield put(RoutingCreators.goBack());
     } catch (e) {
