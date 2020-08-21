@@ -82,7 +82,7 @@ function* cancelChallenge(): SagaIterator {
     yield call(
       rsf.firestore.updateDocument,
       `users/${user.id}`,
-      { active: firebase.firestore.FieldValue.delete() },
+      { active: firebase.firestore.FieldValue.delete(), lastCompletedChallengeDate: null },
     );
 
     yield put(ChallengesCreators.changeCurrentChallenge());
