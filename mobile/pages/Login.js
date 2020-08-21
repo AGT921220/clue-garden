@@ -5,6 +5,7 @@ import { scale, moderateScale } from 'react-native-size-matters';
 import { AuthCreators, ErrorCreators, AppError, RoutingCreators } from '@clue-garden/core';
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
+import * as AppAuth from 'expo-app-auth';
 
 import Button from '../components/Button';
 import LoginForm from './login/LoginForm';
@@ -36,6 +37,7 @@ const Login = ({ dispatch }) => {
   const loginWithGoogle = React.useCallback(() => {
     Google
       .logInAsync({
+        redirectUrl: `host.exp.exponent:/oauth2redirect/google`,
         expoClientId: env.googleWebClientId,
         androidClientId: env.googleAndroidClientId,
         androidStandaloneAppClientId: env.googleAndroidClientId,
