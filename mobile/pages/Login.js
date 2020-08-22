@@ -6,6 +6,8 @@ import { AuthCreators, ErrorCreators, AppError, RoutingCreators } from '@clue-ga
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
 import * as AppAuth from 'expo-app-auth';
+import * as AuthSession from 'expo-auth-session';
+import * as Linking from 'expo-linking';
 
 import Button from '../components/Button';
 import LoginForm from './login/LoginForm';
@@ -37,7 +39,7 @@ const Login = ({ dispatch }) => {
   const loginWithGoogle = React.useCallback(() => {
     Google
       .logInAsync({
-        redirectUrl: `host.exp.exponent:/oauth2redirect/google`,
+        redirectUrl: 'com.cluegarden.app:/oauth2redirect/google',
         expoClientId: env.googleWebClientId,
         androidClientId: env.googleAndroidClientId,
         androidStandaloneAppClientId: env.googleAndroidClientId,

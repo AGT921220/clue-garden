@@ -29,7 +29,7 @@
     "assetBundlePatterns": [
       "**/*"
     ],
-    "scheme": "cluegarden",
+    "scheme": "com.cluegarden.app",
     "facebookScheme": "fb1028846100831804",
     "facebookAppId": "1028846100831804",
     "facebookDisplayName": "cluegarden-test",
