@@ -5,7 +5,7 @@ import { composeWithDevTools } from 'redux-devtools-extension';
 import ReduxSagaFirebase from 'redux-saga-firebase';
 import * as firebase from 'firebase';
 import { persistStore, persistReducer } from 'redux-persist';
-import { AsyncStorage } from 'react-native'
+import { AsyncStorage, Platform } from 'react-native';
 
 import { environment as env } from './environment';
 import NavigationService from './navigation/NavigationService';
@@ -24,6 +24,7 @@ const sagaMiddleware = createSagaMiddleware({
     apiClient: ApiClient,
     localStorage: LocalStorage,
     analytics: AnalyticsClient,
+    platformSelector: Platform,
   }
 });
 

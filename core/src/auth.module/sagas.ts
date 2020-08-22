@@ -64,6 +64,7 @@ function* startSyncUserData(): SagaIterator {
 function* syncUser(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
   const ga = yield getContext('analytics');
+  const Platform = yield getContext('platformSelector');
   const channel = yield call(rsf.auth.channel);
 
   while (true) {
@@ -74,7 +75,9 @@ function* syncUser(): SagaIterator {
 
     if (user) {
       try {
-        yield put(LoadingCreators.startLoading());
+        if (Platform.OS === 'ios') {
+          yield put(LoadingCreators.startLoading());
+        }
         let snap: firebase.firestore.DocumentSnapshot = yield call(
           rsf.firestore.getDocument,
           `users/${user.uid}`,
@@ -102,16 +105,19 @@ function* syncUser(): SagaIterator {
           key: LS.STORE_KEY.SESSION_TOKEN,
           value: tokenResponse,
         });
-        yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
+        if (Platform.OS === 'ios') {
+          yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
 
-        yield race({
-          syncLevel: take(LevelTypes.SYNC_LEVEL),
-          error: take('ERROR_SYNC_CHALLENGES'),
-        });
+          yield race({
+            syncLevel: take(LevelTypes.SYNC_LEVEL),
+            error: take('ERROR_SYNC_CHALLENGES'),
+          });
 
-        if (active) {
-          yield put(ChallengesCreators.startChallenge({ id: active }));
+          if (active) {
+            yield put(ChallengesCreators.startChallenge({ id: active }));
+          }
         }
+
         yield put(LevelCreators.syncLevel({ level }));
         yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
         yield put(ProgressCreators.syncProgress(progress));
@@ -119,8 +125,21 @@ function* syncUser(): SagaIterator {
         yield call(ga.logEvent, 'authentication');
         const timestamp = new Date().getTime();
         yield call(ga.logEvent, 'session_start', {timestamp});
-        yield put(AuthCreators.startSyncUserData());
+
         yield put(AuthCreators.authSuccess());
+        if (Platform.OS === 'android') {
+          yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
+          if (active) {
+            yield put(ChallengesCreators.startChallenge({ id: active }));
+          }
+
+          yield race({
+            syncLevel: take(LevelTypes.SYNC_LEVEL),
+            error: take('ERROR_SYNC_CHALLENGES'),
+          });
+          yield put(LoadingCreators.finishLoading());
+        }
+        yield put(AuthCreators.startSyncUserData());
       } catch (e) {
         // yield put(ErrorCreators.error(new AppError(e.message)));
         yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
