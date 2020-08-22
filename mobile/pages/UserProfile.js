@@ -39,17 +39,17 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
         <View style={styles.box}>
           <View style={styles.boxCol}>
             <Text style={styles.boxColMainContent}>{completedChallenges}</Text>
-            <Text style={styles.boxColSecondaryContent}>{t('challenges completed')}</Text>
+            <Text style={styles.boxColSecondaryContent}>{t(`${completedChallenges !== 1 ? 'challenges' : 'challenge'} completed`)}</Text>
           </View>
           <View style={styles.separator}></View>
           <View style={styles.boxCol}>
             <Text style={styles.boxColMainContent}>{user.journalEntriesCount || 0}</Text>
-            <Text style={styles.boxColSecondaryContent}>{t("journal\nentries")}</Text>
+            <Text style={styles.boxColSecondaryContent}>{t(`journal\n${user.journalEntriesCount !== 1 ? 'entries' : 'entry'}`)}</Text>
           </View>
           <View style={styles.separator}></View>
           <View style={styles.boxCol}>
             <Text style={styles.boxColMainContent}>{levelsCompleted}</Text>
-            <Text style={styles.boxColSecondaryContent}>{t(`${levelsCompleted > 1 ? 'levels' : 'level'} completed`)}</Text>
+            <Text style={styles.boxColSecondaryContent}>{t(`${levelsCompleted !== 1 ? 'levels' : 'level'} completed`)}</Text>
           </View>
         </View>
 
