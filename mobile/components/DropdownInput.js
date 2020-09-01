@@ -38,6 +38,7 @@ const DropdownInput = ({ style, placeholder, value, options, onChangeValue, onBl
         options={options}
         onChangeValue={onChangeValue}
         iconName="question"
+        labelFormatter={(v) => v ? v : placeholder}
       />
     </>
   );
