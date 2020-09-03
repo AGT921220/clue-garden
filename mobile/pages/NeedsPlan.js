@@ -2,6 +2,7 @@ import React from 'react';
 import { Image, ImageBackground, Text, Dimensions, SafeAreaView, ScrollView, View, StyleSheet } from 'react-native';
 import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
+import { FontAwesome5 } from '@expo/vector-icons';
 import { levelSelectors, RoutingCreators } from '@clue-garden/core';
 
 import background from '../assets/tutorial-background.png';
@@ -22,6 +23,15 @@ const NeedsPlan = ({ dispatch, level, navigation }) => {
   return (
     <ImageBackground style={styles.background} source={background} resizeMode="cover">
       <SafeAreaView style={{flex: 1, alignItems: 'center'}}>
+        <View View style={styles.exitContainer}>
+          <Button type="flat" onPress={nextScreen}>
+            <FontAwesome5
+              name="times"
+              size={32}
+              color="#FFFFFF"
+            />
+          </Button>
+        </View>
 
         <View style={styles.logoContainer}>
           <Image style={styles.logo} source={welcomeLogo} resizeMode="contain" />
@@ -123,6 +133,12 @@ const styles = StyleSheet.create({
   socialContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
+  },
+  exitContainer: {
+    position: 'absolute',
+    top: scale(32),
+    left: scale(8),
+    zIndex: 999,
   },
 });
 
