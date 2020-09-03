@@ -44,7 +44,7 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
     } else {
       dispatch(RoutingCreators.navigate({ route: 'Progress' }));
     }
-  }, [dispatch]);
+  }, [dispatch, levelUp, withPlan, noMoreLevels]);
 
   const goToProgress = React.useCallback(() => {
     if (levelUp && !withPlan) {
@@ -54,7 +54,7 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
     } else {
       dispatch(RoutingCreators.navigate({ route: 'Progress' }));
     }
-  }, [dispatch]);
+  }, [dispatch, levelUp, withPlan, noMoreLevels]);
 
   return (
     <ImageBackground style={styles.background} source={background} resizeMode="cover">

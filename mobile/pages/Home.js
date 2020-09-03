@@ -61,7 +61,7 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
     } else {
       setOpenAlertModal(true);
     }
-  }, [level, availableTopics]);
+  }, [level, activeUser, availableTopics]);
 
   const chooseOne = React.useCallback(() => {
     const idx = getRandomInt(0, (availableTopics.length - 1));

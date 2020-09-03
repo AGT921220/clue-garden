@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
 });
 
 const mapStateToProps = state => ({
-  activeUser: authSelectors.selectActiveUser(state),
+  // activeUser: authSelectors.selectActiveUser(state),
   challenge: challengesSelectors.selectActiveChallenge(state),
   changedCurrentChallengeAt: progressSelectors.selectChangedCurrentChallengeAt(state),
 });
