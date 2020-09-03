@@ -1,4 +1,5 @@
 import React from 'react';
+import Constants from 'expo-constants';
 import { connect } from 'react-redux';
 import { StyleSheet, View, TouchableOpacity, Text, Dimensions, Image, SafeAreaView, ScrollView } from 'react-native';
 import { scale } from 'react-native-size-matters';
@@ -95,6 +96,7 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
               end={[1, 0]}
               style={styles.bottomGradient}
             >
+              <Text style={styles.build}>{`Build: ${Constants.nativeBuildVersion}`}</Text>
               <TouchableOpacity style={styles.logoutContainer} onPress={logout}>
                 <Image resizeMode="contain" style={styles.icon} source={logoutIcon} />
                 <Text style={[styles.text, styles.logout]}>{t('Log out')}</Text>
@@ -209,7 +211,16 @@ const styles = StyleSheet.create({
     width: DEVICE_WIDTH,
     height: scale(100),
   },
+  build: {
+    transform: [{ scaleX: 0.5 }],
+    color: Colors.WHITE,
+    marginTop: 4,
+    fontSize: 12,
+    marginBottom: -16,
+    marginLeft: DEVICE_WIDTH / 4
+  },
   logoutContainer: {
+    position: 'relative',
     transform: [{ scaleX: 0.5 }],
     height: scale(100),
     display: 'flex',

@@ -16,6 +16,7 @@
     "expo-app-auth": "~9.0.0",
     "expo-asset": "~8.1.5",
     "expo-auth-session": "~1.2.1",
+    "expo-constants": "~9.0.0",
     "expo-facebook": "~8.1.0",
     "expo-file-system": "~8.1.0",
     "expo-firebase-analytics": "~2.1.1",
