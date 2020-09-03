@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, StatusBar } from 'react-native';
+import { StyleSheet, View, ImageBackground, StatusBar } from 'react-native';
 import { Provider } from 'react-redux';
 import { AppLoading, Linking, SplashScreen } from 'expo';
 import * as Font from 'expo-font';
@@ -13,6 +13,8 @@ import AppErrorModal from './components/AppErrorModal';
 import AppNavigator from './navigation/AppNavigator';
 import NavigationService from './navigation/NavigationService';
 import configureStore from './store';
+
+import splash from './assets/splash.png';
 
 SplashScreen.preventAutoHide();
 setTimeout(SplashScreen.hide, 5000);
@@ -129,7 +131,7 @@ export default function App() {
     <Provider store={store}>
       <SafeAreaProvider>
         <PersistGate loading={<AppLoadingIndicator />} persistor={persistor}>
-          <View style={styles.self}>
+          <ImageBackground style={styles.self} source={splash} resizeMode="cover">
             <StatusBar barStyle="dark-content" />
             <AppLoadingIndicator />
             <AppErrorModal />
@@ -148,7 +150,7 @@ export default function App() {
                 }
               }}
             />
-          </View>
+          </ImageBackground>
         </PersistGate>
       </SafeAreaProvider>
     </Provider>
