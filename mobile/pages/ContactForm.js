@@ -41,8 +41,8 @@ const ContactForm = ({ dispatch }) => {
     <ImageBackground style={styles.background} source={background} resizeMode="cover">
       <SafeAreaView style={{flex: 1}}>
         <TopBar invertColors />
-        <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
-          <KeyboardAvoidingViewIos behavior="position">
+        <ScrollView keyboardDismissMode="interactive" keyboardShouldPersistTaps="always">
+          <KeyboardAvoidingViewIos behavior="height">
             <View style={styles.self}>
               <Text style={styles.at}>@</Text>
               <Text style={styles.welcome}>
@@ -150,6 +150,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginVertical: scale(8),
+    marginBottom: 400,
   },
   btnText: {
     color: Colors.DARK_GREEN_TEXT,
