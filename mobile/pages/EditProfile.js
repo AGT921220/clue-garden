@@ -1,6 +1,6 @@
 import React from 'react'
 import { connect } from 'react-redux';
-import { KeyboardAvoidingView, SafeAreaView, ScrollView, StyleSheet, Text, View, ImageBackground, Image } from 'react-native';
+import { Platform, KeyboardAvoidingView, SafeAreaView, ScrollView, StyleSheet, Text, View, ImageBackground, Image } from 'react-native';
 import { scale } from 'react-native-size-matters';
 import { RoutingCreators, authSelectors } from '@clue-garden/core';
 
@@ -23,8 +23,8 @@ const EditProfile = ({ dispatch, user }) => {
       style={styles.background}
     >
       <SafeAreaView style={styles.self}>
-        <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
-          <KeyboardAvoidingView behavior="padding" contentContainerStyle={styles.topCol}>
+        <ScrollView keyboardDismissMode="interactive" keyboardShouldPersistTaps="always">
+          <KeyboardAvoidingView behavior={Platform.select({ios: "position", android: 'padding'})} contentContainerStyle={styles.topCol}>
             <View style={styles.topBar}>
               <Button style={styles.exitContainer} type="flat" onPress={goBack}>
                 <Image resizeMode="contain" style={styles.exit} source={exitIcon} />

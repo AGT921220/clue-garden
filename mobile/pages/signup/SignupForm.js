@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     alignItems: 'stretch',
     backgroundColor: 'transparent',
     marginHorizontal: scale(48),
-    paddingBottom: scale(200),
+    paddingBottom: scale(20),
   },
   input: {
     marginBottom: scale(16)
