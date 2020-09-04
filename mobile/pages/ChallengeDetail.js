@@ -86,7 +86,7 @@ const ChallengeDetail = ({ challenge, dispatch, navigation }) => {
               </View>}
               <Pagination
                 dotsLength={challenge.quotes.length}
-                containerStyle={{position: "absolute", bottom: scale(0), alignSelf: 'center'}}
+                containerStyle={{position: "absolute", bottom: scale(20), alignSelf: 'center'}}
                 activeDotIndex={activeStep}
                 dotColor={'#C5BD83'}
                 dotStyle={{
