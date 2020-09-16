@@ -51,7 +51,7 @@ export interface ChallengesState {
 }
 
 export const reducer = createReducer<ChallengesState, any>({}, {
-  [Types.SYNC_CHALLENGES]: (state, action: AppAction<NewChallengesPayload>) => ({ ...state, ...action.payload }),
+  [Types.SYNC_CHALLENGES]: (_, action: AppAction<NewChallengesPayload>) => ({ ...action.payload }),
   [Types.START_CHALLENGE]: (state, action: AppAction<{ id: string }>) =>
     ({ ...state, active: action.payload.id }),
   [Types.FINISH_CHALLENGE]: ({ active, ...state }) =>
