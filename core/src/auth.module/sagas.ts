@@ -61,87 +61,10 @@ function* startSyncUserData(): SagaIterator {
   }
 }
 
-function* syncUserIos(): SagaIterator {
-  const Platform = yield getContext('platformSelector');
-  if (Platform.OS !== 'ios') { return; }
-
+function* syncUser(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
   const ga = yield getContext('analytics');
-  const channel = yield call(rsf.auth.channel);
-
-  while (true) {
-    const { error, user }: { error: any; user: firebase.User } = yield take(channel);
-    if (error) {
-      continue;
-    }
-
-    if (user) {
-      try {
-        yield put(LoadingCreators.startLoading());
-        let snap: firebase.firestore.DocumentSnapshot = yield call(
-          rsf.firestore.getDocument,
-          `users/${user.uid}`,
-        );
-
-        while (!snap.exists) {
-          yield delay(100);
-          snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
-        }
-        const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo } = snap.data()!;
-
-        yield put(AuthCreators.syncUser({
-          ...userInfo,
-          id: user.uid,
-          displayName: user.displayName!,
-          email: user.email!,
-          providerId: user.providerData[0]?.providerId!,
-        } as User));
-
-        const LS = yield getContext('localStorage');
-        const api = yield getContext('apiClient');
-        const tokenResponse = yield call(api.getToken);
-
-        yield LS.setSecureStorage({
-          key: LS.STORE_KEY.SESSION_TOKEN,
-          value: tokenResponse,
-        });
-        yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
-
-        yield race({
-          syncLevel: take(LevelTypes.SYNC_LEVEL),
-          error: take('ERROR_SYNC_CHALLENGES'),
-        });
-
-        if (active) {
-          yield put(ChallengesCreators.startChallenge({ id: active }));
-        }
-        yield put(LevelCreators.syncLevel({ level }));
-        yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
-        yield put(ProgressCreators.syncProgress(progress));
-        yield call(ga.setUserId, user.uid);
-        yield call(ga.logEvent, 'authentication');
-        const timestamp = new Date().getTime();
-        yield call(ga.logEvent, 'session_start', {timestamp});
-        yield put(AuthCreators.startSyncUserData());
-        yield put(AuthCreators.authSuccess());
-      } catch (e) {
-        // yield put(ErrorCreators.error(new AppError(e.message)));
-        yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
-      } finally {
-        yield put(LoadingCreators.finishLoading());
-      }
-    } else {
-      yield put(AuthCreators.cancelSyncUserData());
-      yield put(AuthCreators.logoutSuccess());
-    }
-  }
-}
-
-function* syncUserAndroid(): SagaIterator {
   const Platform = yield getContext('platformSelector');
-  if (Platform.OS !== 'android') { return; }
-  const rsf: ReduxSagaFirebase = yield getContext('rsf');
-  const ga = yield getContext('analytics');
   const channel = yield call(rsf.auth.channel);
 
   while (true) {
@@ -182,6 +105,18 @@ function* syncUserAndroid(): SagaIterator {
           key: LS.STORE_KEY.SESSION_TOKEN,
           value: tokenResponse,
         });
+        if (Platform.OS === 'ios') {
+          yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
+
+          yield race({
+            syncLevel: take(LevelTypes.SYNC_LEVEL),
+            error: take('ERROR_SYNC_CHALLENGES'),
+          });
+
+          if (active) {
+            yield put(ChallengesCreators.startChallenge({ id: active }));
+          }
+        }
 
         yield put(LevelCreators.syncLevel({ level }));
         yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
@@ -192,16 +127,18 @@ function* syncUserAndroid(): SagaIterator {
         yield call(ga.logEvent, 'session_start', {timestamp});
 
         yield put(AuthCreators.authSuccess());
-        yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
-        if (active) {
-          yield put(ChallengesCreators.startChallenge({ id: active }));
-        }
+        if (Platform.OS === 'android') {
+          yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
+          if (active) {
+            yield put(ChallengesCreators.startChallenge({ id: active }));
+          }
 
-        yield race({
-          syncLevel: take(LevelTypes.SYNC_LEVEL),
-          error: take('ERROR_SYNC_CHALLENGES'),
-        });
-        yield put(LoadingCreators.finishLoading());
+          yield race({
+            syncLevel: take(LevelTypes.SYNC_LEVEL),
+            error: take('ERROR_SYNC_CHALLENGES'),
+          });
+          yield put(LoadingCreators.finishLoading());
+        }
         yield put(AuthCreators.startSyncUserData());
       } catch (e) {
         // yield put(ErrorCreators.error(new AppError(e.message)));
@@ -488,8 +425,7 @@ function* sagaWatcher() {
 }
 
 export const sagas = [
-  syncUserIos,
-  syncUserAndroid,
+  syncUser,
   startSyncUserData,
   syncUserData,
   loginWithEmailAndPassword,
