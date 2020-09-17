@@ -2,7 +2,7 @@ import * as firebase from 'firebase';
 import pickBy from 'lodash/pickBy';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, cancel, delay, fork, getContext, put, race, select, take, all, takeEvery } from 'redux-saga/effects';
+import { call, cancel, delay, fork, getContext, put, race, select, take } from 'redux-saga/effects';
 
 import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
@@ -61,10 +61,7 @@ function* startSyncUserData(): SagaIterator {
   }
 }
 
-function* syncUserIos(): SagaIterator {
-  const Platform = yield getContext('platformSelector');
-  if (Platform.OS !== 'ios') { return; }
-
+function* syncUser(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
   const ga = yield getContext('analytics');
   const channel = yield call(rsf.auth.channel);
@@ -125,86 +122,6 @@ function* syncUserIos(): SagaIterator {
         yield put(AuthCreators.startSyncUserData());
         yield put(AuthCreators.authSuccess());
       } catch (e) {
-        // yield put(ErrorCreators.error(new AppError(e.message)));
-        yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
-      } finally {
-        yield put(LoadingCreators.finishLoading());
-      }
-    } else {
-      yield put(AuthCreators.cancelSyncUserData());
-      yield put(AuthCreators.logoutSuccess());
-    }
-  }
-}
-
-function* syncUserAndroid(): SagaIterator {
-  const Platform = yield getContext('platformSelector');
-  if (Platform.OS !== 'android') { return; }
-  const rsf: ReduxSagaFirebase = yield getContext('rsf');
-  const ga = yield getContext('analytics');
-  const channel = yield call(rsf.auth.channel);
-
-  while (true) {
-    const { error, user }: { error: any; user: firebase.User } = yield take(channel);
-    if (error) {
-      continue;
-    }
-
-    if (user) {
-      try {
-        if (Platform.OS === 'ios') {
-          yield put(LoadingCreators.startLoading());
-        }
-        let snap: firebase.firestore.DocumentSnapshot = yield call(
-          rsf.firestore.getDocument,
-          `users/${user.uid}`,
-        );
-
-        while (!snap.exists) {
-          yield delay(100);
-          snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
-        }
-        const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo } = snap.data()!;
-
-        yield put(AuthCreators.syncUser({
-          ...userInfo,
-          id: user.uid,
-          displayName: user.displayName!,
-          email: user.email!,
-          providerId: user.providerData[0]?.providerId!,
-        } as User));
-
-        const LS = yield getContext('localStorage');
-        const api = yield getContext('apiClient');
-        const tokenResponse = yield call(api.getToken);
-
-        yield LS.setSecureStorage({
-          key: LS.STORE_KEY.SESSION_TOKEN,
-          value: tokenResponse,
-        });
-
-        yield put(LevelCreators.syncLevel({ level }));
-        yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
-        yield put(ProgressCreators.syncProgress(progress));
-        yield call(ga.setUserId, user.uid);
-        yield call(ga.logEvent, 'authentication');
-        const timestamp = new Date().getTime();
-        yield call(ga.logEvent, 'session_start', {timestamp});
-
-        yield put(AuthCreators.authSuccess());
-        yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
-        if (active) {
-          yield put(ChallengesCreators.startChallenge({ id: active }));
-        }
-
-        yield race({
-          syncLevel: take(LevelTypes.SYNC_LEVEL),
-          error: take('ERROR_SYNC_CHALLENGES'),
-        });
-        yield put(LoadingCreators.finishLoading());
-        yield put(AuthCreators.startSyncUserData());
-      } catch (e) {
-        // yield put(ErrorCreators.error(new AppError(e.message)));
         yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
       } finally {
         yield put(LoadingCreators.finishLoading());
@@ -233,7 +150,6 @@ function* loginWithEmailAndPassword(): SagaIterator {
             new AppError(
               'The email associated with your Facebook account is already in use. Did you forget your password?')));
       } else {
-        // yield put(ErrorCreators.error(new AppError(err.message)));
         yield put(ErrorCreators.error(new AppError('Wrong username or password')));
       }
     } finally {
@@ -277,7 +193,6 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
             new AppError(
               'The email associated with your account is already in use. Did you forget your password?')));
       } else {
-        // yield put(ErrorCreators.error(new AppError(err.message)));
         yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
       }
     } finally {
@@ -311,7 +226,6 @@ function* logout(): SagaIterator {
       yield call(rsf.auth.signOut);
       yield call(ga.setUserId, null);
     } catch (e) {
-      // yield put(ErrorCreators.error(new AppError(e.message)));
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong...')));
     } finally {
       yield put(LoadingCreators.finishLoading());
@@ -340,7 +254,6 @@ function* passwordRecovery(): SagaIterator {
 
       yield put(RoutingCreators.goBack());
     } catch (e) {
-      // yield put(ErrorCreators.error(new AppError(e.message)));
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     } finally {
       yield put(LoadingCreators.finishLoading());
@@ -476,20 +389,8 @@ function* allLevelsCompleted(): SagaIterator {
   }
 }
 
-function* logActions(action: any) {
-  console.log('--------------------------------')
-  console.log({action})
-  console.log('--------------------------------')
-  yield;
-}
-
-function* sagaWatcher() {
-  yield all([takeEvery('*', logActions)]);
-}
-
 export const sagas = [
-  syncUserIos,
-  syncUserAndroid,
+  syncUser,
   startSyncUserData,
   syncUserData,
   loginWithEmailAndPassword,
@@ -503,5 +404,4 @@ export const sagas = [
   editProfile,
   completeTutorial,
   allLevelsCompleted,
-  // sagaWatcher,
 ];
