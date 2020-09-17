@@ -12,7 +12,7 @@ import Roulette from './home/Roulette';
 import TopBar from '../components/TopBar';
 import Button from '../components/Button';
 import ContentContainer from '../components/ContentContainer';
-import { Colors, Dimen, Fonts } from '../constants';
+import { Colors, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
 const { height, width } = Dimensions.get('window');
@@ -37,7 +37,7 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
       dispatch(RoutingCreators.navigate({ route: 'Home' }));
       dispatch(RoutingCreators.resetStack({ route: 'Challenge' }));
     }
-  }, [activeUser, activeChallenge]);
+  }, [activeChallenge]);
 
   const availableTopics = React.useMemo(() =>
     progressPerTopic.filter(progress => progress.done < progress.total).map(progress => progress.name),

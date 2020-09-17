@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, ScrollView, View, StyleSheet, Dimensions, ImageBackground, Image } from 'react-native';
 import { connect } from 'react-redux';
 import { scale, moderateScale } from 'react-native-size-matters';
-import { challengesSelectors, ChallengesCreators, RoutingCreators, progressSelectors } from '@clue-garden/core';
+import { authSelectors, challengesSelectors, ChallengesCreators, RoutingCreators, progressSelectors } from '@clue-garden/core';
 import moment from 'moment'
 import capitalize from 'lodash/capitalize';
 
@@ -202,6 +202,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    flexWrap: 'wrap',
     marginTop: scale(8),
     marginBottom: scale(200),
   },
@@ -222,6 +223,7 @@ const styles = StyleSheet.create({
 });
 
 const mapStateToProps = state => ({
+  activeUser: authSelectors.selectActiveUser(state),
   challenge: challengesSelectors.selectActiveChallenge(state),
   changedCurrentChallengeAt: progressSelectors.selectChangedCurrentChallengeAt(state),
 });

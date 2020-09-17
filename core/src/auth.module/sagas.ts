@@ -2,7 +2,7 @@ import * as firebase from 'firebase';
 import pickBy from 'lodash/pickBy';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, cancel, delay, fork, getContext, put, race, select, take, all, takeEvery } from 'redux-saga/effects';
+import { call, cancel, delay, fork, getContext, put, race, select, take } from 'redux-saga/effects';
 
 import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
@@ -122,7 +122,6 @@ function* syncUser(): SagaIterator {
         yield put(AuthCreators.startSyncUserData());
         yield put(AuthCreators.authSuccess());
       } catch (e) {
-        // yield put(ErrorCreators.error(new AppError(e.message)));
         yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
       } finally {
         yield put(LoadingCreators.finishLoading());
@@ -151,7 +150,6 @@ function* loginWithEmailAndPassword(): SagaIterator {
             new AppError(
               'The email associated with your Facebook account is already in use. Did you forget your password?')));
       } else {
-        // yield put(ErrorCreators.error(new AppError(err.message)));
         yield put(ErrorCreators.error(new AppError('Wrong username or password')));
       }
     } finally {
@@ -195,7 +193,6 @@ const loginWithProvider = (provider: any, listen: string) => function*(): SagaIt
             new AppError(
               'The email associated with your account is already in use. Did you forget your password?')));
       } else {
-        // yield put(ErrorCreators.error(new AppError(err.message)));
         yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
       }
     } finally {
@@ -229,7 +226,6 @@ function* logout(): SagaIterator {
       yield call(rsf.auth.signOut);
       yield call(ga.setUserId, null);
     } catch (e) {
-      // yield put(ErrorCreators.error(new AppError(e.message)));
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong...')));
     } finally {
       yield put(LoadingCreators.finishLoading());
@@ -258,7 +254,6 @@ function* passwordRecovery(): SagaIterator {
 
       yield put(RoutingCreators.goBack());
     } catch (e) {
-      // yield put(ErrorCreators.error(new AppError(e.message)));
       yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
     } finally {
       yield put(LoadingCreators.finishLoading());
@@ -394,17 +389,6 @@ function* allLevelsCompleted(): SagaIterator {
   }
 }
 
-function* logActions(action: any) {
-  console.log('--------------------------------')
-  console.log({action})
-  console.log('--------------------------------')
-  yield;
-}
-
-function* sagaWatcher() {
-  yield all([takeEvery('*', logActions)]);
-}
-
 export const sagas = [
   syncUser,
   startSyncUserData,
@@ -420,5 +404,4 @@ export const sagas = [
   editProfile,
   completeTutorial,
   allLevelsCompleted,
-  // sagaWatcher,
 ];
