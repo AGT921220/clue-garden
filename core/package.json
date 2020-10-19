@@ -14,7 +14,7 @@
     "lodash": "^4.17.15",
     "redux-saga": "^1.1.1",
     "redux-saga-firebase": "^0.15.0",
-    "reduxsauce": "https://github.com/mrnkr/reduxsauce.git#develop",
+    "reduxsauce": "^1.2.0",
     "reselect": "^4.0.0"
   },
   "devDependencies": {

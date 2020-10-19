@@ -1051,9 +1051,10 @@ redux@^4.0.4:
     loose-envify "^1.4.0"
     symbol-observable "^1.2.0"
 
-"reduxsauce@https://github.com/mrnkr/reduxsauce.git#develop":
-  version "1.1.0"
-  resolved "https://github.com/mrnkr/reduxsauce.git#1b56b0c136805edb6ef51e192b17df719ac417a2"
+reduxsauce@^1.2.0:
+  version "1.2.0"
+  resolved "https://registry.yarnpkg.com/reduxsauce/-/reduxsauce-1.2.0.tgz#ef068797cd268eb5a4cb319291498d31e3724b74"
+  integrity sha512-I8fhtrFo8VoJn3n9XAM4rhmgyozKJAPFvaMyRrnuDNzA4G11ZJrmnYSBKl3u0iC4klcYaGTExG5ZSRCScBoh0w==
   dependencies:
     ramda "^0.26.1"
 

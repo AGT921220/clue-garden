@@ -1043,7 +1043,7 @@
     lodash "^4.17.15"
     redux-saga "^1.1.1"
     redux-saga-firebase "^0.15.0"
-    reduxsauce "https://github.com/mrnkr/reduxsauce.git#develop"
+    reduxsauce "^1.2.0"
     reselect "^4.0.0"
 
 "@cnakazawa/watch@^1.0.3":
@@ -5916,9 +5916,10 @@ reduxsauce@^1.1.1:
   dependencies:
     ramda "^0.26.1"
 
-"reduxsauce@https://github.com/mrnkr/reduxsauce.git#develop":
-  version "1.1.0"
-  resolved "https://github.com/mrnkr/reduxsauce.git#1b56b0c136805edb6ef51e192b17df719ac417a2"
+reduxsauce@^1.2.0:
+  version "1.2.0"
+  resolved "https://registry.yarnpkg.com/reduxsauce/-/reduxsauce-1.2.0.tgz#ef068797cd268eb5a4cb319291498d31e3724b74"
+  integrity sha512-I8fhtrFo8VoJn3n9XAM4rhmgyozKJAPFvaMyRrnuDNzA4G11ZJrmnYSBKl3u0iC4klcYaGTExG5ZSRCScBoh0w==
   dependencies:
     ramda "^0.26.1"
 
