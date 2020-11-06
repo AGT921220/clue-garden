@@ -61,6 +61,7 @@ const logos = {
 
 const ChallengeAccepted = ({ challenge, activeUser, changedCurrentChallengeAt, dispatch }) => {
   const [openDecisionModal, setOpenDecisionModal] = React.useState(false);
+  const [completedHere, setCompletedHere] = React.useState(false);
   const changedCurrentChallengeAtDate = changedCurrentChallengeAt && changedCurrentChallengeAt.toDate();
 
   const hasChangedToday = React.useMemo(() => {
@@ -76,15 +77,16 @@ const ChallengeAccepted = ({ challenge, activeUser, changedCurrentChallengeAt, d
   }, [hasChangedToday, setOpenDecisionModal]);
 
   const complete = React.useCallback(() => {
+    setCompletedHere(true);
     dispatch(ChallengesCreators.requestFinishChallenge());
   }, [dispatch]);
 
   React.useEffect(() => {
-    if (activeUser && !challenge) {
+    if (activeUser && !challenge && !completedHere) {
       dispatch(RoutingCreators.navigate({ route: 'Home' }));
       dispatch(RoutingCreators.resetStack({ route: 'Home' }));
     }
-  }, [activeUser, challenge]);
+  }, [activeUser, challenge, completedHere]);
 
   if (!challenge) { return null }
 

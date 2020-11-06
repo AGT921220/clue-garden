@@ -13,9 +13,12 @@ import useShare from '../hooks/useShare'
 
 const LevelCompleted = ({ dispatch, level, navigation }) => {
   const noMoreLevels = navigation.getParam('noMoreLevels', false);
+  const needsPlan = navigation.getParam('needsPlan', false);
 
   const nextScreen = React.useCallback(() => {
-    if (noMoreLevels) {
+    if (needsPlan) {
+      dispatch(RoutingCreators.navigate({ route: 'NeedsPlan'}))
+    } else if (noMoreLevels) {
       dispatch(RoutingCreators.navigate({ route: 'AllLevelsCompleted' }));
     } else {
       dispatch(RoutingCreators.navigate({ route: 'WelcomeLevel' }));
@@ -34,7 +37,7 @@ const LevelCompleted = ({ dispatch, level, navigation }) => {
             <Text style={styles.text}>{t('You have completed')}</Text>
             <View style={styles.levelContainer}>
               <Text style={styles.levelLabel}>{t('level')}</Text>
-              <Text style={styles.levelNumber}>{level - (noMoreLevels ? 0 : 1)}</Text>
+              <Text style={styles.levelNumber}>{level - ((noMoreLevels || needsPlan) ? 0 : 1)}</Text>
             </View>
             <Button type="secondary" style={styles.button} onPress={nextScreen}>
               <Text style={styles.btnText}>{t('Continue')}</Text>
