@@ -58,11 +58,11 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Progress')}>
                   <Image resizeMode="contain" style={styles.icon} source={progressIcon} />
-                  <Text style={styles.text}>{t('My progress')}</Text>
+                  <Text style={styles.text}>{t('Progress')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Journal')}>
                   <Image resizeMode="contain" style={styles.icon} source={journalIcon} />
-                  <Text style={styles.text}>{t('My journal')}</Text>
+                  <Text style={styles.text}>{t('Journal')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.item} onPress={navigateTo('Faqs')}>
                   <Image resizeMode="contain" style={styles.icon} source={faqsIcon} />
@@ -80,15 +80,6 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
             </ScrollView>
           </SafeAreaView>
 
-          <View style={styles.pages}>
-            <TouchableOpacity onPress={navigateTo('Terms')}>
-              <Text style={styles.pagesLink}>Terms & Conditions</Text>
-            </TouchableOpacity>
-            <Text style={styles.separator}>|</Text>
-            <TouchableOpacity onPress={navigateTo('Privacy')}>
-              <Text style={styles.pagesLink}>Privacy Policy</Text>
-            </TouchableOpacity>
-          </View>
           <View style={styles.bottom}>
             <LinearGradient
               colors={[Colors.BTN_PRIMARY, Colors.LIGHT_GREEN_TEXT]}
@@ -96,7 +87,6 @@ const Drawer = ({ navigation, dispatch, activeChallenge }) => {
               end={[1, 0]}
               style={styles.bottomGradient}
             >
-              <Text style={styles.build}>{`Build: ${Constants.nativeBuildVersion}`}</Text>
               <TouchableOpacity style={styles.logoutContainer} onPress={logout}>
                 <Image resizeMode="contain" style={styles.icon} source={logoutIcon} />
                 <Text style={[styles.text, styles.logout]}>{t('Log out')}</Text>

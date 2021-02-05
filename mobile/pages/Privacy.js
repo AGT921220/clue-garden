@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, ImageBackground, Text, ScrollView, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 
@@ -7,16 +7,24 @@ import TopBar from '../components/TopBar';
 import { Colors, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
+import separator from '../assets/line-arrow-brown.png';
+import background from '../assets/line-background.png';
+
 const Privacy = () => {
   return (
-    <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
-      <TopBar />
+    <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.PINK]}>
+
+        <ImageBackground style={styles.background} source={background} resizeMode="cover" >
+        <TopBar />
       <ScrollView contentContainerStyle={styles.self}>
         <View style={styles.titleContainer}>
           <Text style={styles.title}>{t('Privacy Policy')}</Text>
         </View>
 
-        <Text style={styles.subtitle}>{t('Our Commitment To Your Privacy')}</Text>
+          <Image resizeMode="contain" style={styles.separator} source={separator} />
+
+
+          <Text style={styles.subtitle}>{t('Our Commitment To Your Privacy')}</Text>
         <Text style={styles.paragraph}>{t('We take your privacy seriously, and we are committed to protecting your personal data. This notice explains our privacy practices and how you can expect data to be collected and used.')}</Text>
 
         <Text style={styles.subtitle}>{t('Our Privacy Principles')}</Text>
@@ -39,6 +47,8 @@ const Privacy = () => {
 
         <Text style={styles.subtitle}>{t('Thank you. And now, enjoy ClueGarden!')}</Text>
       </ScrollView>
+        </ImageBackground>
+
     </LinearGradient>
   );
 }
@@ -53,14 +63,13 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
     paddingBottom: scale(100),
-    paddingHorizontal: scale(20),
+    paddingHorizontal: scale(15),
+      marginHorizontal: scale(10)
   },
   titleContainer: {
     paddingBottom: scale(8),
-    borderBottomWidth: 1,
     width: '100%',
-    borderBottomColor: Colors.SEPARATOR,
-    marginBottom: scale(12),
+    marginTop: scale(20),
   },
   title: {
     color: Colors.TITLES,
@@ -68,18 +77,22 @@ const styles = StyleSheet.create({
     fontSize: scale(24),
     alignSelf: 'center',
   },
+    separator: {
+        width: '90%',
+        height: scale(25),
+        marginBottom: scale(15),
+        marginHorizontal: scale(10),
+    },
   subtitle: {
     color: Colors.DARK_TEXT,
     fontFamily: Fonts.BOLD,
     fontSize: scale(16),
-    marginVertical: scale(8),
-    marginBottom: scale(6),
   },
   paragraph: {
     color: Colors.DARK_TEXT,
-    fontFamily: Fonts.REGULAR,
+    fontFamily: Fonts.LIGHT,
     fontSize: scale(16),
-    marginVertical: scale(8),
+    marginBottom: scale(12),
   },
 });
 

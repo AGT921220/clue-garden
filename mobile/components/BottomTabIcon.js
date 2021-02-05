@@ -40,7 +40,7 @@ const whiteIcons = {
 
 const BottomTabIcon = ({ type, active, navigation }) => {
   const pathAndParams = navigation.router.getPathAndParamsForState(navigation.state) || {}
-  const isInChallenge = pathAndParams.path === 'Home/challenge-accepted';
+    const isInChallenge = pathAndParams.path === 'Home/challenge-accepted' || pathAndParams.path === 'Home/home' ;
 
   return (
     <Image

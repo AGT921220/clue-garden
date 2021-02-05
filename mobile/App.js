@@ -51,6 +51,7 @@ async function loadAssets() {
     require('./assets/login-logo.png'),
     require('./assets/logo-and-name.png'),
     require('./assets/logo-inverted.png'),
+    require('./assets/logo-white.png'),
     require('./assets/plus-ten.png'),
     require('./assets/roulette.png'),
     require('./assets/science.png'),

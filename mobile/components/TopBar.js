@@ -8,7 +8,7 @@ import { withNavigation } from 'react-navigation';
 
 import hamburger from '../assets/icons/hamburger.png';
 import appLogoH from '../assets/app_logo_h.png';
-import appLogoInverted from '../assets/logo-inverted.png';
+import appLogoInverted from '../assets/logo-white.png';
 import UserIcon from './top-bar/UserIcon';
 import { Colors } from '../constants';
 

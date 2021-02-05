@@ -70,7 +70,7 @@ const ColorSvg = ({ style, color, height, progress: { done, total }, strokeWidth
 
 const ProgressIcon = ({navigation, ...props}) => {
   const pathAndParams = navigation.router.getPathAndParamsForState(navigation.state) || {}
-  const isInChallenge = pathAndParams.path === 'Home/challenge-accepted';
+  const isInChallenge = pathAndParams.path === 'Home/challenge-accepted' || pathAndParams.path === 'Home/home';
 
   if (isInChallenge) {
     return <WhiteSvg {...props} />

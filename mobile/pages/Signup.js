@@ -10,7 +10,7 @@ import background from '../assets/login-background.png';
 import { Colors, Fonts } from '../constants';
 import Button from '../components/Button';
 import exitIcon from '../assets/icons/drawer/times.png';
-import appLogoH from '../assets/app_logo_h.png';
+import appLogoH from '../assets/logo-white.png';
 
 const Signup = ({ dispatch }) => {
   const goBack = React.useCallback(() => {
@@ -40,7 +40,7 @@ const Signup = ({ dispatch }) => {
             <View style={styles.titleContainer}>
               <Text style={styles.title}>{t('Sign Up')}</Text>
             </View>
-            <SignupForm />
+            <SignupForm firstTime={false}/>
           </KeyboardAvoidingView>
         </ScrollView>
       </SafeAreaView>

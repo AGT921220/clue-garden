@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
 import { ContactCreators, ErrorCreators, AppError } from '@clue-garden/core';
 
-import background from '../assets/feedback-background.png';
+import background from '../assets/background.png';
 import Button from '../components/Button';
 import InputAccessoryView from '../components/InputAccessoryView';
 import { KeyboardAvoidingViewAndroid, KeyboardAvoidingViewIos } from '../components/PlatformSpecificKeyboardAvoidingViews';
@@ -130,8 +130,10 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'stretch',
     alignSelf: 'stretch',
-    marginVertical: scale(8),
-    paddingHorizontal: scale(16),
+      marginBottom: scale(4),
+      marginTop: scale(40),
+      marginHorizontal: scale(15),
+      paddingHorizontal: scale(16),
   },
   reflectTitle: {
     color: Colors.WHITE,
@@ -142,6 +144,7 @@ const styles = StyleSheet.create({
     color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
     fontSize: scale(14),
+      marginTop: scale(10),
   },
   row: {
     alignSelf: 'stretch',
@@ -149,7 +152,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginVertical: scale(8),
+    marginVertical: scale(30),
     marginBottom: 400,
   },
   btnText: {

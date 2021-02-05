@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { scale } from 'react-native-size-matters';
 
 import { Colors, Dimen, Fonts } from '../constants';
-import textInputBackground from '../assets/text-input-bg.png';
+import textInputBackground from '../assets/text-input-white.png';
 
 const LongTextInput = ({ backgroundColor, value, onChangeText, inputAccessoryViewId, editable }) => {
   return (

@@ -3,10 +3,12 @@ import { connect } from 'react-redux';
 import { Platform, KeyboardAvoidingView, SafeAreaView, ScrollView, StyleSheet, Text, View, ImageBackground, Image } from 'react-native';
 import { scale } from 'react-native-size-matters';
 import { RoutingCreators, authSelectors } from '@clue-garden/core';
+import { LinearGradient } from 'expo-linear-gradient';
+
 
 import { translate as t } from '../intl';
 import EditProfileForm from './editProfile/EditProfileForm';
-import background from '../assets/login-background.png';
+import background from '../assets/line-background.png';
 import { Colors, Fonts } from '../constants';
 import Button from '../components/Button';
 import exitIcon from '../assets/icons/drawer/times.png';
@@ -18,7 +20,9 @@ const EditProfile = ({ dispatch, user }) => {
   }, [dispatch]);
 
   return (
-    <ImageBackground
+      <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.PINK]}>
+
+      <ImageBackground
       source={background}
       style={styles.background}
     >
@@ -45,6 +49,7 @@ const EditProfile = ({ dispatch, user }) => {
         </ScrollView>
       </SafeAreaView>
     </ImageBackground>
+    </LinearGradient>
   )
 }
 

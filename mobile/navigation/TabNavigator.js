@@ -1,9 +1,7 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { createBottomTabNavigator } from 'react-navigation-tabs';
-
 import { scale } from 'react-native-size-matters';
-
 import { Colors } from '../constants';
 
 import HomeNavigator from './HomeNavigator';
@@ -13,6 +11,7 @@ import ProgressIcon from '../components/ProgressIcon';
 import TutorialNavigator from './TutorialNavigator';
 import About from '../pages/About';
 import BottomTabIcon from '../components/BottomTabIcon';
+import BottomTabBarWithGradient from '../components/BottomTabBarWithGradient';
 
 const TabNavigator = createBottomTabNavigator({
   Home: {
@@ -23,7 +22,6 @@ const TabNavigator = createBottomTabNavigator({
       if (lastRoute.routeName === 'Challenge') {
         tabBarColor = Colors.BG_LIGHT_BLUE
       }
-
       return({
         tabBarIcon: ({ focused }) => (<BottomTabIcon active={focused} type="home"/>),
         tabBarOptions: {
@@ -45,7 +43,12 @@ const TabNavigator = createBottomTabNavigator({
     screen: About,
     path: 'about',
     navigationOptions: {
-      tabBarIcon: ({ focused }) => (<BottomTabIcon active={focused} type="about" />)
+      tabBarIcon: ({ focused }) => (<BottomTabIcon active={focused} type="about" />),
+        tabBarComponent: (props) => {
+            return (
+                <BottomTabBarWithGradient {...props} colors={[Colors.WHITE_TRANSPARENT, '#FFF3DA']} />
+            );
+        },
     }
   },
   Progress: {
@@ -60,14 +63,24 @@ const TabNavigator = createBottomTabNavigator({
           strokeWidth={1}
           width={scale(68)}
         />,
+        tabBarComponent: (props) => {
+            return (
+                <BottomTabBarWithGradient {...props} colors={[Colors.WHITE_TRANSPARENT, '#FFF3DA']} />
+            );
+        },
     }
   },
   Faqs: {
     screen: Faqs,
     path: 'faqs',
     navigationOptions: {
-      tabBarIcon: ({ focused }) => (<BottomTabIcon active={focused} type="faqs" />)
-    }
+        tabBarIcon: ({ focused }) => (<BottomTabIcon active={focused} type="faqs" />),
+        tabBarComponent: (props) => {
+            return (
+                <BottomTabBarWithGradient {...props} colors={[Colors.WHITE_TRANSPARENT, '#FFF3DA']} />
+            );
+        },
+    },
   },
   Tutorial: {
     screen: TutorialNavigator,

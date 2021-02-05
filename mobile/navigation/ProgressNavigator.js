@@ -5,6 +5,7 @@ import { Colors } from '../constants';
 
 import ProgressTracker from '../pages/ProgressTracker';
 import Journal from '../pages/Journal';
+import ProfileNavigator from './ProfileNavigator';
 
 const ProgressNavigator = createStackNavigator({
   Progress: {
@@ -15,6 +16,10 @@ const ProgressNavigator = createStackNavigator({
     screen: Journal,
     path: 'journal'
   },
+    Profile: {
+        screen: ProfileNavigator,
+        path: 'profile'
+    },
 }, {
   initialRouteName: 'Progress',
   borderTopColor: 'transparent',
