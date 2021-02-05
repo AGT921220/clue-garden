@@ -10,7 +10,7 @@ import Input from '../../components/Input';
 import { Colors, Fonts } from '../../constants';
 import { translate as t } from '../../intl';
 import background from '../../assets/login-background.png';
-import logo from '../../assets/logo-and-name.png';
+import logo from '../../assets/welcome-logo.png';
 
 const Welcome = ({ dispatch, navigation }) => {
   const [name, setName] = React.useState('');
@@ -27,7 +27,6 @@ const Welcome = ({ dispatch, navigation }) => {
       <SafeAreaView style={styles.self}>
         <KeyboardAvoidingView behavior="position">
           <View style={styles.titleContainer}>
-            <Text style={styles.title}>{t('Welcome to')}</Text>
             <Image
               style={styles.logo}
               source={logo}
