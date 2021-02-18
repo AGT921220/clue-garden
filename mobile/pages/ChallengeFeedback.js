@@ -83,7 +83,7 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
                                 style={{
                                     height: scale(140),
                                     alignSelf: 'stretch',
-                                    marginBottom: scale(24),
+                                    marginBottom: scale(40),
                                 }}
                                 contentContainerStyle={{
                                     display: 'flex',
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
         alignItems: 'stretch',
         alignSelf: 'stretch',
         marginTop: scale(40),
-        marginBottom: scale(12),
+        marginBottom: scale(10),
         paddingHorizontal: scale(16),
         marginHorizontal: scale(8)
     },

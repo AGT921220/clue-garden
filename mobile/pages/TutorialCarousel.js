@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
         height: '100%'
     },
     content: {
-        marginBottom: scale(20),
+        marginBottom: scale(18),
         marginHorizontal: scale(20)
     },
     text: {
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
         marginVertical: scale(12)
     },
     continue: {
-        marginVertical: scale(40)
+        marginVertical: scale(30)
     },
     btnText: {
         color: Colors.DARK_GREEN_TEXT,

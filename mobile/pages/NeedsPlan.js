@@ -1,11 +1,12 @@
 import React from 'react';
-import { Image, ImageBackground, Text, Dimensions, SafeAreaView, ScrollView, View, StyleSheet } from 'react-native';
+import { Image, ImageBackground, Text, Dimensions, SafeAreaView, ScrollView, View, StyleSheet, Linking } from 'react-native';
 import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { levelSelectors, RoutingCreators } from '@clue-garden/core';
+import { useSafeArea } from 'react-native-safe-area-context';
 
-import background from '../assets/tutorial-background.png';
+import background from '../assets/background.png';
 import Button from '../components/Button';
 import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
@@ -20,19 +21,35 @@ const NeedsPlan = ({ dispatch, level, navigation }) => {
 
     const share = useShare();
 
+    const insets = useSafeArea();
+
+
     return (
         <ImageBackground style={styles.background} source={background} resizeMode="cover">
             <SafeAreaView style={{flex: 1, alignItems: 'center'}}>
+                <View View style={[styles.exitContainer, { top: insets.top + scale(12) }]}>
+                    <Button type="flat" onPress={nextScreen}>
+                        <FontAwesome5
+                          name="times"
+                          size={32}
+                          color="#F1FCC3"
+                        />
+                    </Button>
+                </View>
                 <View style={styles.logoContainer}>
                     <Image style={styles.logo} source={welcomeLogo} resizeMode="contain" />
                 </View>
                 <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
                     <View style={styles.self}>
-                        <Text style={styles.levelLabel}>{t(`21-day free trial`)}</Text>
-                        <Text style={styles.text}>{t('complete')}</Text>
-                        <Text style={styles.subtext}>{t('We hope you\'ve enjoyed your free trial of ClueGarden.')}</Text>
-                        <Text style={styles.subtext}>{t('Please pick a plan in order to continue on your self-discovery adventure.')}</Text>
-                        <Button type="secondary" style={styles.button} onPress={nextScreen}>
+                        <Text style={styles.levelLabel}>{t(`Free trial complete.`)}</Text>
+                        <Text style={styles.textContainer}>
+                        <Text style={styles.subtext}>{t('We hope you\'ve enjoyed your ')}</Text>
+                        <Text style={[styles.subtext, { fontFamily: Fonts.BOLD }]}>{t('21 day ')}</Text>
+                        <Text style={styles.subtext}>{t('free trial of ClueGarden.')}</Text>
+                        </Text>
+
+                        <Text style={styles.pickText}>{t('Please pick a plan in order to continue on your self-discovery adventure.')}</Text>
+                        <Button type="secondary" style={styles.button} onPress={() => Linking.openURL('http://cluegarden.com')}>
                             <Text style={styles.btnText}>{t('Continue')}</Text>
                         </Button>
                     </View>
@@ -76,6 +93,12 @@ const styles = StyleSheet.create({
         width: '100%',
         height: '100%'
     },
+    exitContainer: {
+        position: 'absolute',
+        top: scale(12),
+        left: scale(8),
+        zIndex: 999,
+    },
     text: {
         color: Colors.WHITE,
         fontFamily: Fonts.REGULAR,
@@ -88,30 +111,37 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontFamily: Fonts.BOLD,
         position: 'relative',
+        marginBottom: customScale(20)
+    },
+    textContainer:{
+        marginTop: customScale(24),
+        marginBottom: customScale(12),
+        marginHorizontal: customScale(51)
     },
     subtext: {
         color: Colors.WHITE,
         fontFamily: Fonts.REGULAR,
-        fontSize: customScale(20),
-        textAlign: 'center',
+        fontSize: customScale(18),
+        textAlign: 'left',
         marginTop: customScale(24),
         marginBottom: customScale(12),
-        marginHorizontal: customScale(65)
+    },
+    pickText: {
+        color: Colors.WHITE,
+        fontFamily: Fonts.REGULAR,
+        fontSize: customScale(18),
+        textAlign: 'left',
+        marginTop: customScale(24),
+        marginHorizontal: customScale(51),
     },
     button: {
         marginBottom: customScale(40),
-        marginTop: customScale(40)
+        marginTop: customScale(80)
     },
     btnText: {
         fontFamily: Fonts.REGULAR,
         fontSize: customScale(16),
         color: Colors.DARK_GREEN_TEXT,
-    },
-    exitContainer: {
-        position: 'absolute',
-        top: scale(32),
-        left: scale(8),
-        zIndex: 999,
     },
 });
 

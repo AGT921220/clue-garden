@@ -39,6 +39,7 @@ export const Fonts = {
   LIGHT: 'ConfigRounded-Light',
   REGULAR: 'ConfigRounded-Regular',
   BOLD: 'ConfigRounded-Bold',
+  SEMIBOLD: 'ConfigRounded-SemiBold',
   BOLD_ITALIC: 'ConfigRounded-BoldItalic',
   EXTRA_BOLD: 'ConfigRounded-ExtraBold',
   BLACK: 'ConfigRounded-Black'

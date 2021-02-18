@@ -10,7 +10,7 @@ import Input from '../../components/Input';
 import { Colors, Fonts } from '../../constants';
 import { translate as t } from '../../intl';
 import background from '../../assets/login-background.png';
-import logo from '../../assets/welcome-logo.png';
+import logo from '../../assets/welcome-tutorial-logo.png';
 
 const Welcome = ({ dispatch, navigation }) => {
   const [name, setName] = React.useState('');
@@ -37,7 +37,7 @@ const Welcome = ({ dispatch, navigation }) => {
           <Text style={styles.text}>{t('Challenge yourself for 365 days, grow through 18 levels, and develop 7 core qualities for a more authentic life.')}</Text>
           <Text style={styles.text}>{t('Use the app everyday, take it one challenge at a time, and have fun!')}</Text>
           <Button onPress={login} style={styles.nextButton}>
-            <Text style={styles.btnText}>{t('Got it let\'s go')}</Text>
+            <Text style={styles.btnText}>{t('Got it, let\'s go')}</Text>
           </Button>
         </KeyboardAvoidingView>
       </SafeAreaView>

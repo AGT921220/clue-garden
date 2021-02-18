@@ -104,7 +104,8 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
                             style={[
                                 styles.prompt,
                                 {
-                                    alignSelf: 'center'
+                                    alignSelf: 'center',
+                                    fontFamily: Fonts.SEMIBOLD,
                                 }
                             ]}
                         >
@@ -199,7 +200,7 @@ const styles = StyleSheet.create({
     },
     btnText: {
         color: Colors.BTN_PRIMARY,
-        fontFamily: Fonts.BOLD,
+        fontFamily: Fonts.SEMIBOLD,
         fontSize: scale(smallDevice ? 12 : 16),
     },
 });
