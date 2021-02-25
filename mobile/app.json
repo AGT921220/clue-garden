@@ -37,12 +37,12 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.cluegarden.app",
       "googleServicesFile": "./GoogleService-Info.plist",
-      "buildNumber": "1.0.15"
+      "buildNumber": "1.0.19"
     },
     "android": {
       "package": "com.cluegarden.app",
       "googleServicesFile": "./google-services.json",
-      "versionCode": 16
+      "versionCode": 20
     },
     "web": {
       "config": {

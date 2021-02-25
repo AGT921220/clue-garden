@@ -23,7 +23,7 @@ const formDefinition = withFormik({
             // lastName: Yup.string()
             //   .required(t('Required field')),
             gender: Yup.string().nullable(),
-            birthdate: Yup.string().required(t('Required field')),
+            birthdate: Yup.string().nullable(),
             // country: Yup.string()
             //   .required(t('Required field')),
             zipCode: Yup.string().nullable(),

@@ -35,11 +35,7 @@ const ForgotPassword = ({ dispatch }) => {
     >
       <SafeAreaView style={styles.self}>
         <KeyboardAvoidingView behavior="position">
-          <View style={styles.topBar}>
-            <Button type="flat" onPress={cancel}>
-              <Image resizeMode="contain" style={styles.exit} source={exitIcon} />
-            </Button>
-          </View>
+
 
           <Image
             style={styles.logo}
@@ -50,10 +46,10 @@ const ForgotPassword = ({ dispatch }) => {
           <Text style={styles.title}>{t('Forgot your password?')}</Text>
 
           <Input
-            style={{ marginBottom: scale(24), marginHorizontal: scale(58) }}
+            style={{ marginBottom: scale(24), marginHorizontal: scale(58),backgroundColor: Colors.WHITE_OPACITY,}}
             value={email}
             onChangeText={setEmail}
-            placeholder={t('Email')}
+            placeholder={t('Email address')}
             keyboardType="email-address"
           />
 
@@ -64,8 +60,8 @@ const ForgotPassword = ({ dispatch }) => {
 
         <View style={styles.row}>
           <Text style={styles.dontHaveAccount}>{t('Don\'t have an account?')}</Text>
-          <Button type="primary" style={styles.registerButton} onPress={signup}>
-            <Text style={styles.register}>{t('Register Here')}</Text>
+          <Button  style={styles.registerButton} onPress={signup}>
+            <Text style={styles.register}>{t('Register')}</Text>
           </Button>
         </View>
       </SafeAreaView>
@@ -107,7 +103,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center'
   },
   title: {
-    color: Colors.TITLES,
+    color: Colors.WHITE,
     fontFamily: Fonts.BOLD,
     fontSize: scale(24),
     textAlign: 'center',
@@ -125,7 +121,7 @@ const styles = StyleSheet.create({
     marginBottom: scale(36),
   },
   dontHaveAccount: {
-    color: Colors.DARKER_TEXT,
+    color: Colors.WHITE,
     fontFamily: Fonts.REGULAR,
     fontSize: moderateScale(16)
   },
@@ -133,10 +129,13 @@ const styles = StyleSheet.create({
     minWidth: 'auto',
     paddingVertical: scale(2),
     paddingHorizontal: scale(12),
-    marginTop: scale(8)
+    marginTop: scale(8),
+    height: scale(36),
+    width: scale(120),
+    backgroundColor: Colors.WHITE
   },
   register: {
-    color: Colors.WHITE,
+    color: Colors.DARK_GREEN_TEXT,
     fontFamily: Fonts.BOLD,
     fontSize: moderateScale(12)
   },

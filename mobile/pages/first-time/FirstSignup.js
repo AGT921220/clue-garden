@@ -31,7 +31,7 @@ const FirstSignup = ({ dispatch, navigation }) => {
         <ScrollView keyboardDismissMode="interactive" keyboardShouldPersistTaps="always">
           <KeyboardAvoidingView behavior={Platform.select({ ios: "position", android: 'padding' })} contentContainerStyle={styles.topCol}>
             <View style={styles.titleContainer}>
-              <Text style={styles.title}>{t('Great plase share')}</Text>
+              <Text style={styles.title}>{t('Great, please share')}</Text>
               <Text style={styles.title}>{t('a few more details:')}</Text>
             </View>
             <SignupForm goBack={goBack} firstTimePassword={password} firstTimeMail={email} firstTimeName={name} firstTime={true} />

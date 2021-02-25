@@ -11,12 +11,12 @@ import { translate as t } from '../../../intl';
 const ButtonRow = ({ onPressEmail, onPressFacebook, onPressGoogle }) => {
     return (
         <View style={styles.self}>
-            <Button  onPress={onPressFacebook} style={styles.socialBtn}>
-                <Icon name="facebook-f" size={scale(18)} color={Colors.WHITE} />
-            </Button>
-            <Button  onPress={onPressGoogle} style={styles.socialBtn}>
-                <Icon name="google" size={scale(18)} color={Colors.WHITE} />
-            </Button>
+            {/*<Button  onPress={onPressFacebook} style={styles.socialBtn}>*/}
+            {/*    <Icon name="facebook-f" size={scale(18)} color={Colors.WHITE} />*/}
+            {/*</Button>*/}
+            {/*<Button  onPress={onPressGoogle} style={styles.socialBtn}>*/}
+            {/*    <Icon name="google" size={scale(18)} color={Colors.WHITE} />*/}
+            {/*</Button>*/}
             <Button type="primary" onPress={onPressEmail}>
                 <Text style={styles.loginBtn}>{t('Log in')}</Text>
             </Button>

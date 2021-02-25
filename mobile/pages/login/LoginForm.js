@@ -25,6 +25,7 @@ const LoginForm = ({
                        onPressGoogle,
                        firstTime,
                        loginFirstTime,
+                       login,
                        onChangeEmail,
                        onChangePassword
                    }) => {
@@ -69,17 +70,17 @@ const LoginForm = ({
                         />
                     </FieldWrapper>
                     <View style={styles.buttonContainer}>
-                        <Button onPress={onPressFacebook} style={styles.socialBtn}>
-                            <Icon name="facebook-f" size={scale(18)} color={Colors.WHITE} />
-                        </Button>
-                        <Button onPress={onPressGoogle} style={styles.socialBtn}>
-                            <Icon name="google" size={scale(18)} color={Colors.WHITE} />
-                        </Button>
+                        {/*<Button onPress={onPressFacebook} style={styles.socialBtn}>*/}
+                        {/*    <Icon name="facebook-f" size={scale(18)} color={Colors.WHITE} />*/}
+                        {/*</Button>*/}
+                        {/*<Button onPress={onPressGoogle} style={styles.socialBtn}>*/}
+                        {/*    <Icon name="google" size={scale(18)} color={Colors.WHITE} />*/}
+                        {/*</Button>*/}
                         <Button type="primary" onPress={loginFirstTime}>
                             <Text style={styles.loginBtn}>{t('Continue')}</Text>
                         </Button>
                     </View>
-                    <Text style={styles.cards}>{t('* No credits cards required.')}</Text>
+                    <Text style={styles.cards}>{t('* No credit cards required.')}</Text>
                 </KeyboardAvoidingView>
 
                 <View style={[styles.row, {
@@ -90,7 +91,7 @@ const LoginForm = ({
 
                     <Text style={styles.dontHaveAccount}>{t('Already have an account?')}</Text>
                     <Button style={styles.registerButton}
-                            onPress={handleSubmit}
+                            onPress={login}
                     >
                         <Text style={styles.register}>{t('Login')}</Text>
                     </Button>
@@ -147,7 +148,8 @@ const styles = StyleSheet.create({
     },
     createText: {
         color: Colors.WHITE,
-        marginVertical: scale(5)
+        marginVertical: scale(5),
+        fontFamily: Fonts.REGULAR
     },
     rowForgot: {
         display: 'flex',
@@ -182,7 +184,7 @@ const styles = StyleSheet.create({
         fontSize: scale(14),
     },
     cards: {
-        textAlign: 'right',
+        textAlign: 'left',
         color: Colors.WHITE,
         fontSize: scale(10),
     },

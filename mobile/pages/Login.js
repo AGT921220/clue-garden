@@ -74,7 +74,10 @@ const Login = ({ dispatch, navigation }) => {
     }, [dispatch]);
 
     const signup = React.useCallback(() => {
-        dispatch(RoutingCreators.navigate({ route: 'Signup' }));
+        dispatch(RoutingCreators.navigate({ route: 'Signup',params:{name:navigation.getParam('name')} }));
+    });
+    const login = React.useCallback(() => {
+        dispatch(RoutingCreators.navigate({ route: 'Login', params: { name: navigation.getParam('name'), firstTime: false } }));
     });
 
     const firstSignup = React.useCallback((a) => {
@@ -139,6 +142,7 @@ const Login = ({ dispatch, navigation }) => {
                         onPressGoogle={loginWithGoogle}
                         firstTime={isFisrtTime}
                         loginFirstTime={firstSignup}
+                        login={login}
                         onChangeEmail={setFirstTimeEmail}
                         onChangePassword={setFirstTimePassword}
                     />

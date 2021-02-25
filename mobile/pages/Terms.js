@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, ScrollView, StyleSheet, View } from 'react-native';
+import {Text, ScrollView, StyleSheet, View, ImageBackground} from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 
@@ -7,10 +7,15 @@ import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
+import background from '../assets/line-background.png';
+
+
 const Terms = () => {
   return (
-    <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.BG_BEIGE]}>
-      <TopBar />
+    <LinearGradient style={styles.background} colors={[Colors.WHITE, Colors.PINK]}>
+        <ImageBackground style={styles.background} source={background} resizeMode="cover" >
+
+        <TopBar />
       <ScrollView contentContainerStyle={styles.self}>
         <View style={styles.titleContainer}>
           <Text style={styles.title}>{t('Terms & Conditions')}</Text>
@@ -96,6 +101,8 @@ const Terms = () => {
 
         <Text style={styles.subtitle}>{t('Thank you. And now, enjoy ClueGarden!')}</Text>
       </ScrollView>
+        </ImageBackground>
+
     </LinearGradient>
   );
 }

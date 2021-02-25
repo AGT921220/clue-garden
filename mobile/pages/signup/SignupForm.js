@@ -88,7 +88,7 @@ const SignupForm = ({
                     options={['', 'Male', 'Female', 'Prefer not to say']}
                 />
             </FieldWrapper>
-            <FieldWrapper error={errors.birthdate} touched={touched.birthdate} required>
+            <FieldWrapper error={errors.birthdate} touched={touched.birthdate}>
                 <DateTimeInput
                     style={styles.input}
                     value={values.birthdate}
@@ -141,7 +141,7 @@ const SignupForm = ({
                 />
             </FieldWrapper>
             }
-            <Text style={styles.fieldsRequired}>{t('*All fields are required.')}</Text>
+            <Text style={styles.fieldsRequired}>{t('*Required fields.')}</Text>
             <View style={styles.buttonContainer}>
                 {firstTime &&
                 <Button type="primary" style={styles.backButton} onPress={goBack}>
@@ -175,11 +175,11 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
     },
     nameInput: {
-        width: scale(100),
+        width: scale(130),
     },
     lastnameInput: {
-        marginHorizontal: scale(20),
-        width: scale(130),
+        marginHorizontal: scale(8),
+        width: scale(115),
     },
     fieldsRequired: {
         color: Colors.WHITE,

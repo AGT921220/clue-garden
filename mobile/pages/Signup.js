@@ -12,7 +12,7 @@ import Button from '../components/Button';
 import exitIcon from '../assets/icons/drawer/times.png';
 import appLogoH from '../assets/logo-white.png';
 
-const Signup = ({ dispatch }) => {
+const Signup = ({ dispatch, navigation }) => {
   const goBack = React.useCallback(() => {
     dispatch(RoutingCreators.goBack());
   }, [dispatch]);
