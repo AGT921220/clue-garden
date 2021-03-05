@@ -246,7 +246,7 @@ function* passwordRecovery(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
 
   while (true) {
-    const { payload: { email, url } } = yield take(AuthTypes.REQUEST_RESET_PASS);
+    const { payload: { email } } = yield take(AuthTypes.REQUEST_RESET_PASS);
 
     try {
       yield put(LoadingCreators.startLoading());

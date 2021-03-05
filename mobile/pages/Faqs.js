@@ -31,29 +31,6 @@ const Faqs = ({ faqs, navigation, dispatch }) => {
 
     const processedFaqs = React.useMemo(() => {
         const newFaqs = [...faqs];
-        const last = {...newFaqs.pop()};
-        last.special = true;
-        last.renderContent = (styles) => {
-            const contents = last.answer.split('pricing page');
-            return (
-                <Text>
-                    <Text style={styles}>{contents[0]}</Text>
-                    <Text
-                        style={[styles, {textDecorationLine: 'underline'}]}
-                        onPress={async () => {
-                            const supported = await Linking.canOpenURL(pricingURL);
-                            if (supported) {
-                                Linking.openURL(pricingURL);
-                            }
-                        }}
-                    >
-                        {t('pricing page')}
-                    </Text>
-                    <Text style={styles}>{contents[1]}</Text>
-                </Text>
-            );
-        }
-        newFaqs.push(last);
         return newFaqs;
     }, [faqs]);
     return (

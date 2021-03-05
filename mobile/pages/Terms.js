@@ -1,5 +1,5 @@
 import React from 'react';
-import {Text, ScrollView, StyleSheet, View, ImageBackground} from 'react-native';
+import {Text, ScrollView, StyleSheet, View, ImageBackground, Image} from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 
@@ -8,6 +8,7 @@ import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
 
 import background from '../assets/line-background.png';
+import separator from '../assets/line-arrow-brown.png';
 
 
 const Terms = () => {
@@ -21,7 +22,10 @@ const Terms = () => {
           <Text style={styles.title}>{t('Terms & Conditions')}</Text>
         </View>
 
-        <Text style={styles.paragraph}>{t('Welcome to ClueGarden! Please only use this service if you agree with the following terms and conditions.')}</Text>
+          <Image resizeMode="contain" style={styles.separator} source={separator} />
+
+
+          <Text style={styles.paragraph}>{t('Welcome to ClueGarden! Please only use this service if you agree with the following terms and conditions.')}</Text>
 
         <Text style={styles.subtitle}>{t('Privacy Policy')}</Text>
         <Text style={styles.paragraph}>{t('We take your privacy seriously, and we are committed to protecting your personal data. Please refer to our privacy policy for information on how we collect and use it. You agree that your use of ClueGarden is subject to our privacy policy.')}</Text>
@@ -40,8 +44,8 @@ const Terms = () => {
         <Text style={styles.paragraph}>{t('ClueGarden may disable your user ID and password at ClueGarden’s sole discretion without notice or explanation.')}</Text>
 
         <Text style={styles.subtitle}>{t('User Content')}</Text>
-        <Text style={styles.paragraph}>{t('Your written reflections, profile picture, and other user content must not be illegal or unlawful, must not infringe any third party\'s legal rights, and must not be capable of giving rise to legal action whether against you or ClueGarden or a third party.')}</Text>
-        <Text style={styles.paragraph}>{t('You must not submit any user content to the website that is or has ever been the subject of any threatened or actual legal proceedings or other similar complaint.')}</Text>
+        <Text style={styles.paragraph}>{t('Your written reflections, profile picture, and other user content must not be illegal or unlawful, must not infringe any third party\'s legal rights, and must not be capable of giving rise to legal action whether against you, ClueGarden or a third party.')}</Text>
+        <Text style={styles.paragraph}>{t('You must not submit any user content to ClueGarden that is or has ever been thesubject of any threatened or actual legal proceedings or other similar complaint.')}</Text>
         <Text style={styles.paragraph}>{t('ClueGarden will not assume any legal responsibility for any infringement caused by any user, and that responsibility will fall solely on the user. ClueGarden reserves the right to edit or remove any material submitted to us.')}</Text>
 
         <Text style={styles.subtitle}>{t('Content Ownership')}</Text>
@@ -49,7 +53,7 @@ const Terms = () => {
         <Text style={styles.paragraph}>{t('You agree not to remove, alter or obscure any copyright, trademark, service mark or other proprietary rights notices incorporated in or accompanying the Services or Content.')}</Text>
 
         <Text style={styles.subtitle}>{t('Purchases')}</Text>
-        <Text style={styles.paragraph}>{t('ClueGarden offers a service which you can purchase as a monthly or yearly subscription. We may ask you to supply relevant information, such as your credit card number, the expiration date of your credit card and your billing address.')}</Text>
+        <Text style={styles.paragraph}>{t('ClueGarden offers a service which you can purchase as a monthly subscription or one-time payment. We may ask you to supply relevant information, such as your credit card number, the expiration date of your credit card and your billing address.')}</Text>
         <Text style={styles.paragraph}>{t('You represent and warrant that you have the legal right to use all payment method(s) represented by any such payment information. The amounts due and payable by you will be presented to you before you place your order.')}</Text>
         <Text style={styles.paragraph}>{t('If you choose to initiate a payment, you authorize us to provide your payment information to third-party service providers so we can complete your order and agree:')}</Text>
         <Text style={styles.paragraph}>{t('- to pay the applicable fees and any taxes,')}</Text>
@@ -94,7 +98,7 @@ const Terms = () => {
         <Text style={styles.paragraph}>{t('Our failure to enforce any right or provision of these terms and conditions will not be considered a waiver of those rights. If any provision of these terms and conditions is held to be invalid or unenforceable by a court, the remaining provisions of these terms and conditions will remain in effect. These terms and conditions constitute the entire agreement between us regarding our service, and supersede and replace any prior agreements.')}</Text>
 
         <Text style={styles.subtitle}>{t('Unenforceable provisions')}</Text>
-        <Text style={styles.paragraph}>{t('If any provision of this website disclaimer is, or is found to be, unenforceable under applicable law, that will not affect the enforceability of the other provisions of this website disclaimer.')}</Text>
+        <Text style={styles.paragraph}>{t('If any provision of this disclaimer is, or is found to be, unenforceable under applicable law, it will not affect the enforceability of the other provisions.')}</Text>
 
         <Text style={styles.subtitle}>{t('Contact Us')}</Text>
         <Text style={styles.paragraph}>{t('If you have any questions about these terms and conditions, please contact us.')}</Text>
@@ -121,11 +125,14 @@ const styles = StyleSheet.create({
   },
   titleContainer: {
     paddingBottom: scale(8),
-    borderBottomWidth: 1,
     width: '100%',
-    borderBottomColor: Colors.SEPARATOR,
-    marginBottom: scale(12),
   },
+    separator: {
+        width: '90%',
+        height: scale(25),
+        marginBottom: scale(15),
+        marginHorizontal: scale(10),
+    },
   title: {
     color: Colors.TITLES,
     fontFamily: Fonts.BOLD,
