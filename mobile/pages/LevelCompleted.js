@@ -63,11 +63,11 @@ const LevelCompleted = ({ dispatch, level, navigation }) => {
                             </Button>
                         </View>
                         {/* <Text style={styles.socialText}>{t('Share the good news:')}</Text> */}
-                        <View style={styles.socialContainer}>
+                    {/*    <View style={styles.socialContainer}>
                             <Button type="outline" style={[styles.button, styles.shareButton]} onPress={share}>
                                 <Text style={[styles.btnText, { color: 'white', fontSize: customScale(16) }]}>{t('Share ClueGarden')}</Text>
                             </Button>
-                        </View>
+                        </View> */}
                     </View>
                 </ScrollView>
             </SafeAreaView>

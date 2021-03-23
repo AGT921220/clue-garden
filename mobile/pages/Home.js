@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     },
     btnText: {
         color: Colors.BTN_PRIMARY,
-        fontFamily: Fonts.SEMIBOLD,
+        fontFamily: Fonts.REGULAR,
         fontSize: scale(smallDevice ? 12 : 16),
     },
 });

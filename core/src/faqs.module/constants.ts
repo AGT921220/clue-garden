@@ -34,6 +34,6 @@ export const faqs: Faq[] = [
   {
     id: 'how-much-is-cluegarden',
     question: 'How much is ClueGarden?',
-    answer: 'The first level is free and we’ll give you 21 days to try it out. All other levels require a subscription. You can also take advantage of our one-time purchase discount. Please visit ClueGarden.com for more details',
+    answer: 'The first 21 days are free. The rest of your journey requires either a monthly payment or a (discounted) one-time payment. Please visit ClueGarden.com for details.',
   }
 ];

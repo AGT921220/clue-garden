@@ -56,7 +56,8 @@ const ForgotPassword = ({ dispatch }) => {
           <Button type="primary" onPress={recover} style={{ marginHorizontal: scale(58), paddingVertical: scale(8) }}>
             <Text style={styles.btnText}>{t('Send recovery email')}</Text>
           </Button>
-        </KeyboardAvoidingView>
+
+          </KeyboardAvoidingView>
 
         <View style={styles.row}>
           <Text style={styles.dontHaveAccount}>{t('Don\'t have an account?')}</Text>

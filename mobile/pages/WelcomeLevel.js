@@ -56,9 +56,9 @@ const WelcomeLevel = ({ dispatch, level, levelDescription }) => {
                         <Button type="secondary" style={styles.button} onPress={goHome}>
                             <Text style={styles.btnText}>{t('Begin')}</Text>
                         </Button>
-                        <Button type="outline" style={styles.shareButton} onPress={share}>
+                {/*        <Button type="outline" style={styles.shareButton} onPress={share}>
                             <Text style={[styles.btnText, { color: 'white', fontSize: customScale(16) }]}>{t('Share ClueGarden')}</Text>
-                        </Button>
+                        </Button> */}
                     </View>
                 </ScrollView>
             </SafeAreaView>

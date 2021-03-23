@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
         color: Colors.TITLES,
         fontFamily: Fonts.EXTRA_BOLD,
         fontSize: scale(24),
-        marginBottom: scale(smallDevice? 12 : 36),
+        marginBottom: scale(smallDevice ? 12 : 36),
         textAlign: 'center',
     },
     content: {

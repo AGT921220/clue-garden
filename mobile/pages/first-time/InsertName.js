@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     width: '75%',
     alignSelf: 'center',
     backgroundColor: Colors.WHITE_OPACITY,
-    borderRadius: 0,
+    borderRadius: scale(32),
     marginVertical: scale(5),
   },
 

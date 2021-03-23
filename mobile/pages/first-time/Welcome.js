@@ -34,7 +34,7 @@ const Welcome = ({ dispatch, navigation }) => {
             />
           </View>
           <Text style={styles.text}>{t('An unbiased and research-based program for self-discovery.')}</Text>
-          <Text style={styles.text}>{t('Challenge yourself for 365 days, grow through 18 levels, and develop 7 core qualities for a more authentic life.')}</Text>
+          <Text style={styles.text}>{t('Challenge yourself for 365 days, grow through 19 levels, and develop 7 core qualities for a more authentic life.')}</Text>
           <Text style={styles.text}>{t('Use the app everyday, take it one challenge at a time, and have fun!')}</Text>
           <Button onPress={login} style={styles.nextButton}>
             <Text style={styles.btnText}>{t('Got it, let\'s go')}</Text>

@@ -80,7 +80,7 @@ const LoginForm = ({
                             <Text style={styles.loginBtn}>{t('Continue')}</Text>
                         </Button>
                     </View>
-                    <Text style={styles.cards}>{t('* No credit cards required.')}</Text>
+                    <Text style={styles.cards}>{t('* No credit card required.')}</Text>
                 </KeyboardAvoidingView>
 
                 <View style={[styles.row, {

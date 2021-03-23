@@ -60,7 +60,7 @@ const Tutorial = ({ dispatch, activeUser }) => {
     return (
         <ImageBackground style={styles.background} source={background} resizeMode="cover">
             <View style={styles.self}>
-                {/* <View View style={[styles.exitContainer, { top: insets.top + scale(12) }]}>
+            <View View style={[styles.exitContainer, { top: insets.top + scale(12) }]}>
           <Button type="flat" onPress={goBack}>
             <FontAwesome5
               name="times"
@@ -68,7 +68,7 @@ const Tutorial = ({ dispatch, activeUser }) => {
               color="#FFFFFF"
             />
           </Button>
-        </View> */}
+        </View>
                 <Carousel
                     ref={(c) => { carouselRef.current = c; }}
                     layout={"default"}

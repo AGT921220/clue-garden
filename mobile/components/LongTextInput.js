@@ -44,9 +44,9 @@ const styles = StyleSheet.create({
     height: scale(180),
   },
   textInput: {
-    color: Colors.WHITE,
+    color: Colors.BROWN_TEXT,
     fontFamily: Fonts.REGULAR,
-    fontSize: Dimen.FONT_SIZE_DEFAULT,
+    fontSize: scale(16),
     flex: 1,
   },
 });
