@@ -75,7 +75,14 @@ $RECYCLE.BIN/
 # firebase credentials
 clue-garden-14939d2bf8bd.json
 
-node_modules
-.idea
+# Expo
+.expo
+__generated__
+web-build
+
+# Node
 node_modules/*
+npm-debug.log
+yarn-error.log
 yarn.lock
+.idea
