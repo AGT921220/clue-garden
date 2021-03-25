@@ -1,0 +1,9 @@
+{
+    "files.exclude": {
+        ".gitignore": true,
+        ".vscode": true,
+        "dist": true,
+        "node_modules": true,
+        "yarn.lock": true
+    }
+}

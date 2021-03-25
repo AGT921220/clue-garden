@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "ClueGarden",
+    "slug": "ClueGarden",
+    "privacy": "public",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "androidStatusBar": {
+      "barStyle": "dark-content",
+      "backgroundColor": "#FFFFFF"
+    },
+    "notification": {
+      "iosDisplayInForeground": true
+    },
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "scheme": "com.cluegarden.app",
+    "facebookScheme": "fb1028846100831804",
+    "facebookAppId": "1028846100831804",
+    "facebookDisplayName": "cluegarden-test",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.cluegarden.app",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "buildNumber": "2.0.0"
+    },
+    "android": {
+      "package": "com.cluegarden.app",
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 0
+    },
+    "web": {
+      "config": {
+        "firebase": {
+          "apiKey": "AIzaSyCuUMPuVQdu5Shdk-N8_8dS_5OKgwk_zs8",
+          "authDomain": "cluegarden-app.firebaseapp.com",
+          "databaseURL": "https://cluegarden-app.firebaseio.com",
+          "projectId": "cluegarden-app",
+          "storageBucket": "cluegarden-app.appspot.com",
+          "messagingSenderId": "1333008692",
+          "appId": "1:1333008692:web:efd8f99cf0d0234102ed61",
+          "measurementId": "G-SQYNB4BDTB"
+        }
+      }
+    }
+  }
+}

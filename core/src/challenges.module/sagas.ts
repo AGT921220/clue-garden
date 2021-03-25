@@ -1,0 +1,211 @@
+import * as firebase from 'firebase';
+import { SagaIterator } from 'redux-saga';
+import flatten from 'lodash/flatten';
+import groupBy from 'lodash/groupBy';
+import ReduxSagaFirebase from 'redux-saga-firebase';
+import { call, getContext, put, select, take } from 'redux-saga/effects';
+
+import { Creators as AuthCreators, selectors as authSelectors } from '../auth.module';
+import { Creators as FeedbackCreators } from '../feedback.module';
+import { Creators as LevelCreators, selectors as levelSelectors } from '../level.module';
+import { Challenge } from '../models/Challenge';
+import { User } from '../models/User';
+import { Creators as ProgressCreators, selectors as progressSelectors } from '../progress.module';
+import { Creators as RoutingCreators } from '../routing.module';
+import { Creators as ChallengesCreators, Types as ChallengesTypes } from './reducer';
+import { selectors as challengeSelectors } from './selectors';
+
+import 'firebase/firestore';
+
+function* syncChallenges(): SagaIterator {
+  const api = yield getContext('apiClient');
+
+  while (true) {
+    const { payload } = yield take(ChallengesTypes.REQUEST_SYNC_CHALLENGES);
+    const forceUpdate: boolean = payload ? payload.force : false;
+    const levelMismatch: boolean = yield call(isLevelMismatch);
+
+    if (forceUpdate || levelMismatch) {
+      try {
+        const currentLevel: number = yield select(levelSelectors.selectCurrentLevel);
+
+        const {data} = yield call(api.getChallenges, currentLevel);
+        // yield put(ChallengesCreators.requestSyncChallenges());
+        yield call(storeChallengesAndLevelInfo, data[0]);
+      } catch(error) {
+        console.log({error});
+        yield put({type: 'ERROR_SYNC_CHALLENGES'});
+        // Do nothing for now.
+      }
+    }
+  }
+}
+
+function* isLevelMismatch(): SagaIterator {
+  const currentLevel: number = yield select(levelSelectors.selectCurrentLevel);
+  const challengeLevel: number = yield select(challengeSelectors.selectLevel);
+
+  return currentLevel !== challengeLevel;
+}
+
+function* startChallenge(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (true) {
+    const { payload } = yield take(ChallengesTypes.REQUEST_START_CHALLENGE);
+
+    yield put(ChallengesCreators.startChallenge(payload));
+    yield put(RoutingCreators.resetStack({ route: 'Challenge' }));
+
+    const user: User = yield select(authSelectors.selectActiveUser);
+    yield call(
+      rsf.firestore.updateDocument,
+      `users/${user.id}`,
+      {
+        lastCompletedChallengeDate: new Date(),
+        active: payload.id,
+      },
+    );
+  }
+}
+
+function* cancelChallenge(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (true) {
+    yield take(ChallengesTypes.REQUEST_CANCEL_CHALLENGE);
+
+    yield put(ChallengesCreators.cancelChallenge());
+    yield put(RoutingCreators.resetStack({ route: 'Home' }));
+
+    const user: User = yield select(authSelectors.selectActiveUser);
+    yield call(
+      rsf.firestore.updateDocument,
+      `users/${user.id}`,
+      { active: firebase.firestore.FieldValue.delete(), lastCompletedChallengeDate: null },
+    );
+
+    yield put(ChallengesCreators.changeCurrentChallenge());
+  }
+}
+
+function* finishChallenge(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  const ga = yield getContext('analytics');
+
+  while (yield take(ChallengesTypes.REQUEST_FINISH_CHALLENGE)) {
+    const activeChallenge: Challenge = yield select(challengeSelectors.selectActiveChallenge);
+    const level: number = yield select(levelSelectors.selectCurrentLevel);
+
+    if (activeChallenge) {
+      const { id, topic } = activeChallenge;
+      const { levelUp, noMoreLevels, withPlan } = yield call(shouldLevelUp, level);
+
+      if (levelUp && withPlan) {
+        yield put(ProgressCreators.clearProgress());
+      } else {
+        yield put(ProgressCreators.updateProgress({ id, topic }));
+
+        if (noMoreLevels) {
+          yield put(AuthCreators.allLevelsCompleted());
+        }
+      }
+
+      yield put(ChallengesCreators.finishChallenge({ topic }));
+      yield put(FeedbackCreators.prepareFeedback({ id }));
+      yield put(RoutingCreators.navigate({ route: 'Feedback', params: { levelUp, noMoreLevels, withPlan } }));
+
+      const user: User = yield select(authSelectors.selectActiveUser);
+
+      yield call(
+        rsf.firestore.updateDocument,
+        `users/${user.id}`,
+        {
+          active: firebase.firestore.FieldValue.delete(),
+          ...(
+            (levelUp && withPlan) ?
+              {
+                level: firebase.firestore.FieldValue.increment(1),
+                progress: {},
+              } :
+              {
+                [`progress.${topic}.completedCount`]: firebase.firestore.FieldValue.increment(1),
+                [`progress.${topic}.lastCompletedChallengeId`]: id,
+              }
+          ),
+        },
+      );
+      yield call(ga.logEvent, 'challenge_completed');
+    }
+  }
+}
+
+function* changeCurrentChallenge(): SagaIterator {
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+
+  while (yield take(ChallengesTypes.CHANGE_CURRENT_CHALLENGE)) {
+    const date = new Date();
+    const timestamp = firebase.firestore.Timestamp.fromDate(date);
+    yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp }));
+
+    const user: User = yield select(authSelectors.selectActiveUser);
+    yield call(
+      rsf.firestore.updateDocument,
+      `users/${user.id}`,
+      { changedCurrentChallengeAt: date },
+    );
+  }
+}
+
+function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreLevels: boolean, withPlan: boolean }> {
+  const { done, total } = yield select(progressSelectors.selectProgress);
+
+  const withPlan = false;
+
+  if (total - done === 1) {
+    const api = yield getContext('apiClient');
+    const {data} = yield call(api.getChallenges, level + 1);
+    const {challenges} = data[0];
+
+    if (challenges.length > 0) {
+      if (withPlan) {
+        yield put(LevelCreators.levelUp());
+        yield call(storeChallengesAndLevelInfo, data[0]);
+      }
+      return { levelUp: true, noMoreLevels: false, withPlan };
+    } else {
+      return { levelUp: false, noMoreLevels: true, withPlan };
+    }
+  }
+
+  return { levelUp: false, noMoreLevels: false, withPlan };
+}
+
+function* storeChallengesAndLevelInfo(data: any): SagaIterator {
+  const {challenges, level} = data;
+  const groupedChallenges = groupBy(challenges, 'topic');
+  const parsedChallenges = flatten(Object.keys(groupedChallenges).map((topic: string) => {
+    const parsed = groupedChallenges[topic].map((c: Challenge, index) => ({
+      ...c,
+      id: `${c.topic}-${index}`,
+      previous: index ? `${c.topic}-${index - 1}` : '',
+      level: level.id,
+      topic: c.topic.toLowerCase(),
+    }) as Challenge);
+    return parsed;
+  }));
+
+  yield put(ChallengesCreators.syncChallenges({
+    challenges: parsedChallenges,
+    level: level.id,
+  }));
+  yield put(LevelCreators.syncLevel({level: level.id, description: level.description}));
+}
+
+export const sagas = [
+  syncChallenges,
+  startChallenge,
+  finishChallenge,
+  cancelChallenge,
+  changeCurrentChallenge,
+];
