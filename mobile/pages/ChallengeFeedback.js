@@ -37,6 +37,10 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
 
     const skip = React.useCallback(() => {
         dispatch(FeedbackCreators.cancelFeedback());
+        // Bypass NeedsPlan after completing first level.
+        // dispatch(RoutingCreators.navigate({ route: 'LevelCompleted', params: { noMoreLevels } }));
+
+        // Comentar el if abajo para ver pantalla de LevelCompleted.
         if (levelUp && !withPlan) {
             dispatch(RoutingCreators.navigate({ route: 'NeedsPlan'}))
         } else if (levelUp || noMoreLevels) {

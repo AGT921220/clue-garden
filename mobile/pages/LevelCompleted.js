@@ -14,7 +14,7 @@ import useShare from '../hooks/useShare'
 
 const image_to_share_source = 'https://firebasestorage.googleapis.com/v0/b/cluegarden-app.appspot.com/o/levelCompleteShare.png?alt=media&token=854558c1-920b-4c86-94d4-520e318f5249';
 
-const LevelCompleted = ({ dispatch, level, navigation }) => {
+const LevelCompleted = ({ dispatch, level, navigation, levelDescription }) => {
     const noMoreLevels = navigation.getParam('noMoreLevels', false);
 
     const nextScreen = React.useCallback(() => {
@@ -40,22 +40,21 @@ const LevelCompleted = ({ dispatch, level, navigation }) => {
                         </View>
                         <Text style={styles.completedText}>{t('Completed')}</Text>
                         <View style={styles.challengesText}>
-                            <View style={styles.row}>
-                                <Image style={styles.tick} source={tick} resizeMode='contain'></Image>
-                                <Text style={styles.challengeText}>{t('Challenge your ideas')}</Text>
-                            </View>
-                            <View style={styles.row}>
-                                <Image style={styles.tick} source={tick} resizeMode='contain'></Image>
-                                <Text style={styles.challengeText}>{t('Reflect on your needs')}</Text>
-                            </View>
-                            <View style={styles.row}>
-                                <Image style={styles.tick} source={tick} resizeMode='contain'></Image>
-                                <Text style={styles.challengeText}>{t('Set new goals')}</Text>
-                            </View>
-                            <View style={styles.row}>
-                                <Image style={styles.tick} source={tick} resizeMode='contain'></Image>
-                                <Text style={styles.challengeText}>{t('Overcome fears')}</Text>
-                            </View>
+                            {levelDescription.map((item) => (
+                                <View key={`level-item-${item}`} style={styles.row} style={[styles.text,
+                                    {
+                                        paddingLeft: scale(50),
+                                        paddingRight: scale(50),
+                                        fontSize: scale(20),
+                                        paddingBottom: scale(0),
+                                        marginBottom: scale(0),
+                                        flexDirection: "row",
+                                        alignItems: "flex-start"
+                                    }]}>
+                                    <Image style={styles.tick} source={tick} resizeMode='contain'></Image>
+                                    <Text style={styles.challengeText}>{t(item)}</Text>
+                                </View>
+                            ))}
                         </View>
                         <View style={styles.btnContainer}>
                             <Button type="secondary" style={styles.button} onPress={nextScreen}>
@@ -63,7 +62,7 @@ const LevelCompleted = ({ dispatch, level, navigation }) => {
                             </Button>
                         </View>
                         {/* <Text style={styles.socialText}>{t('Share the good news:')}</Text> */}
-                    {/*    <View style={styles.socialContainer}>
+                        {/*    <View style={styles.socialContainer}>
                             <Button type="outline" style={[styles.button, styles.shareButton]} onPress={share}>
                                 <Text style={[styles.btnText, { color: 'white', fontSize: customScale(16) }]}>{t('Share ClueGarden')}</Text>
                             </Button>
@@ -168,12 +167,15 @@ const styles = StyleSheet.create({
         fontFamily: Fonts.REGULAR,
         fontSize: customScale(18),
         marginBottom: customScale(5),
+        alignSelf: "flex-start"
     },
     tick: {
         height: scale(10),
         width: scale(10),
         paddingHorizontal: scale(8),
-        alignSelf: 'center'
+        alignSelf: 'flex-start',
+        marginRight: scale(5),
+        marginTop: scale(10)
     },
     row: {
         display: 'flex',
@@ -186,6 +188,7 @@ const styles = StyleSheet.create({
 
 const mapStateToProps = state => ({
     level: levelSelectors.selectCurrentLevel(state),
+    levelDescription: state.level.description,
 });
 
 const mapDispatchToProps = dispatch => ({ dispatch });
