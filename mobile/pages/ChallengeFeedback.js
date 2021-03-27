@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
 import { AppError, ErrorCreators, FeedbackCreators, RoutingCreators } from '@clue-garden/core';
 
+import { environment as env } from '../environment';
 import background from '../assets/background.png';
 import plusTen from '../assets/plus-ten.png';
 import InputAccessoryView from '../components/InputAccessoryView';
@@ -38,8 +39,12 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
     const skip = React.useCallback(() => {
         dispatch(FeedbackCreators.cancelFeedback());
         // Bypass NeedsPlan after completing first level.
-        // dispatch(RoutingCreators.navigate({ route: 'LevelCompleted', params: { noMoreLevels } }));
 
+        if(env.testMode == true) {
+            dispatch(RoutingCreators.navigate({ route: 'LevelCompleted', params: { noMoreLevels } }));
+            return
+        }
+        
         // Comentar el if abajo para ver pantalla de LevelCompleted.
         if (levelUp && !withPlan) {
             dispatch(RoutingCreators.navigate({ route: 'NeedsPlan'}))
