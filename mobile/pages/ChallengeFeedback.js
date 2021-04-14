@@ -69,7 +69,7 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
     return (
         <ImageBackground style={styles.background} source={background} resizeMode="cover">
             <SafeAreaView style={{flex: 1}}>
-                <TopBar invertColors />
+                <TopBar invertColors onlyLogo />
                 <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
                     <KeyboardAvoidingViewIos behavior="position">
                         <View style={styles.self}>

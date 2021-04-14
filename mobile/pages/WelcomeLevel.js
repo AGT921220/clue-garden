@@ -23,7 +23,7 @@ const WelcomeLevel = ({ dispatch, level, levelDescription }) => {
     return (
         <ImageBackground style={styles.background} source={background} resizeMode="cover">
             <SafeAreaView style={{ flex: 1 }}>
-                <TopBar invertColors />
+                <TopBar invertColors onlyLogo />
                 <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
                     <View style={styles.self}>
                         <Text style={styles.title}>{t('Welcome to')}</Text>
@@ -37,18 +37,21 @@ const WelcomeLevel = ({ dispatch, level, levelDescription }) => {
                                 fontSize: scale(18),
                                 paddingTop: scale(15),
                                 paddingBottom: scale(10),
-                                paddingHorizontal: scale(35)
+                                paddingHorizontal: scale(0)
                             }]}>
                                 {t('Here you will:')}
                             </Text>
                             {levelDescription.map((item) => (
                                 <Text key={`level-item-${item}`} style={[styles.text,
                                     {
-                                        paddingLeft: scale(40),
+                                        paddingLeft: scale(0),
                                         fontSize: scale(20),
-                                        paddingBottom: scale(0)
+                                        paddingBottom: scale(0),
+                                        flexDirection: "row",
+                                        alignItems: "flex-start"
                                     }]}>
-                                    {'\u2022 '}
+                                    
+                                    <Text style={styles.text}>{'\u2022 '}</Text>
                                     <Text style={styles.text}>{t(item)}</Text>
                                 </Text>
                             ))}
@@ -91,7 +94,7 @@ const styles = StyleSheet.create({
         marginBottom: customScale(20),
     },
     info: {
-        width: '70%',
+        width: '80%',
         marginBottom: customScale(20),
     },
     text: {

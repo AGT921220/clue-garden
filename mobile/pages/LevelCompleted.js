@@ -30,7 +30,7 @@ const LevelCompleted = ({ dispatch, level, navigation, levelDescription }) => {
     return (
         <ImageBackground style={styles.background} source={background} resizeMode="cover">
             <SafeAreaView style={{ flex: 1 }}>
-                <TopBar invertColors />
+                <TopBar invertColors onlyLogo />
                 <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
                     <View style={styles.self}>
                         <Text style={styles.title}>{t('Congratulations!')}</Text>
