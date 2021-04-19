@@ -16,12 +16,14 @@ import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 import { selectors as authSelectors } from './selectors';
 
 function* syncUserData(): SagaIterator {
+
   while (true) {
     const { payload }: { payload: firebase.firestore.DocumentSnapshot} = yield take(AuthTypes.RECEIVE_SYNC_USER_DATA);
     const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo }: any = payload.data();
-
+      
     yield put(AuthCreators.syncUser({
       ...userInfo,
+      withPlan: false
     } as User));
 
     if (active) {
