@@ -2,6 +2,7 @@ import * as firebase from 'firebase';
 import pickBy from 'lodash/pickBy';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
+import '@firebase/firestore' // 👈 Don't forget this!
 import { call, cancel, delay, fork, getContext, put, race, select, take } from 'redux-saga/effects';
 
 import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
@@ -15,6 +16,8 @@ import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 import { selectors as authSelectors } from './selectors';
 
+const trial_time = 1;
+
 function* syncUserData(): SagaIterator {
 
   while (true) {
@@ -23,7 +26,6 @@ function* syncUserData(): SagaIterator {
       
     yield put(AuthCreators.syncUser({
       ...userInfo,
-      withPlan: false
     } as User));
 
     if (active) {
@@ -64,9 +66,13 @@ function* startSyncUserData(): SagaIterator {
 }
 
 function* syncUser(): SagaIterator {
+  const db = firebase.firestore();
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
   const ga = yield getContext('analytics');
   const channel = yield call(rsf.auth.channel);
+
+  let withPlan = false;
+  let withTrial = false;
 
   while (true) {
     const { error, user }: { error: any; user: firebase.User } = yield take(channel);
@@ -88,12 +94,58 @@ function* syncUser(): SagaIterator {
         }
         const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo } = snap.data()!;
 
+        // // Get users_data 
+        let users_data_snap = await db.collection('users_data').doc(user.uid).get();
+        let subscription_id, trial_exp_date;
+
+        if (!users_data_snap.empty) {
+          users_data_snap = users_data_snap.data();
+          subscription_id = users_data_snap.subscription_id;
+          trial_exp_date = users_data_snap.trial_exp_date;
+        }     
+
+        try {
+          if(subscription_id && subscription_id != "sub_free"){
+            let user_subscription_snap = await db.collection('subscriptions').where('subscription_id', '==', subscription_id).get();
+
+            if (!user_subscription_snap.empty) {
+              user_subscription_snap = user_subscription_snap.docs[0].data();
+              withPlan = user_subscription_snap.plan.nickname == "One-Time Payment" || user_subscription_snap.plan.nickname == "12 Monthly Payments";
+            }
+            
+          } // end if(subscription_id);
+          else {
+            // check if trial has not expired.
+            if(trial_exp_date) {
+              console.log("has trial exp date")
+              withTrial = trial_exp_date > Date.now();
+            }
+            else {
+              // add trial expiration date.
+              let date = new Date();
+              await db.collection("users_data").doc(user.uid).set({
+                trial_exp_date: new Date(date.setDate(date.getDate() + trial_time))
+              },{ merge: true });
+
+              withTrial = true;
+            }
+            
+          }
+        }
+        catch(e){
+          console.log("ERROR", e);
+          yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+        }
+
+        // Get user active suscription
         yield put(AuthCreators.syncUser({
           ...userInfo,
           id: user.uid,
           displayName: user.displayName!,
           email: user.email!,
           providerId: user.providerData[0]?.providerId!,
+          withPlan: withPlan,
+          withTrial: withTrial
         } as User));
 
         const LS = yield getContext('localStorage');
@@ -287,6 +339,17 @@ function* signup(): SagaIterator {
         }),
         {},
       );
+
+      // Add trial expiration date.
+      const db = firebase.firestore();
+      let date = new Date();
+
+      await db.collection("users_data").doc(user.uid).set({
+        trial_completed_flag: false,
+        subscription_id: "sub_free",
+        trial_start_date: new Date(),
+        trial_exp_date: new Date(date.setDate(date.getDate() + trial_time))
+      },{ merge: true });
 
       yield put(AuthCreators.signupSuccess());
     } catch (e) {

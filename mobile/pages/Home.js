@@ -63,10 +63,7 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
             }
         }
 
-        if (availableTopics.includes(topic)) {
-            // Note: comment 'if' to bypass daily wait.
-            // Bug: No es aqui, pero le di empezar de nuevo en level 1 y no me deja hacer un challenge, me dice que tengo que esperar un dia.
-            // Bug: Cuando te sale el completed level el mobile menu no funciona.                    
+        if (availableTopics.includes(topic)) {                
 
             if (activeUser.lastCompletedChallengeDate && moment(activeUser.lastCompletedChallengeDate.toDate()).isSame(moment(), 'day') && !env.testMode ) {
                 return setOpenDailyModal(true);

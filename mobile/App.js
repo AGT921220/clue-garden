@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, ImageBackground, StatusBar } from 'react-native';
+import { StyleSheet, View, ImageBackground, StatusBar, Image } from 'react-native';
 import { Provider } from 'react-redux';
 import { AppLoading, Linking, SplashScreen } from 'expo';
 import * as Font from 'expo-font';

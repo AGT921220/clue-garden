@@ -157,10 +157,12 @@ function* changeCurrentChallenge(): SagaIterator {
   }
 }
 
-function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreLevels: boolean, withPlan: boolean }> {
+function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreLevels: boolean, withPlan: boolean, withTrial: boolean }> {
   const { done, total } = yield select(progressSelectors.selectProgress);
 
-  const withPlan = false;
+  const user: User = yield select(authSelectors.selectActiveUser);
+  const withPlan = user.withPlan;
+  const withTrial = user.withTrial;
 
   if (total - done === 1) {
     const api = yield getContext('apiClient');
@@ -172,13 +174,13 @@ function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreL
         yield put(LevelCreators.levelUp());
         yield call(storeChallengesAndLevelInfo, data[0]);
       }
-      return { levelUp: true, noMoreLevels: false, withPlan };
+      return { levelUp: true, noMoreLevels: false, withPlan, withTrial };
     } else {
-      return { levelUp: false, noMoreLevels: true, withPlan };
+      return { levelUp: false, noMoreLevels: true, withPlan, withTrial };
     }
   }
 
-  return { levelUp: false, noMoreLevels: false, withPlan };
+  return { levelUp: false, noMoreLevels: false, withPlan, withTrial };
 }
 
 function* storeChallengesAndLevelInfo(data: any): SagaIterator {

@@ -3,7 +3,7 @@ import humps from 'humps';
 
 import LocalStorage from './LocalStorage';
 
-const BASE_URL = 'https://dev.cluegarden.com/'
+const BASE_URL = 'https://dev.cluegarden.com'
 
 const getToken = async () => {
   const jsonSession = await LocalStorage.getSecureStorage({
@@ -24,10 +24,12 @@ class HttpClient {
       return {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json;charset=UTF-8',
+        'Access-Control-Allow-Origin': '*'
       };
     }
     return {
       'Content-Type': 'application/json;charset=UTF-8',
+      'Access-Control-Allow-Origin': '*'
     };
   }
 
