@@ -55,7 +55,14 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
     );
 
     const goToChallenge = React.useCallback(topic => {
-        if (availableTopics.length === 0) {
+        const withTrial = activeUser.withTrial;
+        const withPlan = activeUser.withPlan;
+
+        if(!withTrial && !withPlan){
+            return dispatch(RoutingCreators.navigate({ route: 'NeedsPlan' }));
+        }
+
+        if (availableTopics.length === 0  ) {
             if (level === 1) {
                 return dispatch(RoutingCreators.navigate({ route: 'NeedsPlan' }));
             } else {
@@ -64,7 +71,6 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
         }
 
         if (availableTopics.includes(topic)) {                
-
             if (activeUser.lastCompletedChallengeDate && moment(activeUser.lastCompletedChallengeDate.toDate()).isSame(moment(), 'day') && !env.testMode ) {
                 return setOpenDailyModal(true);
             }

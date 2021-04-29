@@ -98,10 +98,14 @@ function* syncUser(): SagaIterator {
         let users_data_snap = await db.collection('users_data').doc(user.uid).get();
         let subscription_id, trial_exp_date;
 
-        if (!users_data_snap.empty) {
+        if (users_data_snap.exists) {
           users_data_snap = users_data_snap.data();
-          subscription_id = users_data_snap.subscription_id;
-          trial_exp_date = users_data_snap.trial_exp_date;
+          subscription_id = users_data_snap!.subscription_id;
+          trial_exp_date = users_data_snap!.trial_exp_date;
+
+          // console.log("trial_exp_date", trial_exp_date.toDate().getTime());
+          // console.log("date", Date.now());
+
         }     
 
         try {
@@ -118,12 +122,16 @@ function* syncUser(): SagaIterator {
             // check if trial has not expired.
             if(trial_exp_date) {
               console.log("has trial exp date")
-              withTrial = trial_exp_date > Date.now();
+              withTrial = trial_exp_date.toDate().getTime() > Date.now();
+              console.log("withTrial", withTrial)
             }
             else {
               // add trial expiration date.
               let date = new Date();
               await db.collection("users_data").doc(user.uid).set({
+                trial_completed_flag: false,
+                subscription_id: "sub_free",
+                trial_start_date: new Date(),
                 trial_exp_date: new Date(date.setDate(date.getDate() + trial_time))
               },{ merge: true });
 
@@ -134,7 +142,7 @@ function* syncUser(): SagaIterator {
         }
         catch(e){
           console.log("ERROR", e);
-          yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+          yield put(ErrorCreators.error(new AppError(e.message)));
         }
 
         // Get user active suscription
@@ -347,12 +355,15 @@ function* signup(): SagaIterator {
       await db.collection("users_data").doc(user.uid).set({
         trial_completed_flag: false,
         subscription_id: "sub_free",
-        trial_start_date: new Date(),
+        trial_start_date: new Date(),        
         trial_exp_date: new Date(date.setDate(date.getDate() + trial_time))
       },{ merge: true });
+      
+      //trial_exp_date: new Date(date.getTime() + 2*60000)
 
       yield put(AuthCreators.signupSuccess());
     } catch (e) {
+      console.log("signup:error",e);
       yield put(ErrorCreators.error(new AppError(e.message)));
     } finally {
       yield put(LoadingCreators.finishLoading());
