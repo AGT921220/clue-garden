@@ -10,7 +10,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:1333008692:android:5320d261f6185f3302ed61",
         "android_client_info": {
-          "package_name": "com.cluegarden.app"
+          "package_name": "com.cluegardenv2.app"
         }
       },
       "oauth_client": [],
@@ -30,7 +30,7 @@
               "client_id": "1333008692-pv8uboemlm45a6htme3n39q20v7bcoa3.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.cluegarden.app"
+                "bundle_id": "com.cluegardenv2.app"
               }
             }
           ]
@@ -38,5 +38,5 @@
       }
     }
   ],
-  "configuration_version": "1"
+  "configuration_version": "0"
 }
