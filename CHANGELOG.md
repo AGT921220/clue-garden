@@ -9,10 +9,13 @@ Reference:
 Keywords: [Added, Changed, Deprecated, Removed, Fixed, Security]
 MAJOR.MINOR.PATCH
 
-## [2.0.1] - 2021-03-26
-### Fixed
-- ...
-- 
+## [2.0.1] - 2021-05-16
+### Changed
+- Official version released, approved and published on the Google Play store.
+- Changed class name to cluegardenv2.app
+- Changed expo app name and slug to ClueGarden2
+
 
 ## [2.0.0] - 2021-03-25
+### Changed
 - Official version released, approved and published on the Apple store.
