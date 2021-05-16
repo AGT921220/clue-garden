@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "ClueGarden",
-    "slug": "ClueGarden",
+    "name": "ClueGarden2",
+    "slug": "ClueGarden2",
     "privacy": "public",
     "platforms": [
       "ios",
@@ -29,7 +29,7 @@
     "assetBundlePatterns": [
       "**/*"
     ],
-    "scheme": "com.cluegarden.app",
+    "scheme": "com.cluegardenv2.app",
     "facebookScheme": "fb1028846100831804",
     "facebookAppId": "1028846100831804",
     "facebookDisplayName": "cluegarden-test",
@@ -40,8 +40,9 @@
       "buildNumber": "2.0.0"
     },
     "android": {
-      "package": "com.cluegarden.app",
+      "package": "com.cluegardenv2.app",
       "googleServicesFile": "./google-services.json",
+      "permissions": [],
       "versionCode": 0
     },
     "web": {
