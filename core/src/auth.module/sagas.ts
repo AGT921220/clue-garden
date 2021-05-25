@@ -12,6 +12,7 @@ import { Creators as LoadingCreators } from '../loading.module';
 import { User } from '../models/User';
 import { Creators as NotificationsCreators, Types as NotificationsTypes } from '../notifications.module';
 import { Creators as ProgressCreators } from '../progress.module';
+import { selectors as progressSelectors } from '../progress.module';
 import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 import { selectors as authSelectors } from './selectors';
@@ -102,6 +103,14 @@ function* syncPlan(): SagaIterator {
       yield put(AuthCreators.syncUser({
         withPlan: withPlan
       } as User));
+
+      const state = yield select();
+      const progressPerTopic: progressSelectors.selectProgressPerTopic(state);
+      const availableTopics = progressPerTopic.filter(progress => progress.done < progress.total).map(progress => progress.name);
+    
+      if(withPlan && availableTopics.length == 0 && level < 18){
+          dispatch(ChallengesCreators.requestFinishChallenge());
+      }
 
     } catch (e) {
       yield put(ErrorCreators.error(new AppError(e.message)));

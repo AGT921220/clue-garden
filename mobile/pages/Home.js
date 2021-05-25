@@ -46,9 +46,6 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
             dispatch(RoutingCreators.navigate({ route: 'Home' }));
             dispatch(RoutingCreators.resetStack({ route: 'Challenge' }));
         }
-        else if(activeUser && activeUser.withPlan && availableTopics.length == 0 && level < 18){
-            dispatch(ChallengesCreators.requestFinishChallenge());
-        }
         
         //console.log(withPlan, availableTopics.length, level, activeChallenge);
     }, [activeChallenge, pageRef]);
