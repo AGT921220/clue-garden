@@ -4,8 +4,8 @@ import { connect } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { scale } from 'react-native-size-matters';
 import moment from 'moment';
-import { ProgressCreators, RoutingCreators, topicsSelectors, challengesSelectors, levelSelectors, progressSelectors, authSelectors } from '@clue-garden/core';
-
+import { ProgressCreators, RoutingCreators, topicsSelectors, challengesSelectors, levelSelectors, progressSelectors, authSelectors,AuthCreators, ChallengesCreators } from '@clue-garden/core';
+import { call, cancel, delay, fork, getContext, put, race, select, take } from 'redux-saga/effects';
 import AlertModal from '../components/AlertModal';
 import DecisionModal from '../components/DecisionModal';
 import Roulette from './home/Roulette';
@@ -30,16 +30,28 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
     const [openDailyModal, setOpenDailyModal] = React.useState(false);
     const [openDecisionModal, setOpenDecisionModal] = React.useState(false);
     const [openStartOverModal, setOpenStartOverModal] = React.useState(false);
+    const pageRef = navigation.getParam('pageRef', '');
     const rouletteWidth = height < 700 ? height / 1.8 - scale(20) : width - scale(20);
 
     React.useEffect(() => {
+
+        if(pageRef == 'need-plan'){
+            // sync plan
+            dispatch(AuthCreators.syncPlan());
+        }
+
         if (activeUser && !activeUser.completedTutorial) {
             dispatch(RoutingCreators.navigate({ route: 'Tutorial' }));
         } else if (activeUser && activeChallenge) {
             dispatch(RoutingCreators.navigate({ route: 'Home' }));
             dispatch(RoutingCreators.resetStack({ route: 'Challenge' }));
         }
-    }, [activeChallenge]);
+        else if(activeUser && activeUser.withPlan && availableTopics.length == 0 && level < 18){
+            dispatch(ChallengesCreators.requestFinishChallenge());
+        }
+        
+        //console.log(withPlan, availableTopics.length, level, activeChallenge);
+    }, [activeChallenge, pageRef]);
 
     const didBlurSubscription = navigation.addListener(
         'willBlur',
@@ -57,18 +69,29 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
     const goToChallenge = React.useCallback(topic => {
         const withTrial = activeUser.withTrial;
         const withPlan = activeUser.withPlan;
-
+        
         if(!withTrial && !withPlan){
             return dispatch(RoutingCreators.navigate({ route: 'NeedsPlan' }));
         }
 
-        if (availableTopics.length === 0  ) {
-            if (level === 1) {
-                return dispatch(RoutingCreators.navigate({ route: 'NeedsPlan' }));
-            } else {
-                return setOpenDecisionModal(true);
-            }
+        // if (availableTopics.length === 0  ) {
+        //     if (level === 1) {
+                
+        //         return dispatch(RoutingCreators.navigate({ route: 'NeedsPlan' }));
+        //     } else {
+        //         return setOpenDecisionModal(true);
+        //     }
+
+        // }
+
+        if (availableTopics.length === 0 && level === 18) {
+            return setOpenDecisionModal(true);
         }
+
+        // if (availableTopics.length === 0) {
+        //     dispatch(ChallengesCreators.requestFinishChallenge());
+        //     return;
+        // }
 
         if (availableTopics.includes(topic)) {                
             if (activeUser.lastCompletedChallengeDate && moment(activeUser.lastCompletedChallengeDate.toDate()).isSame(moment(), 'day') && !env.testMode ) {

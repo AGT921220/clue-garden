@@ -16,7 +16,7 @@ import welcomeLogo from '../assets/logo-and-name.png';
 
 const NeedsPlan = ({ dispatch, level, navigation }) => {
     const nextScreen = React.useCallback(() => {
-        dispatch(RoutingCreators.navigate({ route: 'Home' }));
+        dispatch(RoutingCreators.navigate({ route: 'Home'  ,params: { pageRef: 'need-plan' } }));
     }, [dispatch]);
 
     const share = useShare();

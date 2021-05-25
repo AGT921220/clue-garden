@@ -96,24 +96,37 @@ function* finishChallenge(): SagaIterator {
   while (yield take(ChallengesTypes.REQUEST_FINISH_CHALLENGE)) {
     const activeChallenge: Challenge = yield select(challengeSelectors.selectActiveChallenge);
     const level: number = yield select(levelSelectors.selectCurrentLevel);
+    const { levelUp, noMoreLevels, withPlan } = yield call(shouldLevelUp, level);
+    if (activeChallenge || levelUp) {
+      
 
-    if (activeChallenge) {
-      const { id, topic } = activeChallenge;
-      const { levelUp, noMoreLevels, withPlan } = yield call(shouldLevelUp, level);
+      if(activeChallenge) {
+        const { id, topic } = activeChallenge;
 
-      if (levelUp && withPlan) {
-        yield put(ProgressCreators.clearProgress());
-      } else {
-        yield put(ProgressCreators.updateProgress({ id, topic }));
-
-        if (noMoreLevels) {
-          yield put(AuthCreators.allLevelsCompleted());
+        if (levelUp && withPlan) {
+          console.log("with pan and levelup");
+          yield put(ProgressCreators.clearProgress());
+        } else {
+          console.log("with plan and levelup - else");
+          yield put(ProgressCreators.updateProgress({ id, topic }));
+  
+          if (noMoreLevels) {
+            console.log("no more levels");
+            yield put(AuthCreators.allLevelsCompleted());
+          }
         }
+  
+        yield put(ChallengesCreators.finishChallenge({ topic }));
+        yield put(FeedbackCreators.prepareFeedback({ id }));
+        yield put(RoutingCreators.navigate({ route: 'Feedback', params: { levelUp, noMoreLevels, withPlan } }));
       }
-
-      yield put(ChallengesCreators.finishChallenge({ topic }));
-      yield put(FeedbackCreators.prepareFeedback({ id }));
-      yield put(RoutingCreators.navigate({ route: 'Feedback', params: { levelUp, noMoreLevels, withPlan } }));
+      else {
+          if (levelUp && withPlan) {
+            console.log("with pan and levelup 2");
+            yield put(ProgressCreators.clearProgress());
+          } 
+          yield put(RoutingCreators.navigate({ route: 'WelcomeLevel' }));
+      }
 
       const user: User = yield select(authSelectors.selectActiveUser);
 
@@ -164,7 +177,9 @@ function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreL
   const withPlan = user.withPlan;
   const withTrial = user.withTrial;
 
-  if (total - done === 1) {
+  const remainingChallanges = total - done;
+
+  if ((remainingChallanges === 1 || remainingChallanges === 0) && level < 18) {
     const api = yield getContext('apiClient');
     const {data} = yield call(api.getChallenges, level + 1);
     const {challenges} = data[0];
@@ -179,6 +194,7 @@ function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreL
       return { levelUp: false, noMoreLevels: true, withPlan, withTrial };
     }
   }
+
 
   return { levelUp: false, noMoreLevels: false, withPlan, withTrial };
 }

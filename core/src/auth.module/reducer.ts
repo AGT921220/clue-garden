@@ -30,6 +30,8 @@ interface ActionTypes {
   REQUEST_AUTH_GOOGLE: string;
   AUTH_SUCCESS: string;
   SYNC_USER: string;
+  SYNC_PLAN: string;
+  START_SYNC_PLAN: string;
   REQUEST_RESET_PASS: string;
   REQUEST_LOGOUT: string;
   LOGOUT_SUCCESS: string;
@@ -49,6 +51,7 @@ interface ActionCreators {
   requestAuthFacebook: (payload: { token: string[] }) => AppAction<{ token: string[] }>;
   requestAuthGoogle: (payload: { token: string[] }) => AppAction<{ token: string[] }>;
   authSuccess: () => AppAction;
+  syncPlan: () => AppAction;
   syncUser: (payload: User) => AppAction<User>;
   requestResetPass: (payload: ResetPassPayload) => AppAction<ResetPassPayload>;
   requestLogout: () => AppAction;
@@ -62,6 +65,7 @@ interface ActionCreators {
   cancelSyncUserData: () => AppAction;
   receiveSyncUserData: (payload: any) => AppAction;
   allLevelsCompleted: () => AppAction;
+  startSyncPlan: () => AppAction;
 }
 
 export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
@@ -82,6 +86,8 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
   cancelSyncUserData: [],
   receiveSyncUserData: ['payload'],
   allLevelsCompleted: [],
+  syncPlan: [],
+  startSyncPlan: []
 });
 
 export interface AuthState {

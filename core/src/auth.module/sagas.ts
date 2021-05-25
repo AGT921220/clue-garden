@@ -3,7 +3,7 @@ import pickBy from 'lodash/pickBy';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
 import '@firebase/firestore' // 👈 Don't forget this!
-import { call, cancel, delay, fork, getContext, put, race, select, take } from 'redux-saga/effects';
+import { call, cancel, delay, fork, getContext, put, race, select, take , takeEvery} from 'redux-saga/effects';
 
 import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
@@ -16,7 +16,7 @@ import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 import { selectors as authSelectors } from './selectors';
 
-const trial_time = 1;
+const trial_time = 21;
 
 function* syncUserData(): SagaIterator {
 
@@ -65,7 +65,55 @@ function* startSyncUserData(): SagaIterator {
   }
 }
 
+// subscription_id | sub_JUqvXxJpNCV17h
+function* startSyncPlan() {
+  yield takeEvery("SYNC_PLAN", syncPlan);
+}
+
+function* syncPlan(): SagaIterator {
+  const db = firebase.firestore();
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  const channel = yield call(rsf.auth.channel);
+  let withPlan = false;
+  
+  const user: User = yield select(authSelectors.selectActiveUser);
+  
+  if(user){
+    try {
+      // // Get users_data 
+      let users_data_snap = await db.collection('users_data').doc(user.id).get();
+      let subscription_id;
+
+      if (users_data_snap.exists) {
+        users_data_snap = users_data_snap.data();
+        subscription_id = users_data_snap!.subscription_id;
+      }
+
+      // Check if user have an active subscription
+      if(subscription_id && subscription_id != "sub_free"){
+        let user_subscription_snap = await db.collection('subscriptions').where('subscription_id', '==', subscription_id).get();
+        if (!user_subscription_snap.empty) {
+          user_subscription_snap = user_subscription_snap.docs[0].data();
+          withPlan = user_subscription_snap.plan.nickname == "One-Time Payment" || user_subscription_snap.plan.nickname == "12 Monthly Payments";
+        }      
+      } 
+
+      // Update users state date in redux
+      yield put(AuthCreators.syncUser({
+        withPlan: withPlan
+      } as User));
+
+    } catch (e) {
+      yield put(ErrorCreators.error(new AppError(e.message)));
+    }
+  } else {
+    yield put(AuthCreators.cancelSyncUserData());
+    yield put(AuthCreators.logoutSuccess());
+  }
+}
+
 function* syncUser(): SagaIterator {
+  console.log("sync user");
   const db = firebase.firestore();
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
   const ga = yield getContext('analytics');
@@ -480,4 +528,6 @@ export const sagas = [
   editProfile,
   completeTutorial,
   allLevelsCompleted,
+  syncPlan,
+  startSyncPlan
 ];
