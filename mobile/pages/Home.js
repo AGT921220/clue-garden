@@ -80,7 +80,7 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
         //     }
 
         // }
-
+       
         if (availableTopics.length === 0 && level === 18) {
             return setOpenDecisionModal(true);
         }

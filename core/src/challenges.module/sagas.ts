@@ -97,14 +97,23 @@ function* finishChallenge(): SagaIterator {
     const activeChallenge: Challenge = yield select(challengeSelectors.selectActiveChallenge);
     const level: number = yield select(levelSelectors.selectCurrentLevel);
     const { levelUp, noMoreLevels, withPlan } = yield call(shouldLevelUp, level);
+
+
+    console.log("===========================");
+    console.log("Calling: finishChallenge();");
+    console.log("===========================");
+    console.log("levelUp", levelUp);
+    console.log("noMoreLevels", noMoreLevels);
+    console.log("withPlan", withPlan);
+    console.log("===========================");
+    
     if (activeChallenge || levelUp) {
-      
 
       if(activeChallenge) {
         const { id, topic } = activeChallenge;
 
         if (levelUp && withPlan) {
-          console.log("with pan and levelup");
+          console.log("with plan and level-up");
           yield put(ProgressCreators.clearProgress());
         } else {
           console.log("with plan and levelup - else");
