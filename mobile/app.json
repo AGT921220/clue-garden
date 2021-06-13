@@ -8,7 +8,7 @@
       "android",
       "web"
     ],
-    "version": "2.0.0",
+    "version": "2.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "androidStatusBar": {
@@ -37,10 +37,10 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.cluegarden.app",
       "googleServicesFile": "./GoogleService-Info.plist",
-      "buildNumber": "2.0.0"
+      "buildNumber": "2.0.2"
     },
     "android": {
-      "package": "com.cluegarden.app",
+      "package": "com.cluegardenv2.app",
       "googleServicesFile": "./google-services.json",
       "versionCode": 0
     },
