@@ -7,7 +7,7 @@ import { call, cancel, delay, fork, getContext, put, race, select, take , takeEv
 
 import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
-import { Creators as LevelCreators, Types as LevelTypes } from '../level.module';
+import { Creators as LevelCreators, Types as LevelTypes, selectors as levelSelectors } from '../level.module';
 import { Creators as LoadingCreators } from '../loading.module';
 import { User } from '../models/User';
 import { Creators as NotificationsCreators, Types as NotificationsTypes } from '../notifications.module';
@@ -105,11 +105,25 @@ function* syncPlan(): SagaIterator {
       } as User));
 
       const state = yield select();
-      const progressPerTopic: progressSelectors.selectProgressPerTopic(state);
-      const availableTopics = progressPerTopic.filter(progress => progress.done < progress.total).map(progress => progress.name);
-    
-      if(withPlan && availableTopics.length == 0 && level < 18){
-          dispatch(ChallengesCreators.requestFinishChallenge());
+
+      // console.log("state", state);
+      const level = levelSelectors.selectCurrentLevel(state);
+      let progressPerTopic = null;
+      while(!progressPerTopic) {
+        progressPerTopic = progressSelectors.selectProgressPerTopic(state);
+        if(!progressPerTopic) continue;
+
+        const availableTopics = progressPerTopic.filter(progress => progress.done < progress.total).map(progress => progress.name);
+
+        console.log("withPlan", withPlan);
+        console.log("level", level);
+        console.log("availableTopics.length", availableTopics.length);
+        console.log("progress", state.progress);
+
+        if(withPlan && availableTopics.length == 0 && level < 18){
+            yield delay(2000);
+            yield put(ChallengesCreators.requestFinishChallenge());
+        }
       }
 
     } catch (e) {
