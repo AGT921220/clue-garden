@@ -109,6 +109,7 @@ function* syncPlan(): SagaIterator {
       // console.log("state", state);
       const level = levelSelectors.selectCurrentLevel(state);
       let progressPerTopic = null;
+      console.log("Before ProgressPerTopic");
       while(!progressPerTopic) {
         progressPerTopic = progressSelectors.selectProgressPerTopic(state);
         if(!progressPerTopic) continue;
@@ -147,11 +148,14 @@ function* syncUser(): SagaIterator {
 
   while (true) {
     const { error, user }: { error: any; user: firebase.User } = yield take(channel);
+    console.log("entered while(true)");
+    
     if (error) {
       continue;
     }
 
     if (user) {
+      console.log("User found");
       try {
         yield put(LoadingCreators.startLoading());
         let snap: firebase.firestore.DocumentSnapshot = yield call(
@@ -159,10 +163,15 @@ function* syncUser(): SagaIterator {
           `users/${user.uid}`,
         );
 
+        console.log("before find user data", user.uid);
+        console.log("user.snap.exists",snap.exists);
         while (!snap.exists) {
           yield delay(100);
           snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
         }
+
+        console.log("after find user data", user.uid);
+
         const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo } = snap.data()!;
 
         // // Get users_data 
@@ -245,6 +254,7 @@ function* syncUser(): SagaIterator {
         if (active) {
           yield put(ChallengesCreators.startChallenge({ id: active }));
         }
+
         yield put(LevelCreators.syncLevel({ level }));
         yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
         yield put(ProgressCreators.syncProgress(progress));
@@ -264,6 +274,8 @@ function* syncUser(): SagaIterator {
       yield put(AuthCreators.logoutSuccess());
     }
   }
+
+  console.log("end: sync user");
 }
 
 function* loginWithEmailAndPassword(): SagaIterator {
@@ -418,21 +430,9 @@ function* signup(): SagaIterator {
         }),
         {},
       );
-
-      // Add trial expiration date.
-      const db = firebase.firestore();
-      let date = new Date();
-
-      await db.collection("users_data").doc(user.uid).set({
-        trial_completed_flag: false,
-        subscription_id: "sub_free",
-        trial_start_date: new Date(),        
-        trial_exp_date: new Date(date.setDate(date.getDate() + trial_time))
-      },{ merge: true });
       
-      //trial_exp_date: new Date(date.getTime() + 2*60000)
-
       yield put(AuthCreators.signupSuccess());
+
     } catch (e) {
       console.log("signup:error",e);
       yield put(ErrorCreators.error(new AppError(e.message)));
