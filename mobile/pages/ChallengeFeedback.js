@@ -5,7 +5,7 @@ import { scale } from 'react-native-size-matters';
 import { AppError, ErrorCreators, FeedbackCreators, RoutingCreators, authSelectors } from '@clue-garden/core';
 import { environment as env } from '../environment';
 import background from '../assets/background.png';
-import plusTen from '../assets/plus-ten.png';
+import plusTen from '../assets/icon-notebook.png';
 import InputAccessoryView from '../components/InputAccessoryView';
 import Button from '../components/Button';
 import { KeyboardAvoidingViewAndroid, KeyboardAvoidingViewIos } from '../components/PlatformSpecificKeyboardAvoidingViews';
@@ -55,6 +55,7 @@ const ChallengeFeedback = ({ dispatch, navigation, activeUser }) => {
         } else {
             dispatch(RoutingCreators.navigate({ route: 'Progress' }));
         }
+        
     }, [dispatch, levelUp, withPlan, noMoreLevels]);
 
     const goToProgress = React.useCallback(() => {

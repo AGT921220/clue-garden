@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Image, ImageBackground, Text, Dimensions, SafeAreaView, ScrollView, View, StyleSheet } from 'react-native';
 import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
@@ -10,11 +10,12 @@ import Button from '../components/Button';
 import TopBar from '../components/TopBar';
 import { Colors, Dimen, Fonts } from '../constants';
 import { translate as t } from '../intl';
-import useShare from '../hooks/useShare'
+import useShare from '../hooks/useShare';
+
 
 const image_to_share_source = 'https://firebasestorage.googleapis.com/v0/b/cluegarden-app.appspot.com/o/levelCompleteShare.png?alt=media&token=854558c1-920b-4c86-94d4-520e318f5249';
 
-const LevelCompleted = ({ dispatch, level, navigation, levelDescription }) => {
+const LevelCompleted = ({ dispatch, level, navigation, levelDescription, prevDescription }) => {
     const noMoreLevels = navigation.getParam('noMoreLevels', false);
 
     const nextScreen = React.useCallback(() => {
@@ -40,7 +41,7 @@ const LevelCompleted = ({ dispatch, level, navigation, levelDescription }) => {
                         </View>
                         <Text style={styles.completedText}>{t('Completed')}</Text>
                         <View style={styles.challengesText}>
-                            {levelDescription.map((item) => (
+                            {prevDescription.map((item) => (
                                 <View key={`level-item-${item}`} style={styles.row} style={[styles.text,
                                     {
                                         paddingLeft: scale(50),
@@ -189,6 +190,7 @@ const styles = StyleSheet.create({
 const mapStateToProps = state => ({
     level: levelSelectors.selectCurrentLevel(state),
     levelDescription: state.level.description,
+    prevDescription: state.level.prev_description
 });
 
 const mapDispatchToProps = dispatch => ({ dispatch });

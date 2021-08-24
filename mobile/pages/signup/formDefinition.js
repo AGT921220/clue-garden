@@ -20,8 +20,8 @@ const formDefinition = withFormik({
         Yup.object().shape({
             firstName: Yup.string()
                 .required(t('Required field')),
-            // lastName: Yup.string()
-            //   .required(t('Required field')),
+            lastName: Yup.string()
+              .required(t('Required field')),
             gender: Yup.string().nullable(),
             birthdate: Yup.string().nullable(),
             // country: Yup.string()

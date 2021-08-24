@@ -18,7 +18,7 @@ function* contactUs(): SagaIterator {
     const user: User = yield select(authSelectors.selectActiveUser);
 
     yield spawn(sendMail, user.email, message);
-    yield spawn(saveFeedbackInFirestore, user.id, message);
+    yield spawn(saveFeedbackInFirestore, user.id, message, user);
     yield call(ga.logEvent, 'contact_us_sent');
   }
 }
@@ -34,13 +34,13 @@ function* sendMail(sender: string, body: string): SagaIterator {
   }
 }
 
-function* saveFeedbackInFirestore(sender: string, body: string): SagaIterator {
+function* saveFeedbackInFirestore(sender: string, body: string, user: User): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
 
   yield call(
     rsf.firestore.addDocument,
     'messages',
-    { sender, body },
+    { sender, body, lastname: user.firstname, firstname: user.lastname,  email: user.email },
   );
 }
 

@@ -33,7 +33,7 @@ const Privacy = () => {
 
         <Text style={styles.subtitle}>{t('Information We Collect')}</Text>
 
-        <Text style={styles.paragraph}>{t('When you register for a ClueGarden account, we only ask for your name, email, and country. We do that to make sure that ClueGarden users are real people.')}</Text>
+        <Text style={styles.paragraph}>{t('When you register for a ClueGarden account, we only ask for your name and email.')}</Text>
         <Text style={styles.paragraph}>{t('You have the option to provide more information, if you want, such as birthdate, gender, and zip code. We use that information to tailor your ClueGarden experience to you.')}</Text>
         <Text style={styles.paragraph}>{t('If you log into ClueGarden using your Facebook account, Facebook may send us some information about you. That information helps us identify you correctly.')}</Text>
         <Text style={styles.paragraph}>{t('In order to keep improving ClueGarden, we collect analytics data that measures traffic and usage trends. This data is completely anonymous.')}</Text>

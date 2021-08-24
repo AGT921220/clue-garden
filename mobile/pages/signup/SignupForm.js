@@ -58,26 +58,27 @@ const SignupForm = ({
                 />}
             </FieldWrapper>
 
-            <View style={styles.nameContainer}>
-                <FieldWrapper error={errors.firstName} touched={touched.firstName} required>
+            {/* <View style={styles.nameContainer}>
+
+            </View> */}
+            <FieldWrapper error={errors.firstName} touched={touched.firstName} required>
                     <Input
-                        style={[styles.input, styles.nameInput]}
+                        style={[styles.input]}
                         value={values.firstName}
                         onChangeText={onChange('firstName')}
                         onBlur={onBlur('firstName')}
                         placeholder={t('Name')}
                     />
                 </FieldWrapper>
-                <FieldWrapper error={errors.lastName} touched={touched.lastName} >
+            <FieldWrapper error={errors.lastName} touched={touched.lastName} required>
                     <Input
-                        style={[styles.input, styles.lastnameInput]}
+                        style={[styles.input]}
                         value={values.lastName}
                         onChangeText={onChange('lastName')}
                         onBlur={onBlur('lastName')}
                         placeholder={t('Last name')}
                     />
                 </FieldWrapper>
-            </View>
             <FieldWrapper error={errors.gender} touched={touched.gender}>
                 <DropdownInput
                     style={styles.input}

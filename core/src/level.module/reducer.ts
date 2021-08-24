@@ -22,16 +22,19 @@ export const { Types, Creators } = createActions<ActionTypes, ActionCreators>({
 export interface LevelState {
   level: number;
   description?: string[];
+  prev_description?: string[];
 }
 
 const initialState = {
   level: 1,
   description: [],
+  prev_description: [],
 };
 
 interface SyncLevelPayload {
   level: number;
   description?: string[];
+  prev_description?: string[];
 }
 
 export const reducer = createReducer<LevelState, any>(initialState, {

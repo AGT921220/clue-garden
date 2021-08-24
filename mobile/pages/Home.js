@@ -67,7 +67,7 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
         const withTrial = activeUser.withTrial;
         const withPlan = activeUser.withPlan;
         
-        if(!withTrial && !withPlan){
+        if( (!withTrial && !withPlan) || (withTrial && !withPlan && availableTopics.length === 0) ){
             return dispatch(RoutingCreators.navigate({ route: 'NeedsPlan' }));
         }
 
@@ -91,7 +91,8 @@ const Home = ({ dispatch, topics, activeUser, activeChallenge, progressPerTopic,
         // }
 
         if (availableTopics.includes(topic)) {                
-            if (activeUser.lastCompletedChallengeDate && moment(activeUser.lastCompletedChallengeDate.toDate()).isSame(moment(), 'day') && !env.testMode ) {
+            if (activeUser.lastCompletedChallengeDate && 
+                moment(activeUser.lastCompletedChallengeDate.toDate()).isSame(moment(), 'day') && !env.testMode ) {
                 return setOpenDailyModal(true);
             }
             dispatch(RoutingCreators.navigate({ route: 'ChallengeDetail', params: { topic } }));

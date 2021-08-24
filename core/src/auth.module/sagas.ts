@@ -20,7 +20,8 @@ import { selectors as authSelectors } from './selectors';
 const trial_time = 21;
 
 function* syncUserData(): SagaIterator {
-
+  console.log("start:syncUserData()");
+  
   while (true) {
     const { payload }: { payload: firebase.firestore.DocumentSnapshot} = yield take(AuthTypes.RECEIVE_SYNC_USER_DATA);
     const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo }: any = payload.data();
@@ -42,6 +43,7 @@ function* syncUserData(): SagaIterator {
     yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
     yield put(ProgressCreators.syncProgress(progress));
   }
+  console.log("end:syncUserData()");
 }
 
 function* startSyncUserData(): SagaIterator {
@@ -76,8 +78,8 @@ function* syncPlan(): SagaIterator {
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
   const channel = yield call(rsf.auth.channel);
   let withPlan = false;
-  
-  const user: User = yield select(authSelectors.selectActiveUser);
+
+   const user: User = yield select(authSelectors.selectActiveUser);
   
   if(user){
     try {
@@ -225,6 +227,8 @@ function* syncUser(): SagaIterator {
           yield put(ErrorCreators.error(new AppError(e.message)));
         }
 
+        console.log("before SyncUser");
+        
         // Get user active suscription
         yield put(AuthCreators.syncUser({
           ...userInfo,
@@ -236,6 +240,11 @@ function* syncUser(): SagaIterator {
           withTrial: withTrial
         } as User));
 
+        console.log("withPlan", withPlan);
+        console.log("withTrial", withTrial);
+
+        console.log("after SyncUser");
+
         const LS = yield getContext('localStorage');
         const api = yield getContext('apiClient');
         const tokenResponse = yield call(api.getToken);
@@ -244,6 +253,7 @@ function* syncUser(): SagaIterator {
           key: LS.STORE_KEY.SESSION_TOKEN,
           value: tokenResponse,
         });
+
         yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
 
         yield race({
@@ -264,8 +274,9 @@ function* syncUser(): SagaIterator {
         yield call(ga.logEvent, 'session_start', {timestamp});
         yield put(AuthCreators.startSyncUserData());
         yield put(AuthCreators.authSuccess());
+
       } catch (e) {
-        yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+        yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!' + " : " + e.message)));
       } finally {
         yield put(LoadingCreators.finishLoading());
       }
@@ -419,6 +430,9 @@ function* signup(): SagaIterator {
         rsf.firestore.setDocument,
         `users/${user.uid}`,
         pickBy({
+          firstname: payload.firstName,
+          lastname: payload.lastName,
+          displayName: `${payload.firstName}/${payload.lastName}`.trim(),
           birthdate: payload.birthdate,
           gender: payload.gender,
           country: payload.country,
@@ -427,6 +441,27 @@ function* signup(): SagaIterator {
           journalEntriesCount: 0,
           progress: {},
           settings: { notifications: true, hour: 10 },
+        }),
+        {},
+      );
+
+
+      let date = new Date();
+      yield call(
+        rsf.firestore.setDocument,
+        `users_data/${user.uid}`,
+        pickBy({
+          firstname: payload.firstName,
+          lastname: payload.lastName,
+          displayName: `${payload.firstName}/${payload.lastName}`.trim(),
+          birthdate: payload.birthdate,
+          gender: payload.gender,
+          country: payload.country,
+          zipCode: payload.zipCode,
+          trial_completed_flag: false,
+          subscription_id: "sub_free",
+          trial_start_date: new Date(),
+          trial_exp_date: new Date(date.setDate(date.getDate() + trial_time))
         }),
         {},
       );

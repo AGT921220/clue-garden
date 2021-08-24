@@ -34,7 +34,7 @@ export const selectors = {
     (state: AppState) => state.level,
     (state: AppState) => state.progress.progress,
     (level, progress) =>
-      (level.level - 1) * 49 + Object.keys(progress).reduce((acum, cur) => acum + progress[cur].completedCount, 0),
+      (level.level - 1) * 21 + Object.keys(progress).reduce((acum, cur) => acum + progress[cur].completedCount, 0),      
   ),
   selectChangedCurrentChallengeAt: createSelector(
     (state: AppState) => state.progress,

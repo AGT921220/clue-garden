@@ -5,7 +5,8 @@
         "android": "yarn update-core && expo start --android",
         "ios": "yarn update-core && expo start --ios",
         "update-core": "cd ../core/ ; yarn build ; cd ../mobile/ ; rsync -av --progress ../core/ ./node_modules/@clue-garden/core/ --exclude node_modules ; rm -rf ./node_modules/@clue-garden/core/node_modules",
-        "debug": "open 'rndebugger://set-debugger-loc?host=localhost&port=19001'"
+        "debug": "open 'rndebugger://set-debugger-loc?host=localhost&port=19001'",
+        "build-ios": "expo build:ios"
     },
     "dependencies": {
         "@clue-garden/core": "../core",
