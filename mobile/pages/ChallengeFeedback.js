@@ -2,10 +2,10 @@ import React from 'react';
 import { Image, ImageBackground, Text, Keyboard, Dimensions, SafeAreaView, ScrollView, View, StyleSheet } from 'react-native';
 import { connect } from 'react-redux';
 import { scale } from 'react-native-size-matters';
-import { AppError, ErrorCreators, FeedbackCreators, RoutingCreators } from '@clue-garden/core';
-
+import { AppError, ErrorCreators, FeedbackCreators, RoutingCreators, authSelectors } from '@clue-garden/core';
+import { environment as env } from '../environment';
 import background from '../assets/background.png';
-import plusTen from '../assets/plus-ten.png';
+import plusTen from '../assets/icon-notebook.png';
 import InputAccessoryView from '../components/InputAccessoryView';
 import Button from '../components/Button';
 import { KeyboardAvoidingViewAndroid, KeyboardAvoidingViewIos } from '../components/PlatformSpecificKeyboardAvoidingViews';
@@ -13,15 +13,18 @@ import TopBar from '../components/TopBar';
 import { Colors, Fonts } from '../constants';
 import { translate as t } from '../intl';
 import LongTextInput from '../components/LongTextInput';
+// import { selectors as authSelectors } from './selectors';
 
-const ChallengeFeedback = ({ dispatch, navigation }) => {
+const ChallengeFeedback = ({ dispatch, navigation, activeUser }) => {
     const inputAccessoryViewId = 'f019f5e4-91c9-4cf8-a87e-bfb4ae9365e0';
     const [feedback, setFeedback] = React.useState('');
     const [sent, setSent] = React.useState(false);
     const levelUp = navigation.getParam('levelUp', false);
     const noMoreLevels = navigation.getParam('noMoreLevels', false);
-    const withPlan = navigation.getParam('withPlan', false);
-
+//    const withPlan = navigation.getParam('withPlan', false);
+    const withPlan = activeUser.withPlan;
+    const withTrial = activeUser.withTrial;
+    
     const sendFeedback = React.useCallback(() => {
         if (feedback.length) {
             setSent(true);
@@ -37,6 +40,14 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
 
     const skip = React.useCallback(() => {
         dispatch(FeedbackCreators.cancelFeedback());
+        // Bypass NeedsPlan after completing first level.
+
+        // if(env.testMode == true) {
+        //     dispatch(RoutingCreators.navigate({ route: 'LevelCompleted', params: { noMoreLevels } }));
+        //     return
+        // }
+        
+        // Comentar el if abajo para ver pantalla de LevelCompleted.
         if (levelUp && !withPlan) {
             dispatch(RoutingCreators.navigate({ route: 'NeedsPlan'}))
         } else if (levelUp || noMoreLevels) {
@@ -44,6 +55,7 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
         } else {
             dispatch(RoutingCreators.navigate({ route: 'Progress' }));
         }
+        
     }, [dispatch, levelUp, withPlan, noMoreLevels]);
 
     const goToProgress = React.useCallback(() => {
@@ -60,7 +72,7 @@ const ChallengeFeedback = ({ dispatch, navigation }) => {
     return (
         <ImageBackground style={styles.background} source={background} resizeMode="cover">
             <SafeAreaView style={{flex: 1}}>
-                <TopBar invertColors />
+                <TopBar invertColors onlyLogo />
                 <ScrollView keyboardDismissMode="on-drag" keyboardShouldPersistTaps="always">
                     <KeyboardAvoidingViewIos behavior="position">
                         <View style={styles.self}>
@@ -210,6 +222,10 @@ const styles = StyleSheet.create({
     },
 });
 
+const mapStateToProps = state => ({
+    activeUser: authSelectors.selectActiveUser(state),
+});
+
 const mapDispatchToProps = dispatch => ({ dispatch });
 
-export default connect(null, mapDispatchToProps)(ChallengeFeedback);
+export default connect(mapStateToProps, mapDispatchToProps)(ChallengeFeedback);

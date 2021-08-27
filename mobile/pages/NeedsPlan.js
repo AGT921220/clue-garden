@@ -16,7 +16,7 @@ import welcomeLogo from '../assets/logo-and-name.png';
 
 const NeedsPlan = ({ dispatch, level, navigation }) => {
     const nextScreen = React.useCallback(() => {
-        dispatch(RoutingCreators.navigate({ route: 'Home' }));
+        dispatch(RoutingCreators.navigate({ route: 'Home'  ,params: { pageRef: 'need-plan' } }));
     }, [dispatch]);
 
     const share = useShare();
@@ -49,7 +49,7 @@ const NeedsPlan = ({ dispatch, level, navigation }) => {
                         </Text>
 
                         <Text style={styles.pickText}>{t('Please pick a plan in order to continue on your self-discovery adventure.')}</Text>
-                        <Button type="secondary" style={styles.button} onPress={() => Linking.openURL('http://cluegarden.com')}>
+                        <Button type="secondary" style={styles.button} onPress={() => Linking.openURL('https://cluegarden.com/#pricing')}>
                             <Text style={styles.btnText}>{t('Continue')}</Text>
                         </Button>
                     </View>

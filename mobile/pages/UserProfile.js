@@ -64,11 +64,11 @@ const UserProfile = ({ completedChallenges, levelsCompleted, settings, user = {}
                         </View>
                     </View>
                     <View style={styles.btnsContainer}>
-                        <TouchableOpacity style={styles.optionRow} onPress={goToEditProfile}>
+                        {/* <TouchableOpacity style={styles.optionRow} onPress={goToEditProfile}>
                             <Text style={styles.bulletPoint}>{'\u2B24'}</Text>
                             <Text style={styles.optionText}>{t('Edit profile information')}</Text>
                             <Image style={styles.chevron} resizeMode="contain" source={chevronRight}></Image>
-                        </TouchableOpacity>
+                        </TouchableOpacity> */}
                         <TouchableOpacity style={styles.optionRow} onPress={goToTerms}>
                             <Text style={styles.bulletPoint}>{'\u2B24'}</Text>
                             <Text style={styles.optionText}>{t('Terms & Conditions')}</Text>
