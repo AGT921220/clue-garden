@@ -13,4 +13,5 @@ export const environment = {
   googleWebClientId: '',
   googleIosClientId: '',
   googleAndroidClientId: '',
+  testMode: false
 };

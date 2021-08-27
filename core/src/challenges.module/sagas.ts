@@ -31,7 +31,7 @@ function* syncChallenges(): SagaIterator {
 
         const {data} = yield call(api.getChallenges, currentLevel);
         // yield put(ChallengesCreators.requestSyncChallenges());
-        yield call(storeChallengesAndLevelInfo, data[0]);
+        yield call(storeChallengesAndLevelInfo, data[0],  data[0]);
       } catch(error) {
         console.log({error});
         yield put({type: 'ERROR_SYNC_CHALLENGES'});
@@ -96,24 +96,45 @@ function* finishChallenge(): SagaIterator {
   while (yield take(ChallengesTypes.REQUEST_FINISH_CHALLENGE)) {
     const activeChallenge: Challenge = yield select(challengeSelectors.selectActiveChallenge);
     const level: number = yield select(levelSelectors.selectCurrentLevel);
+    const { levelUp, noMoreLevels, withPlan } = yield call(shouldLevelUp, level);
 
-    if (activeChallenge) {
-      const { id, topic } = activeChallenge;
-      const { levelUp, noMoreLevels, withPlan } = yield call(shouldLevelUp, level);
+    console.log("===========================");
+    console.log("Calling: finishChallenge();");
+    console.log("===========================");
+    console.log("levelUp", levelUp);
+    console.log("noMoreLevels", noMoreLevels);
+    console.log("withPlan", withPlan);
+    console.log("===========================");
+    
+    if (activeChallenge || levelUp) {
 
-      if (levelUp && withPlan) {
-        yield put(ProgressCreators.clearProgress());
-      } else {
-        yield put(ProgressCreators.updateProgress({ id, topic }));
+      if(activeChallenge) {
+        const { id, topic } = activeChallenge;
 
-        if (noMoreLevels) {
-          yield put(AuthCreators.allLevelsCompleted());
+        if (levelUp && withPlan) {
+          console.log("with plan and level-up");
+          yield put(ProgressCreators.clearProgress());
+        } else {
+          console.log("with plan and levelup - else");
+          yield put(ProgressCreators.updateProgress({ id, topic }));
+  
+          if (noMoreLevels) {
+            console.log("no more levels");
+            yield put(AuthCreators.allLevelsCompleted());
+          }
         }
+  
+        yield put(ChallengesCreators.finishChallenge({ topic }));
+        yield put(FeedbackCreators.prepareFeedback({ id }));
+        yield put(RoutingCreators.navigate({ route: 'Feedback', params: { levelUp, noMoreLevels, withPlan } }));
       }
-
-      yield put(ChallengesCreators.finishChallenge({ topic }));
-      yield put(FeedbackCreators.prepareFeedback({ id }));
-      yield put(RoutingCreators.navigate({ route: 'Feedback', params: { levelUp, noMoreLevels, withPlan } }));
+      else {
+          if (levelUp && withPlan) {
+            console.log("with plan and levelup 2");
+            yield put(ProgressCreators.clearProgress());
+          } 
+          yield put(RoutingCreators.navigate({ route: 'WelcomeLevel' }));
+      }
 
       const user: User = yield select(authSelectors.selectActiveUser);
 
@@ -157,31 +178,38 @@ function* changeCurrentChallenge(): SagaIterator {
   }
 }
 
-function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreLevels: boolean, withPlan: boolean }> {
+function* shouldLevelUp(level: number): SagaIterator<{ levelUp: boolean, noMoreLevels: boolean, withPlan: boolean, withTrial: boolean }> {
   const { done, total } = yield select(progressSelectors.selectProgress);
 
-  const withPlan = false;
+  const user: User = yield select(authSelectors.selectActiveUser);
+  const withPlan = user.withPlan;
+  const withTrial = user.withTrial;
 
-  if (total - done === 1) {
+  const remainingChallanges = total - done;
+
+  if ((remainingChallanges === 1 || remainingChallanges === 0) && level < 18) {
     const api = yield getContext('apiClient');
     const {data} = yield call(api.getChallenges, level + 1);
+    const prev_data = yield call(api.getChallenges, level );
     const {challenges} = data[0];
 
     if (challenges.length > 0) {
       if (withPlan) {
         yield put(LevelCreators.levelUp());
-        yield call(storeChallengesAndLevelInfo, data[0]);
+        yield call(storeChallengesAndLevelInfo, data[0], prev_data.data[0]);
       }
-      return { levelUp: true, noMoreLevels: false, withPlan };
+      return { levelUp: true, noMoreLevels: false, withPlan, withTrial };
     } else {
-      return { levelUp: false, noMoreLevels: true, withPlan };
+      return { levelUp: false, noMoreLevels: true, withPlan, withTrial };
     }
   }
 
-  return { levelUp: false, noMoreLevels: false, withPlan };
+
+  return { levelUp: false, noMoreLevels: false, withPlan, withTrial };
 }
 
-function* storeChallengesAndLevelInfo(data: any): SagaIterator {
+function* storeChallengesAndLevelInfo(data: any, data_prev: any): SagaIterator {
+  const prev_level = data_prev.level;
   const {challenges, level} = data;
   const groupedChallenges = groupBy(challenges, 'topic');
   const parsedChallenges = flatten(Object.keys(groupedChallenges).map((topic: string) => {
@@ -199,7 +227,7 @@ function* storeChallengesAndLevelInfo(data: any): SagaIterator {
     challenges: parsedChallenges,
     level: level.id,
   }));
-  yield put(LevelCreators.syncLevel({level: level.id, description: level.description}));
+  yield put(LevelCreators.syncLevel({level: level.id, description: level.description,  prev_description: prev_level.description}));
 }
 
 export const sagas = [

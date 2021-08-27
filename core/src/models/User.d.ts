@@ -11,4 +11,6 @@ export interface User {
   providerId: string;
   allLevelsCompleted: boolean;
   journalEntriesCount: number;
+  withPlan?: boolean;  
+  withTrial?: boolean;
 }

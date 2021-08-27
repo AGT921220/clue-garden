@@ -2,24 +2,30 @@ import * as firebase from 'firebase';
 import pickBy from 'lodash/pickBy';
 import { SagaIterator } from 'redux-saga';
 import ReduxSagaFirebase from 'redux-saga-firebase';
-import { call, cancel, delay, fork, getContext, put, race, select, take } from 'redux-saga/effects';
+import '@firebase/firestore' // 👈 Don't forget this!
+import { call, cancel, delay, fork, getContext, put, race, select, take , takeEvery} from 'redux-saga/effects';
 
 import { Creators as ChallengesCreators, selectors as challengesSelectors } from '../challenges.module';
 import { AppError, Creators as ErrorCreators } from '../error.module';
-import { Creators as LevelCreators, Types as LevelTypes } from '../level.module';
+import { Creators as LevelCreators, Types as LevelTypes, selectors as levelSelectors } from '../level.module';
 import { Creators as LoadingCreators } from '../loading.module';
 import { User } from '../models/User';
 import { Creators as NotificationsCreators, Types as NotificationsTypes } from '../notifications.module';
 import { Creators as ProgressCreators } from '../progress.module';
+import { selectors as progressSelectors } from '../progress.module';
 import { Creators as RoutingCreators } from '../routing.module';
 import { Creators as AuthCreators, Types as AuthTypes } from './reducer';
 import { selectors as authSelectors } from './selectors';
 
+const trial_time = 21;
+
 function* syncUserData(): SagaIterator {
+  console.log("start:syncUserData()");
+  
   while (true) {
     const { payload }: { payload: firebase.firestore.DocumentSnapshot} = yield take(AuthTypes.RECEIVE_SYNC_USER_DATA);
     const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo }: any = payload.data();
-
+      
     yield put(AuthCreators.syncUser({
       ...userInfo,
     } as User));
@@ -37,6 +43,7 @@ function* syncUserData(): SagaIterator {
     yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
     yield put(ProgressCreators.syncProgress(progress));
   }
+  console.log("end:syncUserData()");
 }
 
 function* startSyncUserData(): SagaIterator {
@@ -61,18 +68,96 @@ function* startSyncUserData(): SagaIterator {
   }
 }
 
+// subscription_id | sub_JUqvXxJpNCV17h
+function* startSyncPlan() {
+  yield takeEvery("SYNC_PLAN", syncPlan);
+}
+
+function* syncPlan(): SagaIterator {
+  const db = firebase.firestore();
+  const rsf: ReduxSagaFirebase = yield getContext('rsf');
+  const channel = yield call(rsf.auth.channel);
+  let withPlan = false;
+
+   const user: User = yield select(authSelectors.selectActiveUser);
+  
+  if(user){
+    try {
+      // // Get users_data 
+      let users_data_snap = await db.collection('users_data').doc(user.id).get();
+      let subscription_id;
+
+      if (users_data_snap.exists) {
+        users_data_snap = users_data_snap.data();
+        subscription_id = users_data_snap!.subscription_id;
+      }
+
+      // Check if user have an active subscription
+      if(subscription_id && subscription_id != "sub_free"){
+        let user_subscription_snap = await db.collection('subscriptions').where('subscription_id', '==', subscription_id).get();
+        if (!user_subscription_snap.empty) {
+          user_subscription_snap = user_subscription_snap.docs[0].data();
+          withPlan = user_subscription_snap.plan.nickname == "One-Time Payment" || user_subscription_snap.plan.nickname == "12 Monthly Payments";
+        }      
+      } 
+
+      // Update users state date in redux
+      yield put(AuthCreators.syncUser({
+        withPlan: withPlan
+      } as User));
+
+      const state = yield select();
+
+      // console.log("state", state);
+      const level = levelSelectors.selectCurrentLevel(state);
+      let progressPerTopic = null;
+      console.log("Before ProgressPerTopic");
+      while(!progressPerTopic) {
+        progressPerTopic = progressSelectors.selectProgressPerTopic(state);
+        if(!progressPerTopic) continue;
+
+        const availableTopics = progressPerTopic.filter(progress => progress.done < progress.total).map(progress => progress.name);
+
+        console.log("withPlan", withPlan);
+        console.log("level", level);
+        console.log("availableTopics.length", availableTopics.length);
+        console.log("progress", state.progress);
+
+        if(withPlan && availableTopics.length == 0 && level < 18){
+            yield delay(2000);
+            yield put(ChallengesCreators.requestFinishChallenge());
+        }
+      }
+
+    } catch (e) {
+      yield put(ErrorCreators.error(new AppError(e.message)));
+    }
+  } else {
+    yield put(AuthCreators.cancelSyncUserData());
+    yield put(AuthCreators.logoutSuccess());
+  }
+}
+
 function* syncUser(): SagaIterator {
+  console.log("sync user");
+  const db = firebase.firestore();
   const rsf: ReduxSagaFirebase = yield getContext('rsf');
   const ga = yield getContext('analytics');
   const channel = yield call(rsf.auth.channel);
 
+  let withPlan = false;
+  let withTrial = false;
+
   while (true) {
     const { error, user }: { error: any; user: firebase.User } = yield take(channel);
+    console.log("entered while(true)");
+    
     if (error) {
       continue;
     }
 
     if (user) {
+      console.log("User found");
       try {
         yield put(LoadingCreators.startLoading());
         let snap: firebase.firestore.DocumentSnapshot = yield call(
@@ -80,19 +165,85 @@ function* syncUser(): SagaIterator {
           `users/${user.uid}`,
         );
 
+        console.log("before find user data", user.uid);
+        console.log("user.snap.exists",snap.exists);
         while (!snap.exists) {
           yield delay(100);
           snap = yield call(rsf.firestore.getDocument, `users/${user.uid}`);
         }
+
+        console.log("after find user data", user.uid);
+
         const { active, progress, changedCurrentChallengeAt, level, token, ...userInfo } = snap.data()!;
 
+        // // Get users_data 
+        let users_data_snap = await db.collection('users_data').doc(user.uid).get();
+        let subscription_id, trial_exp_date;
+
+        if (users_data_snap.exists) {
+          users_data_snap = users_data_snap.data();
+          subscription_id = users_data_snap!.subscription_id;
+          trial_exp_date = users_data_snap!.trial_exp_date;
+
+          // console.log("trial_exp_date", trial_exp_date.toDate().getTime());
+          // console.log("date", Date.now());
+
+        }     
+
+        try {
+          if(subscription_id && subscription_id != "sub_free"){
+            let user_subscription_snap = await db.collection('subscriptions').where('subscription_id', '==', subscription_id).get();
+
+            if (!user_subscription_snap.empty) {
+              user_subscription_snap = user_subscription_snap.docs[0].data();
+              withPlan = user_subscription_snap.plan.nickname == "One-Time Payment" || user_subscription_snap.plan.nickname == "12 Monthly Payments";
+            }
+            
+          } // end if(subscription_id);
+          else {
+            // check if trial has not expired.
+            if(trial_exp_date) {
+              console.log("has trial exp date")
+              withTrial = trial_exp_date.toDate().getTime() > Date.now();
+              console.log("withTrial", withTrial)
+            }
+            else {
+              // add trial expiration date.
+              let date = new Date();
+              await db.collection("users_data").doc(user.uid).set({
+                trial_completed_flag: false,
+                subscription_id: "sub_free",
+                trial_start_date: new Date(),
+                trial_exp_date: new Date(date.setDate(date.getDate() + trial_time))
+              },{ merge: true });
+
+              withTrial = true;
+            }
+            
+          }
+        }
+        catch(e){
+          console.log("ERROR", e);
+          yield put(ErrorCreators.error(new AppError(e.message)));
+        }
+
+        console.log("before SyncUser");
+        
+        // Get user active suscription
         yield put(AuthCreators.syncUser({
           ...userInfo,
           id: user.uid,
           displayName: user.displayName!,
           email: user.email!,
           providerId: user.providerData[0]?.providerId!,
+          withPlan: withPlan,
+          withTrial: withTrial
         } as User));
+
+        console.log("withPlan", withPlan);
+        console.log("withTrial", withTrial);
+
+        console.log("after SyncUser");
 
         const LS = yield getContext('localStorage');
         const api = yield getContext('apiClient');
@@ -102,6 +253,7 @@ function* syncUser(): SagaIterator {
           key: LS.STORE_KEY.SESSION_TOKEN,
           value: tokenResponse,
         });
+
         yield put(ChallengesCreators.requestSyncChallenges({ force: true }));
 
         yield race({
@@ -112,6 +264,7 @@ function* syncUser(): SagaIterator {
         if (active) {
           yield put(ChallengesCreators.startChallenge({ id: active }));
         }
+
         yield put(LevelCreators.syncLevel({ level }));
         yield put(ProgressCreators.setChangedCurrentChallengeAt({ timestamp: changedCurrentChallengeAt }));
         yield put(ProgressCreators.syncProgress(progress));
@@ -121,8 +274,9 @@ function* syncUser(): SagaIterator {
         yield call(ga.logEvent, 'session_start', {timestamp});
         yield put(AuthCreators.startSyncUserData());
         yield put(AuthCreators.authSuccess());
+
       } catch (e) {
-        yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!')));
+        yield put(ErrorCreators.error(new AppError('Oops... Something went wrong!' + " : " + e.message)));
       } finally {
         yield put(LoadingCreators.finishLoading());
       }
@@ -131,6 +285,8 @@ function* syncUser(): SagaIterator {
       yield put(AuthCreators.logoutSuccess());
     }
   }
+
+  console.log("end: sync user");
 }
 
 function* loginWithEmailAndPassword(): SagaIterator {
@@ -274,6 +430,9 @@ function* signup(): SagaIterator {
         rsf.firestore.setDocument,
         `users/${user.uid}`,
         pickBy({
+          firstname: payload.firstName,
+          lastname: payload.lastName,
+          displayName: `${payload.firstName}/${payload.lastName}`.trim(),
           birthdate: payload.birthdate,
           gender: payload.gender,
           country: payload.country,
@@ -286,8 +445,31 @@ function* signup(): SagaIterator {
         {},
       );
 
+
+      let date = new Date();
+      yield call(
+        rsf.firestore.setDocument,
+        `users_data/${user.uid}`,
+        pickBy({
+          firstname: payload.firstName,
+          lastname: payload.lastName,
+          displayName: `${payload.firstName}/${payload.lastName}`.trim(),
+          birthdate: payload.birthdate,
+          gender: payload.gender,
+          country: payload.country,
+          zipCode: payload.zipCode,
+          trial_completed_flag: false,
+          subscription_id: "sub_free",
+          trial_start_date: new Date(),
+          trial_exp_date: new Date(date.setDate(date.getDate() + trial_time))
+        }),
+        {},
+      );
+      
       yield put(AuthCreators.signupSuccess());
+
     } catch (e) {
+      console.log("signup:error",e);
       yield put(ErrorCreators.error(new AppError(e.message)));
     } finally {
       yield put(LoadingCreators.finishLoading());
@@ -404,4 +586,6 @@ export const sagas = [
   editProfile,
   completeTutorial,
   allLevelsCompleted,
+  syncPlan,
+  startSyncPlan
 ];
